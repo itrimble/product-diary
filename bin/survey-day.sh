@@ -44,7 +44,7 @@ if [ "${1:-}" = "--one" ]; then
     printf '%s' "$out" | grep -c . || true
   }
 
-  if [ -d "$dir/.git" ]; then
+  if [ -d "$dir/.git" ] || [ -f "$dir/.git" ]; then
     n=$(gitcount 25)
     if [ $? -ne 0 ]; then
       n=$(gitcount 90)
@@ -55,18 +55,23 @@ if [ "${1:-}" = "--one" ]; then
         m=$(timeout 60 find "$dir" -maxdepth 3 -type f -newermt "$from" ! -newermt "$to" \
               -not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/dist/*' \
               -not -path '*/build/*' 2>/dev/null | wc -l | tr -d ' ')
-        printf '%s\tfiles:%s\tgit:unreadable\n' "$name" "${m:-0}"
+        # Preserve uncertainty even when the fallback finds no dated files.
+        printf '%s\tfiles:%s\terror:git-unreadable\n' "$name" "${m:-0}"
         exit 0
       fi
     fi
     n=${n:-0}
     if [ "$n" = 0 ]; then
       # Uncommitted edits are still a day's work, and are the easiest thing to miss.
-      dirty=$(timeout 25 git -C "$dir" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+      dirty=$(timeout 25 git -C "$dir" status --porcelain 2>/dev/null | wc -l | tr -d ' ') || {
+        printf '%s\terror:git-status\n' "$name"; exit 0;
+      }
       mod=0
       if [ "${dirty:-0}" -gt 0 ]; then
         mod=$(timeout 25 find "$dir" -maxdepth 3 -type f -newermt "$from" ! -newermt "$to" \
-                -not -path '*/.git/*' -not -path '*/node_modules/*' 2>/dev/null | wc -l | tr -d ' ')
+                -not -path '*/.git/*' -not -path '*/node_modules/*' 2>/dev/null | wc -l | tr -d ' ') || {
+          printf '%s\terror:dirty-scan\n' "$name"; exit 0;
+        }
       fi
       if [ "${mod:-0}" -gt 0 ]; then
         printf '%s\tcommits:0\tdirty:%s\tmtime:%s\n' "$name" "${dirty:-0}" "$mod"
@@ -82,7 +87,9 @@ if [ "${1:-}" = "--one" ]; then
     n=$(timeout 30 find "$dir" -maxdepth 3 -type f -newermt "$from" ! -newermt "$to" \
           -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/dist/*' \
           -not -path '*/build/*' -not -path '*/Pods/*' -not -path '*/DerivedData/*' \
-          -not -path '*/.venv/*' -not -path '*/__pycache__/*' 2>/dev/null | wc -l | tr -d ' ')
+          -not -path '*/.venv/*' -not -path '*/__pycache__/*' 2>/dev/null | wc -l | tr -d ' ') || {
+      printf '%s\terror:file-scan\n' "$name"; exit 0;
+    }
     printf '%s\tfiles:%s\n' "$name" "${n:-0}"
   fi
   exit 0
@@ -94,9 +101,18 @@ out="$REPO/logs/surveys/$date.tsv"
 mkdir -p "$(dirname "$out")"
 
 # NUL-delimited: folder names contain spaces.
-find "$PROJECTS" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -not -name product-diary -print0 \
+tmp="$out.new.$$"
+if ! find "$PROJECTS" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -not -name product-diary -print0 \
   | xargs -0 -P 12 -n 1 /bin/bash "$0" --one "$date" \
-  | sort > "$out"
+  | sort > "$tmp"; then
+  echo "survey failed while enumerating projects; original receipt preserved" >&2
+  exit 1
+fi
+if [ -f "$out" ] && ! cmp -s "$out" "$tmp"; then
+  prior=$(shasum -a 256 "$out" | awk '{print $1}')
+  [ -f "$out.previous-$prior" ] || cp -p "$out" "$out.previous-$prior" || exit 1
+fi
+mv "$tmp" "$out" || exit 1
 
 total=$(wc -l < "$out" | tr -d ' ')
 # error rows are listed too: an unreadable repo is something to account for, not

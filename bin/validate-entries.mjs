@@ -11,13 +11,14 @@
 // blog's shape is defined here rather than left to whichever model ran.
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const date = process.argv[2];
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
   console.error("usage: validate-entries.mjs YYYY-MM-DD");
   process.exit(2);
 }
-const ROOT = path.dirname(new URL(import.meta.url).pathname).replace(/\/bin$/, "");
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DAY = path.join(ROOT, "posts", date);
 
 // Stems, not whole words: "leveraged" and "delving" are the same tell. Each
@@ -90,6 +91,7 @@ if (!fs.existsSync(DAY)) {
 // silently means "I ran out of time".
 const PROJECTS_DIR = process.env.DIARY_PROJECTS_DIR || "/Volumes/nas/projects";
 const surveyChanged = new Set();
+let sourcePartial = false;
 
 // Folder names carry capitals, spaces and underscores ("AI Mesh", "SkillClaw",
 // "threat_intel_hunter"); entry slugs are lowercase and hyphenated. Compare on
@@ -134,9 +136,12 @@ if (NO_SURVEY) {
     const name = r[0].trim();
     if (!name) continue;
     const counters = r.slice(1);
+    if (counters.some(c => c.startsWith("error:") || c === "git:unreadable")) sourcePartial = true;
     const changed = counters.some((c) => {
       const [k, v] = c.split(":");
-      if (k === "error") return true; // unreadable is not the same as unchanged
+      if (k === "error" || (k === "git" && v === "unreadable")) {
+        return true; // unreadable is not the same as unchanged
+      }
       return Number(v) > 0;
     });
     if (changed) surveyChanged.add(name);
@@ -157,6 +162,41 @@ if (NO_SURVEY) {
       `${missed.length} of ${actual.length} project folders were never surveyed` +
         ` (e.g. ${missed.slice(0, 5).join(", ")}${missed.length > 5 ? ", ..." : ""})`,
     );
+  }
+}
+
+// A separate, timestamped inventory from the source Mac supplements the mini's
+// original survey. Never rewrite that receipt or treat unreachable sources as
+// unchanged. Source paths are used only to identify project folder names.
+if (!NO_SURVEY && process.env.DIARY_SOURCE_RECEIPT) {
+  try {
+    const source = JSON.parse(fs.readFileSync(process.env.DIARY_SOURCE_RECEIPT, "utf8"));
+    if (source.date !== date || !source.source_host || !source.received_at ||
+        !Array.isArray(source.roots) || source.roots.length !== 1 ||
+        !path.isAbsolute(source.roots[0].root) || !Array.isArray(source.roots[0].projects) ||
+        typeof source.partial !== "boolean") throw new Error("invalid source receipt");
+    const root = source.roots[0].root;
+    for (const project of source.roots[0].projects) {
+      if (typeof project.path !== "string" || !path.isAbsolute(project.path)) throw new Error("invalid project path");
+      const relative = path.relative(root, project.path);
+      if (!relative || relative === ".." || relative.startsWith(`..${path.sep}`)) throw new Error("project outside source root");
+      const name = relative.split(path.sep)[0];
+      if ((Array.isArray(project.day_commits) && project.day_commits.length) ||
+          Number(project.dated_dirty_files) > 0 || Number(project.dated_files) > 0 ||
+          (Array.isArray(project.drafts) && project.drafts.some(d => d.sha256))) {
+        surveyChanged.add(name);
+      }
+    }
+    if (source.partial) sourcePartial = true;
+  } catch (error) {
+    bad("survey", `cannot validate source receipt: ${error.message}`);
+  }
+}
+if (sourcePartial) {
+  const overview = path.join(DAY, "index.md");
+  const text = fs.existsSync(overview) ? fs.readFileSync(overview, "utf8").toLowerCase() : "";
+  if (!text.includes("source coverage was incomplete")) {
+    bad("index.md", "source coverage was incomplete: disclose that exact phrase in the overview");
   }
 }
 
@@ -230,6 +270,9 @@ function checkStory(f, slug, meta, body, paras, withoutFences, words) {
 
 const files = fs.readdirSync(DAY).filter((f) => f.endsWith(".md"));
 const entries = files.filter((f) => f !== "index.md");
+if (sourcePartial && entries.length === 0) {
+  bad("index.md", "cannot publish a quiet day while source coverage is incomplete");
+}
 const assetsDir = path.join(DAY, "assets");
 const assets = fs.existsSync(assetsDir) ? new Set(fs.readdirSync(assetsDir)) : new Set();
 
