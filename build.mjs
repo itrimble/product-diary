@@ -18,8 +18,9 @@
 import { marked } from "marked";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const POSTS = path.join(ROOT, "posts");
 const PROJECTS = path.join(ROOT, "projects");
 const DIST = path.join(ROOT, "dist");
@@ -450,7 +451,7 @@ const quietHtml = quietDays.length
       .map((d) => {
         const f = path.join(POSTS, d, "index.md");
         const note = fs.existsSync(f) ? parse(f).body.trim().split(/(?<=[.!?])\s/)[0] : "";
-        return `<li><a href="/${d}/">${fmtDate(d)}</a> ${esc(note || "Nothing shipped.")}</li>`;
+        return `<li><a href="/${d}/">${fmtDate(d)}</a> ${esc(note || "No project entries were published.")}</li>`;
       })
       .join("")}</ul></section>`
   : "";
@@ -491,7 +492,7 @@ for (const date of days) {
     path: date,
     desc: items.length
       ? `${items.length} project${items.length === 1 ? "" : "s"} changed on ${date}: ${items.map((i) => i.project).join(", ")}.`
-      : `Nothing shipped on ${date}.`,
+      : `No project entries were published for ${date}.`,
   }));
 }
 
