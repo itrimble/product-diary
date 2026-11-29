@@ -4,10 +4,43 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const collector = path.join(repo, "bin/collect-milestone-drafts.mjs");
+
+test("historical correction binds both receipts and discloses incomplete coverage", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-historical-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const dir = path.join(root, "diary"), projects = path.join(root, "projects"), day = "2026-11-14";
+  for (const p of ["bin", `posts/${day}`, "logs/surveys"]) fs.mkdirSync(path.join(dir, p), { recursive: true });
+  for (const p of ["example", "created-later", "third-new"]) fs.mkdirSync(path.join(projects, p), { recursive: true });
+  fs.copyFileSync(path.join(repo, "bin/validate-entries.mjs"), path.join(dir, "bin/validate-entries.mjs"));
+  const survey = path.join(dir, "logs/surveys", `${day}.tsv`), source = path.join(root, "source.json");
+  const correction = path.join(dir, "posts", day, ".correction.json"), overview = path.join(dir, "posts", day, "index.md");
+  fs.writeFileSync(survey, "example\tcommits:0\ncreated-later\terror:unreadable\n");
+  fs.writeFileSync(source, JSON.stringify({ date: day, source_host: "mbp", received_at: "2026-11-28T18:00:00Z", partial: true,
+    roots: [{ root: "/source/projects", projects: [{ path: "/source/projects/example", day_commits: [{ commit: "abc" }] }] }] }));
+  fs.writeFileSync(overview, "Source coverage was incomplete; some checkouts could not be inspected.\n");
+  const paragraph = "I made a useful improvement to the project and checked 2 results. ".repeat(8);
+  fs.writeFileSync(path.join(dir, "posts", day, "example-detail.md"), `---\nproject: Example Detail\ntitle: Example Project Gets a Better Daily Audit\nsummary: This project now has a more useful way to audit work across different machines.\n---\n${paragraph}\n\n${paragraph}\n`);
+  const digest = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  const record = { version: 1, date: day, reviewed_at: "2026-11-28T19:00:00Z", reason: "The old survey missed independently recorded project work.",
+    original_survey_sha256: digest(survey), source_receipt_sha256: digest(source), entry_folders: { "example-detail.md": "example" } };
+  fs.writeFileSync(correction, JSON.stringify(record));
+  const env = { ...process.env, DIARY_PROJECTS_DIR: projects, DIARY_SOURCE_RECEIPT: source }; delete env.DIARY_NO_SURVEY;
+  const run = () => spawnSync(process.execPath, [path.join(dir, "bin/validate-entries.mjs"), day], { encoding: "utf8", env });
+  let result = run(); assert.equal(result.status, 0, result.stdout + result.stderr);
+  record.entry_folders["example-detail.md"] = "created-later"; fs.writeFileSync(correction, JSON.stringify(record));
+  result = run(); assert.notEqual(result.status, 0); assert.match(result.stdout, /survey shows no change/);
+  record.entry_folders["example-detail.md"] = "example"; fs.writeFileSync(correction, JSON.stringify(record));
+  fs.appendFileSync(source, " "); result = run(); assert.notEqual(result.status, 0); assert.match(result.stdout, /invalid historical correction/);
+  record.source_receipt_sha256 = digest(source); fs.writeFileSync(correction, JSON.stringify(record));
+  fs.writeFileSync(overview, "A day with project work.\n"); result = run(); assert.notEqual(result.status, 0); assert.match(result.stdout, /source coverage was incomplete/);
+  fs.writeFileSync(overview, "Source coverage was incomplete; some checkouts could not be inspected.\n");
+  fs.appendFileSync(survey, "created-later\tcommits:0\n"); result = run(); assert.notEqual(result.status, 0); assert.match(result.stdout, /invalid historical correction/);
+});
 
 test("inventory selects changed dated drafts and refuses symlinks", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-collect-"));

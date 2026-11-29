@@ -174,6 +174,26 @@ up once with `bin/mini-attest-setup.sh` on the mini, and add the line it prints 
 A push fails CI if the day has no signature, if the files no longer match the signed
 manifest, or if the signature came from a key that is not in `allowed_signers`.
 
+### Correcting an old day
+
+Do not rewrite an old survey when later evidence shows it missed work. Capture a
+separate dated source inventory with `bin/survey-source.mjs`, retain that receipt
+privately, and review the actual dated project evidence. A later scan cannot
+reconstruct every past checkout, so the overview must say that source coverage was
+incomplete. Add `posts/<date>/.correction.json` with version 1, the work date,
+an ISO `reviewed_at`, a reason, and SHA-256 hashes named `original_survey_sha256`
+and `source_receipt_sha256`. Its optional `entry_folders` maps article filenames
+to the source-project folder that supports them. These mappings qualify only
+when the source inventory actually reports dated evidence in that folder;
+an unreadable folder alone is not evidence of work.
+
+On the mini, run `bin/validate-entries.mjs <date>` with `DIARY_PROJECTS_DIR`
+and `DIARY_SOURCE_RECEIPT` pointing to the projects and the retained inventory;
+only then sign and verify the complete day. The original survey remains required,
+and the correction manifest is included in the signed day. A signature or the
+CI shape check does not prove that the source claims were reviewed. `DIARY_HELD_FILES`
+is for unchanged, previously signed articles, not newly written corrections.
+
 ## The repo is public
 
 GitHub Pages requires it on this plan, so `main` is as public as the site. Never
