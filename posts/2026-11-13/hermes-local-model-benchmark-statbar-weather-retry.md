@@ -59,9 +59,9 @@ One detail I liked: the click decides what to do from the recorded outcome of th
 
 Not verified, again: I did not launch the signed build or click the line myself tonight, and I did not run the test script. The working tree was clean afterwards, so nothing else is waiting.
 
-![A bar chart comparing StatBar's old 32.5 GB cleanup promise with the 18.7 GB a default cleanup actually frees](statbar-cleanup-estimate-before-after-chart.png)
+![A bar chart comparing StatBar's old 32.5 GB claim with the 18.7 GB default-cache estimate](statbar-cleanup-estimate-before-after-chart.png)
 
-*StatBar's Free Up Space estimate before and after the 8 November fix, made on 13 November 2026 from that day's entry. It shows the honesty theme the app has been on this week. It is not a picture of the weather menu, which I did not capture.*
+*StatBar's Free Up Space estimates from November 8, 2026; the chart was corrected November 28. No cleanup was run to measure space returned. This is not a picture of the weather menu.*
 
 ## What I left out
 

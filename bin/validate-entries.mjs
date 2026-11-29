@@ -11,13 +11,16 @@
 // blog's shape is defined here rather than left to whichever model ran.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { videoProblems } from "./video-policy.mjs";
+import { fileURLToPath } from "node:url";
 
 const date = process.argv[2];
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
   console.error("usage: validate-entries.mjs YYYY-MM-DD");
   process.exit(2);
 }
-const ROOT = path.dirname(new URL(import.meta.url).pathname).replace(/\/bin$/, "");
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DAY = path.join(ROOT, "posts", date);
 
 // Stems, not whole words: "leveraged" and "delving" are the same tell. Each
@@ -90,6 +93,7 @@ if (!fs.existsSync(DAY)) {
 // silently means "I ran out of time".
 const PROJECTS_DIR = process.env.DIARY_PROJECTS_DIR || "/Volumes/nas/projects";
 const surveyChanged = new Set();
+let sourcePartial = false;
 
 // Folder names carry capitals, spaces and underscores ("AI Mesh", "SkillClaw",
 // "threat_intel_hunter"); entry slugs are lowercase and hyphenated. Compare on
@@ -115,6 +119,51 @@ const surveyFile = path.join(ROOT, "logs", "surveys", `${date}.tsv`);
 // them. CI proves provenance with bin/attest-day.sh instead. Locally this is
 // never set, and the survey remains mandatory.
 const NO_SURVEY = !!process.env.DIARY_NO_SURVEY;
+// A historical correction never changes an old survey. The signed day may
+// instead carry a manifest binding that original receipt to a separately
+// captured source inventory. CI has no private receipts; the signing operator
+// must supply both and run the full check before signing.
+const correctionFile = path.join(DAY, ".correction.json");
+let historicalCorrection = false;
+let correctionFolders = {};
+const correctionSourceFolders = new Set();
+if (!NO_SURVEY && fs.existsSync(correctionFile)) {
+  try {
+    const correction = JSON.parse(fs.readFileSync(correctionFile, "utf8"));
+    const sourceFile = process.env.DIARY_SOURCE_RECEIPT;
+    const digest = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+    if (correction.version !== 1 || correction.date !== date ||
+        typeof correction.reviewed_at !== "string" || !Number.isFinite(Date.parse(correction.reviewed_at)) ||
+        correction.reviewed_at.slice(0, 10) <= date ||
+        typeof correction.reason !== "string" || correction.reason.trim().length < 30 ||
+        !/^[a-f0-9]{64}$/.test(correction.original_survey_sha256 || "") ||
+        !/^[a-f0-9]{64}$/.test(correction.source_receipt_sha256 || "") ||
+        !sourceFile || digest(surveyFile) !== correction.original_survey_sha256 ||
+        digest(sourceFile) !== correction.source_receipt_sha256 ||
+        (correction.entry_folders !== undefined &&
+          (!correction.entry_folders || typeof correction.entry_folders !== "object" || Array.isArray(correction.entry_folders)))) {
+      throw new Error("date, explanation or receipt digest mismatch");
+    }
+    for (const [entry, folder] of Object.entries(correction.entry_folders || {})) {
+      if (!/^[a-z0-9-]+\.md$/.test(entry) || typeof folder !== "string" ||
+          !folder || folder.includes("/") || folder.includes("\\") || !fs.existsSync(path.join(DAY, entry))) {
+        throw new Error("invalid entry to source folder mapping");
+      }
+    }
+    const source = JSON.parse(fs.readFileSync(sourceFile, "utf8"));
+    if (source.date !== date || !source.source_host || !source.received_at ||
+        !Array.isArray(source.roots) || source.roots.length !== 1 ||
+        !path.isAbsolute(source.roots[0].root) || !Array.isArray(source.roots[0].projects) ||
+        typeof source.partial !== "boolean" || !Number.isFinite(Date.parse(source.received_at)) ||
+        Date.parse(source.received_at) > Date.parse(correction.reviewed_at)) throw new Error("invalid source inventory");
+    historicalCorrection = true;
+    correctionFolders = correction.entry_folders || {};
+    // A later inventory cannot establish complete coverage on the original day.
+    sourcePartial = true;
+  } catch (error) {
+    bad("survey", `invalid historical correction: ${error.message}`);
+  }
+}
 let surveyChecked = null;
 if (NO_SURVEY) {
   // Shape checks only.
@@ -134,9 +183,12 @@ if (NO_SURVEY) {
     const name = r[0].trim();
     if (!name) continue;
     const counters = r.slice(1);
+    if (counters.some(c => c.startsWith("error:") || c === "git:unreadable")) sourcePartial = true;
     const changed = counters.some((c) => {
       const [k, v] = c.split(":");
-      if (k === "error") return true; // unreadable is not the same as unchanged
+      if (k === "error" || (k === "git" && v === "unreadable")) {
+        return true; // unreadable is not the same as unchanged
+      }
       return Number(v) > 0;
     });
     if (changed) surveyChanged.add(name);
@@ -151,12 +203,48 @@ if (NO_SURVEY) {
     bad("survey", `cannot read ${PROJECTS_DIR} to check survey coverage`);
   }
   const missed = actual.filter((d) => !surveyChecked.has(d));
-  if (missed.length) {
+  if (missed.length && !historicalCorrection) {
     bad(
       "survey",
       `${missed.length} of ${actual.length} project folders were never surveyed` +
         ` (e.g. ${missed.slice(0, 5).join(", ")}${missed.length > 5 ? ", ..." : ""})`,
     );
+  }
+}
+
+// A separate, timestamped inventory from the source Mac supplements the mini's
+// original survey. Never rewrite that receipt or treat unreachable sources as
+// unchanged. Source paths are used only to identify project folder names.
+if (!NO_SURVEY && process.env.DIARY_SOURCE_RECEIPT) {
+  try {
+    const source = JSON.parse(fs.readFileSync(process.env.DIARY_SOURCE_RECEIPT, "utf8"));
+    if (source.date !== date || !source.source_host || !source.received_at ||
+        !Array.isArray(source.roots) || source.roots.length !== 1 ||
+        !path.isAbsolute(source.roots[0].root) || !Array.isArray(source.roots[0].projects) ||
+        typeof source.partial !== "boolean") throw new Error("invalid source receipt");
+    const root = source.roots[0].root;
+    for (const project of source.roots[0].projects) {
+      if (typeof project.path !== "string" || !path.isAbsolute(project.path)) throw new Error("invalid project path");
+      const relative = path.relative(root, project.path);
+      if (!relative || relative === ".." || relative.startsWith(`..${path.sep}`)) throw new Error("project outside source root");
+      const name = relative.split(path.sep)[0];
+      if ((Array.isArray(project.day_commits) && project.day_commits.length) ||
+          Number(project.dated_dirty_files) > 0 || Number(project.dated_files) > 0 ||
+          (Array.isArray(project.drafts) && project.drafts.some(d => d.sha256))) {
+        surveyChanged.add(name);
+        correctionSourceFolders.add(name);
+      }
+    }
+    if (source.partial) sourcePartial = true;
+  } catch (error) {
+    bad("survey", `cannot validate source receipt: ${error.message}`);
+  }
+}
+if (sourcePartial) {
+  const overview = path.join(DAY, "index.md");
+  const text = fs.existsSync(overview) ? fs.readFileSync(overview, "utf8").toLowerCase() : "";
+  if (!text.includes("source coverage was incomplete")) {
+    bad("index.md", "source coverage was incomplete: disclose that exact phrase in the overview");
   }
 }
 
@@ -230,6 +318,9 @@ function checkStory(f, slug, meta, body, paras, withoutFences, words) {
 
 const files = fs.readdirSync(DAY).filter((f) => f.endsWith(".md"));
 const entries = files.filter((f) => f !== "index.md");
+if (sourcePartial && entries.length === 0) {
+  bad("index.md", "cannot publish a quiet day while source coverage is incomplete");
+}
 const assetsDir = path.join(DAY, "assets");
 const assets = fs.existsSync(assetsDir) ? new Set(fs.readdirSync(assetsDir)) : new Set();
 
@@ -329,6 +420,7 @@ for (const f of entries) {
   const src = fs.readFileSync(path.join(DAY, f), "utf8");
   scanShared(f, src);
   const { meta, body } = frontmatter(src);
+  for (const problem of videoProblems(body, date, assets)) bad(f, problem);
 
   if (!meta) {
     bad(f, "no frontmatter block");
@@ -544,7 +636,9 @@ for (const f of entries) {
     // or a project whose folder name differs), so only their shape and voice are re-checked.
     if (HELD.has(f)) continue;
     const claimed = meta && meta.project ? slugify(meta.project) : "";
+    const mappedFolder = historicalCorrection ? correctionFolders[f] : null;
     const ok = changedSlugs.has(slug) || changedByProduct.has(slug) ||
+      (mappedFolder && correctionSourceFolders.has(mappedFolder)) ||
       (claimed && (changedSlugs.has(claimed) || changedByProduct.has(claimed)));
     if (!ok && surveyChecked && !NO_SURVEY) {
       bad(
@@ -573,7 +667,12 @@ for (const f of entries) {
 // Orphan assets are a smell, not a failure, but say so.
 const referenced = new Set();
 for (const f of entries) {
-  for (const m of fs.readFileSync(path.join(DAY, f), "utf8").matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) referenced.add(m[1]);
+  const body = fs.readFileSync(path.join(DAY, f), "utf8");
+  for (const m of body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) referenced.add(m[1]);
+  for (const m of body.matchAll(/<(?:source|video)\b[^>]*\b(?:src|poster)="([^"]+)"/gi)) {
+    const prefix = `/assets/${date}/`;
+    if (m[1].startsWith(prefix)) referenced.add(m[1].slice(prefix.length));
+  }
 }
 const orphans = [...assets].filter((a) => !a.startsWith(".") && !referenced.has(a));
 

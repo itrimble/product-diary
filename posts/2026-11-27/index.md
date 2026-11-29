@@ -1,1 +1,5 @@
-Friday is the weekly roundup, covering the diary days from 20 to 26 November: two Bosgame M5 mini PCs going from a runbook to 32 measured speeds, the Butcher Bay Mac port losing its missing floor, steady progress on the Dante and Quiet Links games, a ninth week with no sales, and a Mac mini that stopped answering. Wednesday's entries are still an unsigned draft. The nightly entries for 27 November are written by that night's run.
+On November 27 I worked on the AI benchmarking tools, the Butcher Bay conversion, Eternal Darkness, Quiet Links and my Second Brain project. The game tests ranged from a 27-hole automated round to a Windows window that never drew a frame; none is a complete human playthrough.
+
+Correction, November 28: I originally wrote that nothing shipped. The diary checked an out-of-date project copy and missed work recorded on another machine.
+
+Source coverage was incomplete in the later review; this is a correction based on the work I could verify, not an exhaustive account.

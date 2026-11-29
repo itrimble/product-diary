@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "date": "2026-11-27",
+  "reviewed_at": "2026-11-28T22:29:29.150017+00:00",
+  "reason": "Retrospective review of dated project evidence after an incomplete original survey.",
+  "original_survey_sha256": "f9f0394a99ad4dd7f39c93720d02f938de9ad463dc03ec5e6c2844f2e63cef4b",
+  "source_receipt_sha256": "71594c70a09bd6698fdda57ea41fb8e7bffd2c729a0ce9437aaa35e1ee31fdb1",
+  "entry_folders": {
+    "aibenchmarksuite-dashboard.md": "aibenchmarksuite",
+    "aibenchmarksuite-grader.md": "aibenchmarksuite"
+  }
+}
