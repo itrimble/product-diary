@@ -8,6 +8,17 @@ I can now choose where to start in the Mac conversion of Butcher Bay instead of 
 ![The Butcher Bay level selector with Recreation Courtyard marked active](butcher-bay-level-selector-nov-27.jpg)
 *The level selector on my Mac, captured November 27, 2026. Recreation Courtyard is marked active, with the other levels listed by chapter.*
 
-The [November 25 diary](/escape-from-butcher-bay/2026-11-25/) covered the game’s earlier control and rendering work. The recorded November 27 sweep marked 33 packages as producing lit frames, four as black and two as stalled. A separate selector test reported frames in two places that the sweep marked stalled, so those results need reconciling. I have not repeated the sweep for this entry, and a frame at a starting point is not a completed level or proof that the campaign is playable.
+The [November 25 diary](/escape-from-butcher-bay/2026-11-25/) covered earlier controls and rendering. The November 27 sweep reported 33 packages with lit frames, four black and two stalled, but a selector test conflicted on two. On November 28 I found that the capture checks could accept a package-open message without proving the frame belonged to the requested map. Those counts remain historical reports, not verified level coverage. A later Corporate Office run recorded five candidate lights after a detector fix; their positions and the current build's performance still need verification. The [comparison notes](https://github.com/itrimble/escape-from-butcher-bay#finding-the-missing-lights--november-28-2026) explain the same-frame views below.
 
-On November 28 I found that the related capture checks could accept a package-open message without proving a frame belonged to the requested map. The earlier counts remain the report of that run, not verified level coverage. A later Corporate Office run recorded five candidate lights after a detector fix; their positions and the current build's performance still need verification.
+![The same Butcher Bay arrival frame with ray tracing bypassed on the left and composited on the right](butcher-bay-arrival-rt-comparison-20261128.jpg)
+*The arrival view captured November 28, 2026. Both halves come from the same frame; the title overlay belongs to the capture.*
+
+<video controls preload="none" playsinline aria-label="Play the same-frame ray tracing comparison" poster="/assets/2026-11-27/butcher-bay-arrival-rt-comparison-20261128.jpg"><source src="/assets/2026-11-27/butcher-bay-arrival-rt-wipe-20261128.mp4" type="video/mp4">Your browser cannot play this video.</video>
+
+*The same November 28, 2026 frame with a moving divider. The wipe is an edit, not gameplay footage; both sides received the same display-gamma lift.*
+
+| Evidence | What it establishes |
+| --- | --- |
+| Level selector | The menu lists 39 packages; a listed package is not a completed level. |
+| November 27 sweep | The earlier 33 lit-frame report needs map-identity checks before it can count as coverage. |
+| November 28 light check | Five candidate lights were recorded in one Corporate Office view; their positions and wider behavior remain unverified. |
