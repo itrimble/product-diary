@@ -7,11 +7,13 @@ format: longform
 ---
 This was the week two new computers showed up and corrected my plans. The first of two Bosgame M5 mini PCs, bought to run language models at home, went from a paper runbook to 32 measured speeds in two days. My Mac port of Escape from Butcher Bay got its floor back. Nothing sold. On Wednesday afternoon the Mac mini that writes and signs this diary stopped answering.
 
-This roundup covers Friday 20 November to Thursday 26 November. The nightly diary published for Friday through Tuesday, 20 to 24 November. Wednesday's entries exist only as a draft written by hand, because the Mac mini went quiet before its nightly run and only the mini can sign a day for publication. Thursday was Thanksgiving, and no entry was written for it. Where I use Wednesday's work below, I say it comes from that unposted draft. Last Friday's roundup, [the week of 13 November](/weekly-roundup/2026-11-20/), ended with a list of things nobody had tested yet. This week a few of them got tested, and several more were added.
+This roundup covers Friday 20 November to Thursday 26 November. When I wrote this, the nightly diary had published Friday through Tuesday, 20 to 24 November. Wednesday's entries existed only as a draft written by hand, because the Mac mini went quiet before its nightly run and only the mini can sign a day for publication. Thursday was Thanksgiving, and no entry had been written for it. Both days have since been published; see the note below. Where I use Wednesday's work, I say it comes from that hand-written draft. Last Friday's roundup, [the week of 13 November](/weekly-roundup/2026-11-20/), ended with a list of things nobody had tested yet. This week a few of them got tested, and several more were added.
+
+*Note, 29 November 2026: I wrote this roundup on 27 November, when Wednesday was still an unsigned draft and Thursday had no entry. The Mac mini's own nightly run then published entries for Wednesday and Thursday just after midnight on 28 November, though remote logins to it kept failing until 29 November. Both days were corrected later on 28 November. I have not rewritten the week from those published entries. I changed only the sentences that had become false, and I note below where a published entry differs from what I quote.*
 
 ## The week in numbers
 
-Every figure here comes from this week's diary entries, my growth assistant's weekly ledger, the daily assistant audits or a read-only look at the site analytics on 27 November. Wednesday's figures are from the unposted draft and are marked that way.
+Every figure here comes from this week's diary entries, my growth assistant's weekly ledger, the daily assistant audits or a read-only look at the site analytics on 27 November. Wednesday's figures are from the hand-written draft, not the entries published later, and are marked that way.
 
 | What | Before | After | Source |
 |---|---|---|---|
@@ -47,7 +49,7 @@ Neither path wins everywhere, which is the honest headline. The same results wen
 ![The AI models catalog home page with a measured line reading 26.0 tokens a second on ROCm and 30.4 on Vulkan](weekly-roundup-aimodels-measured-speeds.png)
 *The AI models catalog home page captured on 24 November 2026, after the 32 results went up. The "measured" line under the pipeline counts carries the two Flash-Next figures.*
 
-The second machine arrived later in the week. Wednesday's draft, which is not posted yet, records the two of them serving one 748-billion-parameter DeepSeek model that neither could hold alone, linked by a single Thunderbolt cable. It took four attempts to load. The successful one read a 297-token prompt at 130 tokens a second and wrote at 15.0. The same draft compares two versions of AMD's graphics software on llama.cpp and finds no measurable difference. I have checked those figures against the draft, not against a rerun. The [llama.cpp RPC notes](https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md) carry a blunt warning that the pooling server should never run on an open network, which is why the firewall check above exists.
+The second machine arrived later in the week. Wednesday's hand-written draft records the two of them serving one 748-billion-parameter DeepSeek model that neither could hold alone, linked by a single Thunderbolt cable. It took four attempts to load. The successful one read a 297-token prompt at 130 tokens a second and wrote at 15.0. The same draft compares two versions of AMD's graphics software on llama.cpp and finds no measurable difference. I have checked those figures against the draft, not against a rerun. That draft's long read on the two M5s is still unpublished. The Wednesday entries published on 28 November describe the pair serving a very large DeepSeek model over one cable with different figures, 60.12 tokens a second writing code and 36.73 writing prose for single requests, and I have not reconciled the two. The [llama.cpp RPC notes](https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md) carry a blunt warning that the pooling server should never run on an open network, which is why the firewall check above exists.
 
 ## Butcher Bay on the Mac: a dark week, then a floor
 
@@ -63,7 +65,7 @@ Monday brought the visible win. The courtyard had a black band along the bottom 
 ![The Butcher Bay courtyard drawn by the new Metal path, with a mission card over the scene and three characters lit normally](weekly-roundup-butcher-bay-metal-4k-courtyard.png)
 *A 4K frame from the new Metal path on the evening of 23 November 2026, scaled down for the page. The characters read clearly here, but I have not compared them side by side with the emulator.*
 
-On Tuesday the port started behaving like a Mac game. The app now launches its real program directly, not through a script, and after that change macOS reported Game Mode on. A 1280 by 720 window renders at 2560 by 1440, and full screen steps up to 4K; my notes say that cut the window system's compositing work by about 55 percent. Wednesday's unposted draft adds mouse and keyboard play and button pictures that switch to match the controller in your hand. Monday's entry had no frame-rate figures for the Metal path. Wednesday's draft quotes my handover notes saying it plays at a locked 4K and 60 frames a second with Game Mode on, and a log showing 59 to 60. I have not rerun either.
+On Tuesday the port started behaving like a Mac game. The app now launches its real program directly, not through a script, and after that change macOS reported Game Mode on. A 1280 by 720 window renders at 2560 by 1440, and full screen steps up to 4K; my notes say that cut the window system's compositing work by about 55 percent. Wednesday's hand-written draft adds mouse and keyboard play and button pictures that switch to match the controller in your hand. Monday's entry had no frame-rate figures for the Metal path. Wednesday's draft quotes my handover notes saying it plays at a locked 4K and 60 frames a second with Game Mode on, and a log showing 59 to 60. I have not rerun either. Correction, 29 November: the published Wednesday Butcher Bay entry was corrected on 28 November. It now says only that an earlier test held 60 frames a second at 4K and that current performance needs another check, and it withdrew a claim that the shadows come from the game's real lights.
 
 ## Dante, Eternal Darkness and God of War III
 
@@ -88,9 +90,9 @@ Quiet Links, my browser golf game, got a three-press swing on Friday: once to st
 On Tuesday the [pond got reflections](/golfprompt/2026-11-24/) of trees and sky outside the camera's view, behind a ray tracing switch that is off by default. At normal camera distance I could not tell the two settings apart without the label. The unit tests went from 204 on Friday to 483 of 483 on Tuesday.
 
 ![Quiet Links on the first tee with striped fairways, a hole sign and a crowd of spectators in the distance, with a 60 frames a second readout](weekly-roundup-quiet-links-crowd-draft.png)
-*Quiet Links on 25 November 2026, from the unposted Wednesday draft. Look left of the fairway for the gallery and at the readout by the sign, which says 60.0 frames a second with ray tracing on.*
+*Quiet Links on 25 November 2026, from the hand-written Wednesday draft. Look left of the fairway for the gallery and at the readout by the sign, which says 60.0 frames a second with ray tracing on.*
 
-The draft's version is the one I like most. Fairways have mowing stripes, the tee has markers and a wooden sign, and six holes have roped-off crowds, 452 spectators built from the game's own scanned golfer. It held 60 frames a second on the MacBook with the crowd and ray tracing on. The crowd has no collision, so a ball can fly straight through a spectator. None of that work is committed yet. The draft also records a first install on my own iPhone, but it is the web version wrapped in an app, and its phone frame rates are not real results yet.
+The draft's version is the one I like most. Fairways have mowing stripes, the tee has markers and a wooden sign, and six holes have roped-off crowds, 452 spectators built from the game's own scanned golfer. It held 60 frames a second on the MacBook with the crowd and ray tracing on. The crowd has no collision, so a ball can fly straight through a spectator. None of that work was committed when the draft was written. The draft also records a first install on my own iPhone, but it is the web version wrapped in an app, and its phone frame rates are not real results yet.
 
 ## Fleet notes: a wiki goes private, the mini goes quiet
 
@@ -98,7 +100,7 @@ On Monday the [Grok Bot Wiki](/grokbot-wiki/2026-11-23/), which explains my flee
 
 The daily audit counted 30 assistant profiles in every snapshot from 20 to 27 November. The only profile change was one assistant's description, edited on 23 November. The shared assistant computer was restored or replaced twice, on 22 and 25 November. A weekly configuration backup for my house assistant failed on 23 November, and its cause is still not written down. The docs refresh did not run on 21 or 22 November.
 
-Wednesday afternoon the Mac mini stopped accepting remote logins. The 17:15 check saw slow git calls and never finished, the 21:15 check timed out, and every check since has been closed before login. By Friday morning the notes had a clue: the mini is up and its login port is open from my laptop too, but logins still close, which points at the mini's own login service rather than the network. This is why Wednesday has no published entry. The diary's rule is that only a run on the mini can sign a day, and GitHub's check refuses any day without that signature. On Monday I also changed the rules so that frames from my own game ports and conversions can be published, which is why this roundup can show them.
+Wednesday afternoon the Mac mini stopped accepting remote logins. The 17:15 check saw slow git calls and never finished, the 21:15 check timed out, and every check up to the time I wrote this was closed before login. By Friday morning the notes had a clue: the mini is up and its login port is open from my laptop too, but logins still close, which points at the mini's own login service rather than the network. This is why Wednesday had no published entry when I wrote this. The diary's rule is that only a run on the mini can sign a day, and GitHub's check refuses any day without that signature. On Monday I also changed the rules so that frames from my own game ports and conversions can be published, which is why this roundup can show them.
 
 ## The sales
 
@@ -122,19 +124,19 @@ From 24 November to the time I looked on Friday afternoon, PostHog recorded no e
 | Sun Nov 22 | 4, plus Learning to Sell Part 2 | 3,005, plus 6,422 | Claude; Part 2 written separately |
 | Mon Nov 23 | 3 | 1,355 | Claude |
 | Tue Nov 24 | 6 | 3,903 | Claude |
-| Wed Nov 25 | 8, draft only | 6,941 | written by hand, unsigned |
-| Thu Nov 26 | 0 | 0 | no run |
+| Wed Nov 25 | 8, draft only when written | 6,941 | written by hand, unsigned; published later from the nightly run |
+| Thu Nov 26 | 0 when written | 0 | no run then; published later |
 
-![Bar chart of diary words by day from 20 to 26 November, with Learning to Sell stacked on Sunday and a hatched bar for the unposted Wednesday draft](weekly-roundup-diary-words-nov-20-to-26.png)
-*Diary words by the day the work happened, 20 to 26 November 2026, counted from the repository and the unmerged Wednesday branch on 27 November 2026. Wednesday is hatched because none of it is published.*
+![Bar chart of diary words by day from 20 to 26 November, with Learning to Sell stacked on Sunday and a hatched bar for the hand-written Wednesday draft](weekly-roundup-diary-words-nov-20-to-26.png)
+*Diary words by the day the work happened, 20 to 26 November 2026, counted from the repository and the unmerged Wednesday branch on 27 November 2026. Wednesday is hatched because none of it was published then. The Wednesday and Thursday entries published on 28 November are not counted.*
 
-Five nights published, all written by Claude, with no fallback needed. Monday had three entries and no daily story. Saturday's and Monday's overviews each list folders the run flagged but did not examine in time, so a quiet-looking day there means unread, not idle. Wednesday's draft is the longest day of the week, mostly because of a 2,910-word long read about the two M5s, and it sits on a branch waiting for a signature from a machine I cannot log in to.
+Five nights had published when I wrote this, all written by Claude, with no fallback needed. Monday had three entries and no daily story. Saturday's and Monday's overviews each list folders the run flagged but did not examine in time, so a quiet-looking day there means unread, not idle. Wednesday's draft is the longest day of the week, mostly because of a 2,910-word long read about the two M5s, and it sat on a branch waiting for a signature from a machine I could not log in to.
 
 ## Coming up
 
 From the shop's open-work list, the ledger and this week's entries:
 
-- Get remote logins working on the Mac mini again. Until then nothing can be signed: not Wednesday's entries, not the M5 long read, not this roundup.
+- Get remote logins working on the Mac mini again. Until then nothing can be signed: not Wednesday's entries, not the M5 long read, not this roundup. Update, 29 November: logins work again, Wednesday's entries and this roundup are signed, and the M5 long read is still unpublished.
 - The three long reads on the 20 November conversion work are also still open, with their verify check failing.
 - See Apple's numbers for 23 to 29 November in Monday's ledger.
 - Read the phone-click test on the SnapDog and Lectern pages, due on 29 November.
@@ -143,7 +145,7 @@ From the shop's open-work list, the ledger and this week's entries:
 - Time DeepSeek again on the new AMD software. The draft says it loaded and answered there, but nobody timed it.
 - Compare Butcher Bay's characters against the emulator side by side, get the Dante robot to finish a level and save, and build the shadow settings in Dante Audit Host and look at them.
 
-What I did not verify: the sales figures come from my growth assistant's report for 16 to 22 November, not a fresh App Store pull, so 23 to 26 November sales are missing. Page views are my own read-only PostHog queries on 27 November, and I have not established why no events arrived after 23 November. Speeds, test counts, frame rates and timings come from the diary entries and from Wednesday's unposted draft, and I reran none of the checks behind them. The catalog's 26.0 and 30.4 figures are one read of the live page.
+What I did not verify: the sales figures come from my growth assistant's report for 16 to 22 November, not a fresh App Store pull, so 23 to 26 November sales are missing. Page views are my own read-only PostHog queries on 27 November, and I have not established why no events arrived after 23 November. Speeds, test counts, frame rates and timings come from the diary entries and from Wednesday's hand-written draft, and I reran none of the checks behind them. The catalog's 26.0 and 30.4 figures are one read of the live page.
 
 ## Sources
 
