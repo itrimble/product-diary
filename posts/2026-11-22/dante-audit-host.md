@@ -11,4 +11,4 @@ Two fixes mattered for the difficulty-screen test. The Start button was not bein
 
 Two things I tried did not work out. An opt-in rescue for the game's scripting engine caught a jump I injected on purpose, but my fake error was not a valid script error, and the next step crashed on empty data. That is not a recovery test and I am not calling it one. A gentler way of pacing the audio is also optional and has not been shown to fix the memory-freeing loop it was meant for.
 
-I have no picture, because the only frames are from a commercial game. The notes say the game data stays private, and I am keeping to that. I did not test with a physical controller, and no automated run has finished a level yet.
+The game data stays private. I did not test with a physical controller, and no automated run has finished a level yet.
