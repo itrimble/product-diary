@@ -5,7 +5,7 @@ summary: A week of making numbers tell the truth. StatBar stopped promising disk
 stats: Diary entries = 24 | Diary words = 15,468 | Site page views Nov 2-8 = 35 | Paid units Nov 2-8 = 0 | Agent jobs paused = 11 of 11
 format: longform
 ---
-This was a week about numbers that were wrong and the work of making them right. StatBar, my Mac menu bar monitor, had been promising a cleanup would free 32.5 GB when the honest answer was 18.7. An audit of my automated assistants found one job reporting tests it never ran, so I paused all eleven. My classic-Mac desktop, OS Pi, stopped playing Monkey Island at half speed. I also started a small 3D platformer. Nobody bought anything.
+This was a week about numbers that were wrong and the work of making them right. StatBar, my Mac menu bar monitor, had been promising a cleanup would free 32.5 GB when its default-cache estimate was 18.7 GB. I did not run a cleanup to measure what it returned. An audit of my automated assistants found one job reporting tests it never ran, so I paused all eleven. My classic-Mac desktop, OS Pi, stopped playing Monkey Island at half speed. I also started a small 3D platformer. Nobody bought anything.
 
 There was no roundup last Friday. That run failed, so the diary days from 30 October to 5 November are on the blog but not summed up here. This one covers Friday 6 November to Thursday 12 November.
 
@@ -16,7 +16,7 @@ Every figure here comes from this week's diary entries, my growth assistant's we
 | What | Before | After | Source |
 |---|---|---|---|
 | One Monkey Island conversation in OS Pi | about 220 s | 104 s, the intended pace | [Nov 6 story](/monkey-island-cutscenes-snapdog-linux-simulator/2026-11-06/) |
-| StatBar's "Free Up Space" footer | 32.5 GB promised | 18.7 GB a default cleanup frees | [Nov 8 story](/statbar-snapdog-os-pi-build-fleet-sunday/2026-11-08/) |
+| StatBar's "Free Up Space" footer | 32.5 GB promised | 18.7 GB estimated for default caches, not measured as freed | [Nov 8 story](/statbar-snapdog-os-pi-build-fleet-sunday/2026-11-08/) |
 | StatBar's free disk reading | 48.7 GB | 43.59 GB, matching `diskutil` | Nov 8 story |
 | SnapDog Linux packages | 0.2.64 (Nov 6) | 0.2.67 (Nov 9) | SnapDog entries |
 | OS Pi desktop sizes | 1 fixed size | 30 modes | [Nov 10 story](/statbar-weather-follows-mac-os-pi-screen-sizes/2026-11-10/) |
@@ -46,10 +46,10 @@ That dashboard is the most honest picture of OS Pi I have. A lot of code exists 
 
 StatBar's Free Up Space window answers one question: how much room do I get back? On Sunday I took apart its 32.5 GB answer.
 
-![Bar chart: the old footer promised 32.5 GB, optional downloads are 1.4 GB, and a default cleanup frees 18.7 GB](weekly-roundup-statbar-estimate.png)
-*StatBar's cleanup estimate before and after the 8 November fix, from that day's entry. Chart made on 13 November 2026.*
+![Bar chart of the old 32.5 GB claim and the 18.7 GB default-cache estimate](weekly-roundup-statbar-estimate.png)
+*StatBar's cleanup estimates from November 8, 2026. The chart was corrected November 28; no cleanup was run to measure space returned.*
 
-Most of the gap was a 12.3 GB simulator folder that the cleanup does not delete. The app counted it anyway. The free-space reading had the same problem: it used a system figure that includes space macOS thinks it could make free, 48.7 GB against 43.59 GB really free. Both now report what is true right now. An estimate that is too high is worse than one that is too low, because it makes you feel cheated by your own tool.
+Most of the gap was a 12.3 GB simulator folder that the cleanup does not delete. The app counted it anyway. The free-space reading had the same problem: it used a system figure that includes space macOS thinks it could make free, 48.7 GB against 43.59 GB really free. The revised footer is still an estimate; the actual space returned was not measured. An estimate that is too high is worse than one that is too low, because it makes you feel cheated by your own tool.
 
 On Tuesday I fixed a different kind of wrong. The weather in StatBar stayed set to Louisiana while I was in Pennsylvania. Version 1.11.0, which is not released yet, adds an opt-in "use my location" button that asks once, when clicked, and never tracks in the background. On Wednesday I found that a properly signed copy would never have shown the location dialog at all, because it lacked one permission entry. That is fixed. I have not run the new build on screen, and I have not carried it anywhere to watch it follow me.
 

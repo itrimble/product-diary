@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "date": "2026-11-20",
+  "reviewed_at": "2026-11-29T01:54:21.767350+00:00",
+  "reason": "Retrospective evidence table review used a limited later source inventory; the original survey remains unchanged.",
+  "original_survey_sha256": "b3ec7cb33d80b959028db1a8b0061be2e7af433b00b4183243211f3827562b92",
+  "source_receipt_sha256": "1505166c6d9c9970367f3e092591e363adb6e05d7c7b77bce3df75d1595687e0"
+}

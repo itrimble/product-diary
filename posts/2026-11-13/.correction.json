@@ -1,8 +1,11 @@
 {
   "version": 1,
   "date": "2026-11-13",
-  "reviewed_at": "2026-11-28T22:29:29.148619+00:00",
-  "reason": "Retrospective review of dated project evidence after an incomplete original survey.",
+  "reviewed_at": "2026-11-29T01:54:21.768605+00:00",
+  "reason": "Retrospective corrections use the original survey and a partial source inventory that includes the roundup publication commit.",
   "original_survey_sha256": "3cd9d468528e27cc5204fdd6c1dfd5f70e638eefffa1e84babcf954eb7487c54",
-  "source_receipt_sha256": "e7cd0c7d0a18e51da08b2d5b799250ea336a96a5156f0e1caab9f5ba05057951"
+  "source_receipt_sha256": "e7cd0c7d0a18e51da08b2d5b799250ea336a96a5156f0e1caab9f5ba05057951",
+  "entry_folders": {
+    "weekly-roundup.md": "product-diary"
+  }
 }
