@@ -3,7 +3,7 @@ project: Daily Story
 title: StatBar Fixes a 32.5 GB Promise While SnapDog Records
 summary: StatBar stopped overpromising disk space, SnapDog's Linux test mode learned to stop a recording, and OS Pi ran old games further on Sunday.
 format: longform
-stats: OS Pi commits = 127 | StatBar claimed = 32.5 GB | StatBar real default cleanup = 18.7 GB | SnapDog Linux tests = 121
+stats: OS Pi commits = 127 | StatBar claimed = 32.5 GB | Default cache estimate = 18.7 GB | SnapDog Linux tests = 121
 ---
 StatBar, my Mac menu bar tool for developers, had been telling me a cleanup would free 32.5 GB of disk space, and that number was wrong. On Sunday I found out why and made the estimate honest. SnapDog's Linux version also learned to stop a screen recording it had started, and my classic-Mac-style desktop, OS Pi, got a very long day of work.
 
@@ -13,9 +13,9 @@ I should say up front what Sunday was not. It was not a launch day. Nothing ship
 
 The Free Up Space window in StatBar is meant to answer one question: how much room do I get if I clean up? On Sunday I looked at a screenshot of that dialog and did not trust the footer. It read 32.5 GB. The saved scan summed to 32,482,402,304 bytes, and I took it apart. The full story is in [the StatBar entry for the day](/statbar/2026-11-08/).
 
-| Part of the 32.5 GB | Size | Would a default cleanup free it? |
+| Part of the 32.5 GB | Estimated size | How the default cleanup treats it |
 |---|---|---|
-| Default caches (uv, pip, npm, Homebrew, Xcode build data) | 18.7 GB | Yes |
+| Default caches (uv, pip, npm, Homebrew, Xcode build data) | 18.7 GB | Selected by default; actual space returned was not measured |
 | Optional Hugging Face and Playwright downloads | 1.4 GB | Only if I tick them |
 | Whole simulator Devices folder | 12.3 GB | No |
 
