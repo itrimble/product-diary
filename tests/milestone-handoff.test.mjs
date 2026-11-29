@@ -17,6 +17,7 @@ test("historical correction binds both receipts and discloses incomplete coverag
   for (const p of ["bin", `posts/${day}`, "logs/surveys"]) fs.mkdirSync(path.join(dir, p), { recursive: true });
   for (const p of ["example", "created-later", "third-new"]) fs.mkdirSync(path.join(projects, p), { recursive: true });
   fs.copyFileSync(path.join(repo, "bin/validate-entries.mjs"), path.join(dir, "bin/validate-entries.mjs"));
+  fs.copyFileSync(path.join(repo, "bin/video-policy.mjs"), path.join(dir, "bin/video-policy.mjs"));
   const survey = path.join(dir, "logs/surveys", `${day}.tsv`), source = path.join(root, "source.json");
   const correction = path.join(dir, "posts", day, ".correction.json"), overview = path.join(dir, "posts", day, "index.md");
   fs.writeFileSync(survey, "example\tcommits:0\ncreated-later\terror:unreadable\n");
@@ -208,6 +209,7 @@ test("remote-only changed project qualifies without altering the local survey", 
   fs.mkdirSync(path.join(dir, "logs/surveys"), { recursive: true });
   fs.mkdirSync(path.join(projects, "example"), { recursive: true });
   fs.copyFileSync(path.join(repo, "bin/validate-entries.mjs"), path.join(dir, "bin/validate-entries.mjs"));
+  fs.copyFileSync(path.join(repo, "bin/video-policy.mjs"), path.join(dir, "bin/video-policy.mjs"));
   const survey = path.join(dir, "logs/surveys", `${day}.tsv`);
   const original = "example\tcommits:0\n"; fs.writeFileSync(survey, original);
   fs.writeFileSync(path.join(dir, "posts", day, "index.md"), "A day with project work.\n");

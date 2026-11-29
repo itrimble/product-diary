@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { videoProblems } from "./video-policy.mjs";
 import { fileURLToPath } from "node:url";
 
 const date = process.argv[2];
@@ -419,6 +420,7 @@ for (const f of entries) {
   const src = fs.readFileSync(path.join(DAY, f), "utf8");
   scanShared(f, src);
   const { meta, body } = frontmatter(src);
+  for (const problem of videoProblems(body, date, assets)) bad(f, problem);
 
   if (!meta) {
     bad(f, "no frontmatter block");
@@ -665,7 +667,12 @@ for (const f of entries) {
 // Orphan assets are a smell, not a failure, but say so.
 const referenced = new Set();
 for (const f of entries) {
-  for (const m of fs.readFileSync(path.join(DAY, f), "utf8").matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) referenced.add(m[1]);
+  const body = fs.readFileSync(path.join(DAY, f), "utf8");
+  for (const m of body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) referenced.add(m[1]);
+  for (const m of body.matchAll(/<(?:source|video)\b[^>]*\b(?:src|poster)="([^"]+)"/gi)) {
+    const prefix = `/assets/${date}/`;
+    if (m[1].startsWith(prefix)) referenced.add(m[1].slice(prefix.length));
+  }
 }
 const orphans = [...assets].filter((a) => !a.startsWith(".") && !referenced.has(a));
 
