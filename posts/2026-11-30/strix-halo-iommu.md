@@ -35,7 +35,7 @@ I measured three engines:
 - **llama.cpp on ROCm and on Vulkan**, build b12779. I ran a dense model (Qwen3.8 27B) and a mixture-of-experts model (Gemma 4 26B-A4B), with flash attention on.
 - **Three runs of everything**, under the lab's GPU lock, with nothing else on the GPU. The GPU held about 2,900 MHz and 135 to 139 W on both sides.
 
-![The BIOS CPU Configuration screen on strix2 with IOMMU (AMD-Vi) set to Disabled. SMT is also Disabled. NX Mode, SVM Mode, Core Performance Boost and PSS Support are Enabled.](strix2-bios-iommu-setting.jpg)
+![The BIOS CPU Configuration screen on strix2 with IOMMU (AMD-Vi) set to Disabled. NX Mode, SVM Mode, SMT, Core Performance Boost and PSS Support are Enabled.](strix2-bios-iommu-setting.jpg)
 
 *strix2's firmware CPU Configuration page on 30 November 2026 at about 2:12 pm Central, with IOMMU (AMD-Vi) set to Disabled for the "off" half of the test. Photographed on the monitor I plugged in for the occasion.*
 
