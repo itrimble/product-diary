@@ -1,0 +1,1 @@
+I tested a popular firmware tip for these local-AI machines and measured almost no gain on the engine I actually use. One other way of running models got a few percent faster, and turning the switch off in the firmware broke the cable between my two boxes. The full write-up is the long article for today.
