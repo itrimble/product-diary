@@ -1,0 +1,1 @@
+Today's long article is about the Eternal Darkness trailer and the Steam Deck: five cuts, a grader, the game's own prologue, and the one claim still unproven, a real memory-card save. Only that article was written for this day; the project survey came later and source coverage was incomplete.
