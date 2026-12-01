@@ -66,9 +66,9 @@ Two later runs still ended without a save, with the boss at best around 72 perce
 
 *The same page after I changed Internal Resolution to 3x (4K) on 20 November 2026; the title bar says the setting saved and a restart is required.*
 
-## Eternal Darkness holds 60 in a window
+## Eternal Darkness reaches 4K, the television and the Deck
 
-The [Eternal Darkness entry](/eternal-darkness/2026-11-20/) is a modest win. My Mac conversion of the 2002 GameCube horror game, which [Nintendo published](https://en.wikipedia.org/wiki/Eternal_Darkness), ran in a window on my MacBook Pro and sat at 60 frames a second on the title screen at 19:45. It read 58 on the Nintendo logo and dipped to between 48 and 51 during the opening movie. I did not time a fight or a corridor walk, so I would not call it a lock.
+The [Eternal Darkness longform entry](/eternal-darkness/2026-11-20/) is now the full story rather than a windowed result. The Mac build holds a steady 60 at 1280 by 720 and at 2560 by 1440, draws at 4K in a 21:9 window, and carries a brightness slider that reaches black; the Apple TV build runs at 1080p and 59.94 Hz. The Linux build now runs on a Steam Deck at 60 under `gamescope`, and the Windows package draws at 59 to 60 through Apple's translation layer on this Mac. The entry also records what did not hold: the frame rate dips in a fight, the Deck's window sits at 20 fps in Desktop Mode because the compositor throttles it, and the shipped Deck package was missing two libraries until the packager was fixed.
 
 ![The Nintendo logo in the Eternal Darkness window with a 58 FPS overlay](eternal-darkness-nintendo-logo-58fps.png)
 
