@@ -76,6 +76,11 @@ first paragraph should still have learned something true and complete.
   `preload="none"`, no autoplay, and an immediately following italic caption with the capture date and what the clip
   shows. Use absolute `/assets/YYYY-MM-DD/filename` paths for both poster and `<source>`. Review the whole clip for
   rights and privacy; identify edited comparisons as edits. Supply captions or a transcript when speech is present.
+- **Optional audio:** use one self-hosted MP3, OGG, Opus, M4A or WAV from the day's assets, native controls,
+  `preload="none"` or `"metadata"`, no autoplay, a `<source>` element rather than a `src` attribute, and an
+  immediately following italic caption with the capture date and what the sound is. Use absolute
+  `/assets/YYYY-MM-DD/filename` paths. Anything with speech also needs a transcript in the entry; review the whole
+  recording for rights, privacy and anything said in the room.
 - **Try for a picture.** Run `bin/shot-project.sh <folder> <date>` for each
   project you write about and include what it returns. It prints a filename on
   success or a one-line reason it could not, and never fails the run. A reason
