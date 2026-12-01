@@ -1,0 +1,1 @@
+DeepSeek Harness is the browser-based coding workspace I use to run DeepSeek models against projects on my Macs. Its public-facing entry point stays behind an authenticated reverse proxy, while the service itself listens only on the host. The deployment now has redacted logs, reproducible private configuration, multi-Mac browser verification and a separate network-storage mirror.
