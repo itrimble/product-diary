@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { videoProblems } from "./video-policy.mjs";
+import { audioProblems } from "./audio-policy.mjs";
 import { fileURLToPath } from "node:url";
 
 const date = process.argv[2];
@@ -421,6 +422,7 @@ for (const f of entries) {
   scanShared(f, src);
   const { meta, body } = frontmatter(src);
   for (const problem of videoProblems(body, date, assets)) bad(f, problem);
+  for (const problem of audioProblems(body, date, assets)) bad(f, problem);
 
   if (!meta) {
     bad(f, "no frontmatter block");
