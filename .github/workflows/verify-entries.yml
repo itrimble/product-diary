@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install dependencies
+        run: npm ci --silent || npm install --silent
+
       - name: Verify test suite
         run: node --test tests/*.test.mjs
 
@@ -48,7 +51,6 @@ jobs:
         if: steps.days.outputs.days != ''
         run: |
           set -e
-          npm ci --silent || npm install --silent
           fail=0
           for d in ${{ steps.days.outputs.days }}; do
             echo "::group::$d"

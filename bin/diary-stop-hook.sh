@@ -7,8 +7,8 @@ set -uo pipefail
 
 DIARY_REPO=$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/.." && pwd)
 # When installed via symlink in ~/.claude/hooks/, resolve back to ~/projects/product-diary
-[ -x "$DIARY_REPO/bin/spawn-diary-draft.sh" ] || DIARY_REPO="$HOME/projects/product-diary"
-[ -x "$DIARY_REPO/bin/spawn-diary-draft.sh" ] || exit 0
+[ -f "$DIARY_REPO/bin/spawn-diary-draft.sh" ] || DIARY_REPO="$HOME/projects/product-diary"
+[ -f "$DIARY_REPO/bin/spawn-diary-draft.sh" ] || exit 0
 
 PROJECTS_ROOT=${DIARY_PROJECTS_ROOT:-$HOME/projects}
 PAYLOAD=$(cat 2>/dev/null || true)
@@ -48,8 +48,8 @@ if compgen -G "$PROJ_DIR/content/blog/${TODAY}-*" >/dev/null 2>&1 || compgen -G 
 fi
 
 if [ -n "${DIARY_STOP_HOOK_DRY_RUN:-}" ]; then
-  exec "$DIARY_REPO/bin/spawn-diary-draft.sh" --project "$PROJ_DIR" --date "$TODAY" --dry-run
+  exec bash "$DIARY_REPO/bin/spawn-diary-draft.sh" --project "$PROJ_DIR" --date "$TODAY" --dry-run
 fi
 
-"$DIARY_REPO/bin/spawn-diary-draft.sh" --project "$PROJ_DIR" --date "$TODAY" --backend auto >/dev/null 2>&1 &
+bash "$DIARY_REPO/bin/spawn-diary-draft.sh" --project "$PROJ_DIR" --date "$TODAY" --backend auto >/dev/null 2>&1 &
 exit 0
