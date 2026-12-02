@@ -7,3 +7,5 @@ logs/
 logs/rejected/
 logs/surveys/
 .ruv-swarm/
+remotion/node_modules/
+remotion/out/

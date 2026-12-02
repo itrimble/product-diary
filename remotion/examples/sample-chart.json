@@ -1,0 +1,34 @@
+{
+  "template": "MeasuredChart",
+  "slug": "eternal-darkness-trailer-cut",
+  "durationSeconds": 6,
+  "kicker": "Eternal Darkness · Trailer Cut",
+  "title": "Visual variety tripled by the sixth cut",
+  "subtitle": "Measured from trailer cut files and Steam Deck journal",
+  "bars": [
+    {
+      "label": "Fourth cut",
+      "value": 19,
+      "max": 22,
+      "unit": "shots",
+      "note": "Only 5 distinct visuals (grader score: 96)"
+    },
+    {
+      "label": "Sixth cut",
+      "value": 15,
+      "max": 22,
+      "unit": "shots",
+      "note": "11 distinct visuals (grader score: 80)",
+      "highlight": true
+    },
+    {
+      "label": "Steam Deck",
+      "value": 60.19,
+      "max": 65,
+      "unit": "Hz",
+      "decimals": 2,
+      "note": "Audio queue 1.0002x, zero throttles (1 Dec)"
+    }
+  ],
+  "footer": "Chart from measured results, not a screen recording · 1 Dec 2026 · grade_trailer.py & journalctl"
+}

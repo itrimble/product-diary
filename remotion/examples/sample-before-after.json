@@ -1,0 +1,12 @@
+{
+  "template": "BeforeAfter",
+  "slug": "eternal-darkness-prologue-frames",
+  "durationSeconds": 6,
+  "kicker": "Eternal Darkness · Prologue Capture",
+  "title": "Two moments from the 24-second trailer cut",
+  "beforeLabel": "Frame 1.0 s",
+  "afterLabel": "Frame 3.0 s",
+  "beforeImage": "../../posts/2026-12-01/assets/frame-1.0.png",
+  "afterImage": "../../posts/2026-12-01/assets/frame-3.0.png",
+  "footer": "Edited comparison from 1 December 2026 capture · AURORA_FRAME_DUMP"
+}
