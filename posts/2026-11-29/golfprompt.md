@@ -1,16 +1,16 @@
 ---
 project: Golfprompt
 title: Quiet Links Keeps Your Club and Aim When Weather Changes
-summary: Changing the weather in my browser golf game no longer swaps your chosen club and aim, and rain no longer gets left behind when the camera jumps.
+summary: Changing the weather in my browser golf game no longer overrides your chosen club and aim, and rain no longer gets left behind on camera cuts.
 ---
-In my browser golf game, changing the weather used to undo your decision. I would pick a driver and line up a shot, switch to rain, and the game would quietly replace both with the caddie's own advice. That is fixed. Your club, aim and distance now stay put while the caddie reads the new conditions. Rain also stopped being left behind when the camera jumps from the tee to the flag.
+In my browser golf game, changing the weather mid-hole used to overwrite your own setup. I'd pick a driver, line up a tee shot, toggle rain on, and the game would swap both my club and my aim for the caddie's default suggestion. That's fixed now: your club, aim, and target distance stay locked in while the caddie recalculates advice for the new conditions, and rain particles stop lagging behind whenever the camera jumps between tee and green.
 
-The weather bug was easy to reproduce. On the second hole at Quiet Links 2, my 32.1 metre target and aim of minus 1.633 radians became the caddie's 64.4 metres and minus 0.491 after the switch. In a browser check of the new code, everything held after rain advice finished, and again when I changed rain to fog with the on-screen button. I added a regression test. On an older build it showed the driver turning into a wedge.
+Reproducing the bug was straightforward on Quiet Links hole 2, where toggling rain flipped a 32.1-metre driver setup at -1.633 radians into the caddie's 64.4-metre, -0.491-radian pick. Browser checks on the new code held steady across both rain and fog toggles, and a new regression test caught the older build downgrading the driver to a wedge.
 
 ![Quiet Links 2 in rain, with the chosen driver and line still in place](quiet-links-rain-weather-choice.png)
 
 *Quiet Links 2 in a MacBook browser at 12:15 a.m. on 29 November 2026: rain has arrived and the driver and line I chose are unchanged.*
 
-The rain fix was a distance cap. Drops moved at most one rain-box width per frame, so a cut to the flag view left all 1,920 of them outside the box. Now they wrap across any distance, and all 1,920 landed inside after the flag, overhead and return cuts. A short rain sample measured 16.7 ms at the 95th percentile with no frame over 33 ms. That is one browser, not a phone. I also fixed the camera when dragged sideways: it was pulling closer and lower, and the radius now holds at 5.745 metres.
+The rain glitch was a per-frame movement cap that only shifted drops by one rain-box width at a time, stranding all 1,920 drops offscreen whenever the camera jumped to the flag. Wrapping particles across any camera distance kept all 1,920 drops inside the frame across flag, overhead, and tee cuts, holding a short desktop browser sample to 16.7 ms at the 95th percentile with zero frames past 33 ms (phones are still untested). I also fixed sideways camera drag pulling closer and lower, locking the orbit radius at 5.745 metres.
 
-The full browser run passed 127 of 127 after the rain fix. A later run passed 129 of 130, with the weather test losing its page and no cause found. A daily-challenge test had a race in its three-click input; I added waits. Tree collision is a scratch experiment only: a ball struck beside a tree rebounded about 60 degrees, and my candidate held near 12 degrees, but it is not in the game. The earlier [three-course entry](/golfprompt/2026-11-27/) has the background.
+Test runs weren't spotless: the full Playwright suite passed 127 of 127 right after the rain fix, then hit 129 of 130 later when the weather spec lost its page without an obvious cause, and I added waits to calm a three-click race in the daily-challenge test. Tree collision also remains a scratch experiment (balls clipped near trunks rebounded around 60 degrees against my 12-degree target), sitting outside the live build described in [the three-course entry](/golfprompt/2026-11-27/).

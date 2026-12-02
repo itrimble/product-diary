@@ -4,6 +4,24 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
+const IGNORED_MARKDOWN = new Set(["agents.md", "claude.md", "readme.md", "log.md", "review.md", "x-post.md", "x.md"]);
+
+function readManifest(folder) {
+  const manifestPath = path.join(folder, "manifest.json");
+  try {
+    const stat = fs.lstatSync(manifestPath);
+    if (!stat.isFile() || stat.isSymbolicLink()) return null;
+    const raw = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    return {
+      verified: raw.blog_check === "PASS",
+      commit: typeof raw.commit === "string" && raw.commit ? raw.commit : null,
+      manifest_path: manifestPath,
+    };
+  } catch {
+    return null;
+  }
+}
+
 const [date, projects, survey, output, sourceReceipt] = process.argv.slice(2);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "") || !projects || !survey || !output) {
   console.error("usage: collect-milestone-drafts.mjs YYYY-MM-DD PROJECTS SURVEY OUTPUT");
@@ -34,13 +52,29 @@ for (const row of rows) {
       if (!valid) continue;
       for (const item of fs.readdirSync(folder, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
         if (!item.isDirectory() || item.isSymbolicLink() || !item.name.startsWith(`${date}-`)) continue;
-        const file = path.join(folder, item.name, "post.md");
-        try {
-          const stat = fs.lstatSync(file);
-          if (!stat.isFile() || stat.isSymbolicLink()) continue;
-          const data = fs.readFileSync(file);
-          results.push({ project: name, path: file, sha256: crypto.createHash("sha256").update(data).digest("hex"), status: "discovered" });
-        } catch (e) { if (e.code !== "ENOENT") throw e; }
+        const datedDir = path.join(folder, item.name);
+        const manifest = readManifest(datedDir);
+        for (const entry of fs.readdirSync(datedDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+          if (!entry.name.endsWith(".md") || IGNORED_MARKDOWN.has(entry.name.toLowerCase())) continue;
+          const file = path.join(datedDir, entry.name);
+          try {
+            const stat = fs.lstatSync(file);
+            if (!stat.isFile() || stat.isSymbolicLink()) continue;
+            const data = fs.readFileSync(file);
+            const record = {
+              project: name,
+              path: file,
+              sha256: crypto.createHash("sha256").update(data).digest("hex"),
+              status: "discovered",
+            };
+            if (manifest) {
+              record.verified = manifest.verified;
+              record.commit = manifest.commit;
+              record.manifest_path = manifest.manifest_path;
+            }
+            results.push(record);
+          } catch (e) { if (e.code !== "ENOENT") throw e; }
+        }
       }
     }
   } catch (e) { if (e.code !== "ENOENT") throw e; }

@@ -6,3 +6,4 @@ logs/
 .diary.lock/
 logs/rejected/
 logs/surveys/
+.ruv-swarm/

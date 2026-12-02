@@ -1,0 +1,21 @@
+# Product Diary — Repository Guidelines
+
+## Purpose
+Public build log for Remnant Security at `https://blog.remnantsecurity.com`, built from Markdown under `posts/YYYY-MM-DD/` and rolling project summaries under `projects/<slug>/index.md`.
+
+## Key Documents
+- `PRODUCT.md` — Audience, editorial register, and non-goals.
+- `STYLE-GUIDE.md` — Canonical MacStories / Thurrott.com craft standards and anti-AI voice checklist.
+- `bin/ENTRY-CONTRACT.md` — Normative schema, SEO constraints, and media rules enforced by `bin/validate-entries.mjs`.
+- `README.md` — Nightly Mac mini runner (`~/diary/product-diary`), attestation, and deployment details.
+
+## Publishing Workflow
+1. Work on a feature branch off `origin/main` (never commit directly to `main`, and never delete `~/projects/product-diary`).
+2. Run the full test suite and site build before pushing:
+   ```sh
+   node --test tests/*.test.mjs
+   node build.mjs
+   ```
+3. Validate any modified day locally (`DIARY_NO_SURVEY=1 node bin/validate-entries.mjs YYYY-MM-DD`) and run `python3 bin/related-links.py --audit` to verify internal links.
+4. Any modified or new `posts/YYYY-MM-DD/` day must be signed on an authorized Mac (Mac mini or MBP; see `.github/allowed_signers`) before CI will pass (`bash bin/attest-day.sh sign YYYY-MM-DD`). Never forge or hand-edit `.attest` or `.attest.sig`.
+5. Merge via PR after `verify` passes, then deploy from clean `main` with `./deploy.sh` (from either the Mac mini or MBP).

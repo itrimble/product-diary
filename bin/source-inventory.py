@@ -83,7 +83,7 @@ def drafts(project, day):
                     if not candidate.name.startswith(day + "-"):
                         continue
                     for post in sorted(candidate.glob("*.md")):
-                        if post.is_symlink() or not post.is_file() or post.name.lower() in {"agents.md", "claude.md", "readme.md", "log.md", "review.md"}:
+                        if post.is_symlink() or not post.is_file() or post.name.lower() in {"agents.md", "claude.md", "readme.md", "log.md", "review.md", "x-post.md", "x.md"}:
                             continue
                         try:
                             found.append({"path": str(post), "sha256": hashlib.sha256(post.read_bytes()).hexdigest()})

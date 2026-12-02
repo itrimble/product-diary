@@ -18,6 +18,7 @@ test("historical correction binds both receipts and discloses incomplete coverag
   for (const p of ["example", "created-later", "third-new"]) fs.mkdirSync(path.join(projects, p), { recursive: true });
   fs.copyFileSync(path.join(repo, "bin/validate-entries.mjs"), path.join(dir, "bin/validate-entries.mjs"));
   fs.copyFileSync(path.join(repo, "bin/video-policy.mjs"), path.join(dir, "bin/video-policy.mjs"));
+  fs.copyFileSync(path.join(repo, "bin/audio-policy.mjs"), path.join(dir, "bin/audio-policy.mjs"));
   const survey = path.join(dir, "logs/surveys", `${day}.tsv`), source = path.join(root, "source.json");
   const correction = path.join(dir, "posts", day, ".correction.json"), overview = path.join(dir, "posts", day, "index.md");
   fs.writeFileSync(survey, "example\tcommits:0\ncreated-later\terror:unreadable\n");
@@ -210,6 +211,7 @@ test("remote-only changed project qualifies without altering the local survey", 
   fs.mkdirSync(path.join(projects, "example"), { recursive: true });
   fs.copyFileSync(path.join(repo, "bin/validate-entries.mjs"), path.join(dir, "bin/validate-entries.mjs"));
   fs.copyFileSync(path.join(repo, "bin/video-policy.mjs"), path.join(dir, "bin/video-policy.mjs"));
+  fs.copyFileSync(path.join(repo, "bin/audio-policy.mjs"), path.join(dir, "bin/audio-policy.mjs"));
   const survey = path.join(dir, "logs/surveys", `${day}.tsv`);
   const original = "example\tcommits:0\n"; fs.writeFileSync(survey, original);
   fs.writeFileSync(path.join(dir, "posts", day, "index.md"), "A day with project work.\n");
@@ -284,4 +286,32 @@ test("source inventory discovers named Markdown drafts in a non-Git project", t 
   assert.equal(notes.drafts.length, 1);
   assert.match(notes.drafts[0].path, /a-real-story\.md$/);
   assert.match(notes.drafts[0].sha256, /^[a-f0-9]{64}$/);
+});
+
+test("inventory discovers named Markdown drafts and attaches manifest metadata", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-collect-manifest-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const projects = path.join(root, "projects");
+  const dated = path.join(projects, "eternal-darkness", "content/blog/2026-12-02-deck-fix");
+  fs.mkdirSync(dated, { recursive: true });
+  fs.writeFileSync(path.join(dated, "deck-audio-fix.md"), "Draft article\n");
+  fs.writeFileSync(path.join(dated, "review.md"), "Ignore review notes\n");
+  fs.writeFileSync(path.join(dated, "manifest.json"), JSON.stringify({
+    version: 1,
+    date: "2026-12-02",
+    project: "Eternal Darkness",
+    commit: "abc1234",
+    blog_check: "PASS",
+  }));
+  const survey = path.join(root, "survey.tsv");
+  fs.writeFileSync(survey, "eternal-darkness\tcommits:1\n");
+  const out = path.join(root, "receipt.json");
+  const result = spawnSync(process.execPath, [collector, "2026-12-02", projects, survey, out], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  const receipt = JSON.parse(fs.readFileSync(out, "utf8"));
+  assert.equal(receipt.candidates.length, 1);
+  assert.match(receipt.candidates[0].path, /deck-audio-fix\.md$/);
+  assert.equal(receipt.candidates[0].verified, true);
+  assert.equal(receipt.candidates[0].commit, "abc1234");
+  assert.match(receipt.candidates[0].manifest_path, /manifest\.json$/);
 });

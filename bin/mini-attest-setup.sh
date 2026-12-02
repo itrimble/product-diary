@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Create the diary's signing key on this machine and print its public half.
-# Run once, on the Mac mini. The private key never leaves it.
+# Create a diary signing key on an authorized Mac (Mac mini or MBP) and print its public half.
+# Run once per authorized signing machine. The private key never leaves it.
 set -euo pipefail
 KEY=$HOME/.config/product-diary/attest_key
 mkdir -p "$(dirname "$KEY")"; chmod 700 "$(dirname "$KEY")"

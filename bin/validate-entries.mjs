@@ -565,8 +565,19 @@ for (const f of entries) {
 
   // The first paragraph is for a non-technical reader, so it is the one place
   // jargon is a failure rather than a style note. Later paragraphs are free.
+  // Everyday consumer/brand proper nouns (MacBook, iPhone, ComfyUI, GitHub, etc.)
+  // are allowed so writers don't invent awkward circumlocutions in the lead.
+  const PROPER_CAMEL = new Set([
+    "MacBook", "iPhone", "iPad", "iOS", "macOS", "tvOS", "watchOS", "visionOS",
+    "PlayStation", "SteamOS", "ComfyUI", "YouTube", "GitHub", "OpenAI", "DeepSeek",
+    "SwiftUI", "GameCube", "AppStore", "ThinkPad", "ChatGPT", "Tailscale", "TestFlight",
+    "OneDrive", "Cloudflare", "PostgreSQL", "DuckDuckGo", "JavaScript", "TypeScript",
+  ]);
   const lead = (paras[0] || "").trim();
   if (lead) {
+    const leadWithoutProper = lead.replace(/\b[A-Za-z][A-Za-z0-9]*\b/g, (tok) =>
+      PROPER_CAMEL.has(tok) ? "product" : tok,
+    );
     const jargon = [
       [/`[^`]+`/, "inline code"],
       [/\b[\w-]+\.(swift|ts|tsx|js|mjs|py|json|yml|yaml|sh|rs|go|h|m|xcodeproj)\b/, "a filename"],
@@ -576,7 +587,7 @@ for (const f of entries) {
       [/\b(API|CLI|SDK|JSON|YAML|HTTP|HTTPS|SQL|UUID|SHA|HMAC|OAuth|CRUD|ORM|regex|async|enum|struct|boolean|null|nil)\b/i, "a technical acronym or keyword"],
     ];
     for (const [re, what] of jargon) {
-      const m = lead.match(re);
+      const m = leadWithoutProper.match(re);
       if (m) {
         bad(f, `the first paragraph must read for a non-technical audience; it contains ${what} ("${m[0]}")`);
         break;

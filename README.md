@@ -141,7 +141,7 @@ Fonts are self-hosted (Public Sans and IBM Plex Mono, SIL Open Font License, in 
 Long-form pieces follow `bin/ENTRY-CONTRACT.md` (see "Long form requirements"): real captioned screenshots, a Sources
 section with verifiable links, and links to related earlier entries (`bin/related-links.py`). The shared
 `product-diary-blog` skill is the checklist and the checker: draft outside the repo, run its `blog-check.sh`, then a
-branch and pull request, signed on the mini, merged, and only then `./deploy.sh` from `main`. Deploying from an
+branch and pull request, signed on an authorized Mac (the Mac mini or MBP), merged, and only then `./deploy.sh` from `main` (on either machine). Deploying from an
 unmerged branch is undone by the next nightly deploy.
 
 ## Publishing by hand
@@ -163,13 +163,15 @@ repo could otherwise push a fabricated entry straight to `main`.
 
 So each day is signed before it is committed. `bin/attest-day.sh sign` writes
 `posts/<date>/.attest`, a hash of every file in that day, and signs it with an
-ed25519 key that exists only on the Mac mini. `.github/workflows/verify-entries.yml`
+ed25519 key held only on an authorized Mac (`.github/allowed_signers` authorizes
+both the Mac mini and the MBP). `.github/workflows/verify-entries.yml`
 re-derives the manifest from what was committed and verifies the signature against
 `.github/allowed_signers`, then re-checks the contract's shape.
 
-Nothing secret is given to GitHub: the repo holds the public half only. Set the key
-up once with `bin/mini-attest-setup.sh` on the mini, and add the line it prints to
-`.github/allowed_signers`.
+Nothing secret is given to GitHub: the repo holds the public halves only. Set a key
+up once with `bin/mini-attest-setup.sh` on each authorized Mac (mini or MBP), and add
+the line it prints to `.github/allowed_signers`. Both machines can run
+`bin/attest-day.sh sign` and `./deploy.sh` from clean `main`.
 
 A push fails CI if the day has no signature, if the files no longer match the signed
 manifest, or if the signature came from a key that is not in `allowed_signers`.
