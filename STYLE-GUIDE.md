@@ -1,0 +1,79 @@
+# Product Diary — Editorial Style Guide
+
+This is the house style manual for **blog.remnantsecurity.com**. `bin/ENTRY-CONTRACT.md` defines what passes validation; this guide defines what makes a post worth reading from start to finish.
+
+The benchmark is **MacStories** and **Thurrott.com**: candid, first-person technical journalism by Ian Trimble. A reader who doesn't write code should understand the opening paragraph and care why it matters. A builder who reads to the end should get the real numbers, the failure modes, and the links to check.
+
+---
+
+## 1. The Five Habits That Make Posts Sound Robotic (and How to Fix Them)
+
+An audit of 249 entries surfaced five recurring model habits that make technically accurate posts read like automated logs. Fix all five on every draft.
+
+### Habit 1: Zero contractions
+Models default to stiff, uncontracted English (*"it would not start"*, *"I did not verify"*, *"that does not exist"*). Real columnists write how people speak.
+
+- **Before:** *"The Windows build died under Proton. My Linux build refused to load. It would not start. I do not own a Deck, and I will keep saying so until I do."*
+- **After:** *"The Windows build died under Proton, and my Linux build wouldn't load at all. I still don't own a Steam Deck, and until one's sitting on my desk I won't pretend I've tested on real hardware."*
+
+Use contractions naturally (`didn't`, `won't`, `don't`, `can't`, `isn't`, `it's`, `I'm`, `I've`, `that's`, `there's`). Keep formal uncontracted forms only for deliberate emphasis.
+
+### Habit 2: Staccato "Hemingway-bot" choppiness
+"Short punchy sentence next to one precise detail" does not mean turning an entire article into five-word fragments separated by periods. Constant staccato reads like a telegraph.
+
+- **Before:** *"I suspected the renderer. It was the desktop. It failed. The script copies them now. The setting stays on."*
+- **After:** *"I blamed the renderer first, which turned out to be the wrong suspect entirely. KDE's Desktop Mode throttles unfocused windows to 20 Hz, so the moment I switched to fullscreen the frame times settled at 16.6 to 18.9 ms."*
+
+Vary sentence length deliberately. Let a three-second punch land after a longer explanation that earned it.
+
+### Habit 3: Stamped `"Not verified:"` QA checklists
+Honesty about limits is non-negotiable, but pasting `"What I did not verify: ..."` or `"Other Macs and microphones are untested."` at the bottom of every section turns prose into a compliance sheet.
+
+- **Before:** *"Verified on the Deck: moving the playing stream onto the 48 kHz headphone sink. Not verified: playing it by hand for a long stretch, any in-game save (the memory card is untouched), the first-launch path where the Deck translates the player's disc, and Windows 11 on real hardware."*
+- **After:** *"Switching audio to the 48 kHz headphone sink held steady at 1.0002x on the Deck. That test ran over SSH against a saved fight rather than a long hand-played session, though, so memory-card saves, first-launch disc translation, and Windows 11 hardware are still on the to-do list."*
+
+Weave caveats into the narrative where the reader actually needs them: right next to the claim they qualify.
+
+### Habit 4: Fortune-cookie `"What I would tell you"` closers
+Ending every Daily Story with three aphorisms (*"A green light is a claim, not a result."*, *"Check what your number is a number of."*) feels templated.
+
+- **Before:** *"## What I would tell you\nA green light is a claim, not a result. Check the frame, the present times or the exit code yourself. Measure a tuning tip on your own box, warm, on the same day."*
+- **After:** *"## Where this leaves tomorrow\nHalf of today's bugs were tools lying politely — a benchmark that warmed up late, a packaging script that skipped linked libraries by name, and an error check that swallowed its own exit code. Fixing the instruments took longer than fixing the apps, which usually means tomorrow's numbers will actually be worth trusting."*
+
+Close with real perspective, trade-offs, or what you're tackling next.
+
+### Habit 5: Riddles instead of real names
+Don't obscure ordinary tools behind generic circumlocutions to dodge technical jargon in body sections. Name the actual product (`Telegram`, `Ollama`, `Kokoro`, `SteamOS`, `MacBook`, `macOS 27.2`) everywhere after paragraph 1 — and in paragraph 1, plain-English proper nouns like `MacBook`, `iPhone`, `iPad`, `PlayStation`, `YouTube`, `GitHub`, `Steam Deck`, and `ComfyUI` are fine.
+
+- **Before:** *"One is a small box in the closet... A speech model turns that text into audio, delivered in the format the chat app plays."*
+- **After:** *"My Mac mini stays in the closet running Telegram and home services, while Kokoro-82M turns Qwen's narration into an MP3 that Telegram renders with a real scrub bar."*
+
+---
+
+## 2. Structure & Craft Rules
+
+1. **Opening paragraph (the non-coder hook):**
+   - Tell someone who doesn't write software what changed, why someone using the thing would care, and what's still rough.
+   - Zero backticks, zero filenames (`foo.swift`), zero raw code camelCase (`handleTouchEvent`), and zero dev acronyms (`API`, `CLI`, `SDK`, `JSON`, `HTTP`, `SQL`, `SHA`). Everyday consumer/brand names (`MacBook`, `iPhone`, `GitHub`, `SteamOS`) are fine.
+2. **Evidence & cross-links:**
+   - Every major claim gets a number, command, screenshot, or source link.
+   - Link earlier entries naturally inline (`/<slug>/<date>/`) when a post continues, fixes, or retracts earlier work. Do not repeat background an earlier post already explained — link it and move forward.
+   - **Never copy project-entry paragraphs verbatim into the Daily Story.** The Daily Story synthesizes the day's arc, connects themes across projects, and points readers to the individual entries for raw diffs.
+3. **Visuals & motion:**
+   - Stills prove numbers, UI states, and before/after deltas; every image needs real alt text and an italic caption with what it shows and when it was captured.
+   - Video clips and animations (including `lab-remotion-clips`) are for real motion or clear visual comparisons — never decorative loops.
+
+---
+
+## 3. Mandatory Anti-AI Final Pass (Humanizer Checklist)
+
+Before saving any draft or publishing any rewrite, run this two-step check (adapted from the `humanizer` skill):
+
+1. **Strip AI tells and filler:**
+   - Cut banned words (`delve`, `leverage`, `robust`, `seamless`, `elevate`, `unlock`, `empower`, `game-changing`, `cutting-edge`, `best-in-class`, `journey`, `landscape`, `testament`, `tapestry`, `realm`, `underscore`, `pivotal`, `crucial`, `vital`, `notably`, `moreover`, `furthermore`).
+   - Cut sneaky filler phrases that dodge the word ban: `rather than X, Y`, `quietly` (when overused as a tic), `that said`, `worth noting`, `in practice`, `the result is`, `this means`, `not a matter of`, `it's not just X, it's Y`, `serves as` / `stands as` (use `is` / `are`).
+   - Limit em dashes (`—`): max 1 per paragraph in diary entries, aim for 0–1 in longform; use commas, parentheses, or periods instead.
+   - Avoid mechanical rule-of-three lists and superficial `-ing` tail clauses (*"...highlighting the importance of..."*).
+2. **Two-step self-critique:**
+   - Ask: *"What makes this draft still sound AI-generated or robotic?"* (Look for missing contractions, identical sentence lengths, stamped `"Not verified:"` blocks, or aphorism endings.)
+   - Fix every tell you spot, read the opening aloud, and only then run `blog-check.sh` / `validate-entries.mjs`.

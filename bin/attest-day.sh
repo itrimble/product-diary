@@ -9,10 +9,10 @@
 # holding a GitHub token — a stray cloud agent, a scheduled task nobody can find —
 # could otherwise push a fabricated entry straight to main.
 #
-# The private key lives only on the Mac mini (bin/mini-attest-setup.sh puts it
-# there). The public key is committed in .github/allowed_signers. So a day can
-# only be published by a run on the machine that can actually see the projects,
-# and nothing secret is ever given to GitHub.
+# Private signing keys live only on authorized signing Macs (Mac mini and MBP;
+# bin/mini-attest-setup.sh creates one). Public halves are committed in
+# .github/allowed_signers. So a day can only be published by a run on a machine
+# that can actually see the projects, and nothing secret is ever given to GitHub.
 set -uo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -41,7 +41,7 @@ manifest() {
 
 case "$mode" in
   sign)
-    [ -f "$KEY" ] || { echo "no signing key at $KEY — run bin/mini-attest-setup.sh on the mini" >&2; exit 1; }
+    [ -f "$KEY" ] || { echo "no signing key at $KEY — run bin/mini-attest-setup.sh on an authorized Mac (mini or MBP)" >&2; exit 1; }
     manifest > "$DAY/.attest"
     # ssh-keygen -Y sign will not overwrite an existing .sig: it asks "Overwrite
     # (y/n)?", and with stdin closed it declines and STILL EXITS 0. Re-signing a
@@ -66,10 +66,17 @@ case "$mode" in
       exit 1
     fi
     # ...and the manifest must carry a signature from a key we trust.
-    signer=$(awk '{print $1}' "$SIGNERS" | head -1)
-    if ssh-keygen -Y verify -f "$SIGNERS" -I "$signer" -n "$NAMESPACE" \
-         -s "$DAY/.attest.sig" < "$DAY/.attest" >/dev/null 2>&1; then
-      echo "OK $date: signed by $signer, manifest matches"
+    verified_signer=""
+    while IFS= read -r signer; do
+      [ -n "$signer" ] || continue
+      if ssh-keygen -Y verify -f "$SIGNERS" -I "$signer" -n "$NAMESPACE" \
+           -s "$DAY/.attest.sig" < "$DAY/.attest" >/dev/null 2>&1; then
+        verified_signer=$signer
+        break
+      fi
+    done < <(awk '!/^[[:space:]]*(#|$)/ { if (!seen[$1]++) print $1 }' "$SIGNERS")
+    if [ -n "$verified_signer" ]; then
+      echo "OK $date: signed by $verified_signer, manifest matches"
     else
       echo "FAIL $date: signature does not verify against $SIGNERS" >&2
       exit 1

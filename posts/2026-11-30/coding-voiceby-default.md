@@ -1,14 +1,12 @@
 ---
 project: Voice by Default
 title: Voice by Default Makes First Dictation Fast Again
-summary: A new kit that lets me dictate into any AI coding tool by voice was stalling for half a minute on first use until I moved its model.
+summary: My local voice dictation kit stalled for half a minute on the first sentence until I moved its speech model off a slow external drive.
 ---
-I can now talk to my coding tools instead of typing, on every one of them, and the first sentence no longer takes half a minute to appear. Hold the left Option key anywhere on the Mac, or press Space inside Claude Code, and the speech turns into text on this machine. The catch I found today was a slow first use. It is fixed, and the cause was a USB drive.
+I can talk to any of my coding tools instead of typing now, and the first sentence doesn't hang for half a minute before it appears. Holding left Option anywhere on the Mac (or pressing Space inside Claude Code) transcribes speech locally on the machine. Today's fix went after an annoying cold-start stall, and the culprit turned out to be a USB hard drive.
 
-The speech model is 2.2 GB, and the dictation app Handy was reading it from a hard drive on USB at about 115 MB a second. Whenever macOS had dropped the file from memory, the first dictation stalled for 25 to 38 seconds. From the internal SSD the model loads in 0.45 seconds, the first pass takes 1.2 seconds and a warm one about 0.37 seconds for 9.8 seconds of speech.
+The 2.2 GB speech model used by Handy was sitting on external USB storage at roughly 115 MB/s. Every time macOS evicted it from the page cache, the first dictation stalled for 25 to 38 seconds just reading weights off disk. Moving the model onto the internal SSD dropped load time to 0.45 seconds, putting cold transcription at 1.2 seconds and warm runs at 0.37 seconds for 9.8 seconds of audio.
 
-The installer now copies the model to the SSD and starts Handy from a login agent pointing there. That was not enough. Opening Handy from Finder, Spotlight or the Dock used the drive's setting and skipped the agent. So the installer moves the drive's copy aside, into a backup folder and not deleted, and links the shared entry to the SSD copy. An `open -a Handy` launch kept the external setting, yet the system's open-files list showed the SSD copy in use. Uninstalling removes the link and restores the drive's copy. I ran that round trip for real.
+Just updating the login agent wasn't enough, because launching Handy from Finder, Spotlight, or the Dock still picked up the external drive's config. The installer now moves the external copy aside into a backup folder and symlinks the shared path to the SSD, which I verified end-to-end with `open -a Handy` and `lsof` plus a full uninstall round trip back to the original drive.
 
-The health check was lying. It counted failures inside a pipeline, so a FAIL never reached the exit code. It now exits 1 on a broken test setup and 0 on this Mac, and it reads the setting from the running process. A mic-check script measured one more cost: with AirPods, playback drops from 48 kHz to 24 kHz while the microphone is open.
-
-Not verified: other Macs, other microphones, and the left Option key's word-jump side effect in editors.
+I also caught the health check lying: it counted failures inside a shell pipeline, so broken setups still exited 0. It now reads settings from the running process and properly exits 1 when something's off. One trade-off surfaced by the mic-check script stays unresolved for now: over AirPods, output playback drops from 48 kHz to 24 kHz whenever the mic opens, and I haven't yet checked other Macs, external mics, or left Option's word-jump side effect in editors (summarized alongside today's other fixes in the [Daily Story](/eternal-darkness-steam-deck-iommu-tip-fails/2026-11-30/)).

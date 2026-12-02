@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Sync the Product Diary editorial sidecar instructions into every installed coding CLI."""
+import argparse
+from pathlib import Path
+import sys
+
+START = "<!-- product-diary-sidecar:start -->"
+END = "<!-- product-diary-sidecar:end -->"
+
+TARGETS = {
+    "claude": (".claude", ".claude/CLAUDE.md"),
+    "codex": (".codex", ".codex/AGENTS.md"),
+    "gemini": (".gemini", ".gemini/GEMINI.md"),
+    "opencode": (".config/opencode", ".config/opencode/AGENTS.md"),
+    "pi": (".pi/agent", ".pi/agent/AGENTS.md"),
+    "hermes": (".hermes", ".hermes/SOUL.md"),
+    "grok": (".grok", ".grok/rules/product-diary.md"),
+    "qwen": (".qwen", ".qwen/QWEN.md"),
+}
+
+BLOCK = f"""{START}
+## Product Diary Editorial Sidecar (auto-managed by ~/projects/product-diary/bin/sync-editor-rules.py)
+
+When you finish a **public-ready milestone** in any repo under `~/projects` — a user-visible feature, UI/visual or game progress, a bug fix with a clear root cause, benchmark/hardware numbers, a release, or a new prototype — spin up the blog/media subtask automatically **without blocking the user's main coding turn**:
+
+- **Skip when:** changes are trivial/WIP, inside `product-diary` itself, or in an infra/private/do-not-promote repo listed in `~/projects/PROJECTS.md`.
+- **Mode A (native background subagent — Claude Code, Codex, Antigravity):** Launch a background subagent immediately with a concise Milestone Brief (what changed, exact commands/numbers observed, files/captures available) and return control to the user.
+- **Mode B (detached worker — OpenCode, Grok, Qwen, Pi, Hermes, or fallback):** Run:
+  `bash ~/projects/product-diary/bin/spawn-diary-draft.sh --project "$PWD" --brief "<1-3 sentence milestone summary>"`
+  It detaches, locks per project/day, and generates the draft asynchronously.
+- **Standard inside every sidecar run:**
+  1. Read `~/projects/product-diary/STYLE-GUIDE.md`, `~/projects/product-diary/bin/ENTRY-CONTRACT.md`, and the `product-diary-blog` skill.
+  2. **Tier 1 media:** Capture 1–3 real single-window screenshots (Peekaboo / `screencapture -l` / Playwright / game frames), inspect every image for privacy, and write dated italic captions.
+  3. **Tier 2 motion (when visual delta proves a claim):** Add a labeled before/after still and/or short self-hosted MP4 clip (game frame dump or `lab-remotion-clips`, square 1080×1080 + last-frame poster, verified for actual motion — never decorative filler).
+  4. Write in Ian Trimble's MacStories/Thurrott voice with natural contractions and narrative caveats (no stamped `"Not verified:"` checklists, no `"What I would tell you"` aphorisms), run `~/projects/product-diary/bin/related-links.py`, apply the `humanizer` 2-step anti-AI pass, and iterate `bash ~/.agents/skills/product-diary-blog/scripts/blog-check.sh` until `PASS`.
+  5. Save to `<project>/content/blog/YYYY-MM-DD-<slug>/{{post.md, assets/, manifest.json}}` and update `content/x/posts.md`. **Never** auto-push, merge, deploy, or post to X without explicit approval.
+{END}"""
+
+
+def upsert_block(existing: str, block: str) -> str:
+    if START in existing and END in existing:
+        before, rest = existing.split(START, 1)
+        _, after = rest.split(END, 1)
+        updated = before.rstrip("\n")
+        if updated:
+            updated += "\n\n"
+        updated += block
+        if after.strip():
+            updated += "\n\n" + after.lstrip("\n")
+        else:
+            updated += "\n"
+        return updated
+    base = existing.rstrip("\n")
+    return (base + "\n\n" + block + "\n") if base else (block + "\n")
+
+
+def sync_home(home: Path, dry_run: bool = False) -> list[tuple[str, Path, str]]:
+    results = []
+    for name, (marker_rel, target_rel) in TARGETS.items():
+        marker = home / marker_rel
+        target = home / target_rel
+        if not marker.exists():
+            results.append((name, target, "skipped (not installed)"))
+            continue
+        existing = target.read_text(encoding="utf-8") if target.exists() else ""
+        updated = upsert_block(existing, BLOCK)
+        if updated == existing:
+            results.append((name, target, "unchanged"))
+            continue
+        if not dry_run:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(updated, encoding="utf-8")
+        results.append((name, target, "would update" if dry_run else ("created" if not existing else "updated")))
+    return results
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--home", default=str(Path.home()), help="Target home directory")
+    ap.add_argument("--dry-run", action="store_true", help="Report changes without writing")
+    args = ap.parse_args()
+    home = Path(args.home).expanduser().resolve()
+    for name, target, status in sync_home(home, dry_run=args.dry_run):
+        print(f"{name:10} {status:24} {target}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

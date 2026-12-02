@@ -111,6 +111,13 @@ if (fs.existsSync(POSTS)) {
       const project = meta.project || slug;
       const { html, toc } = withHeadingIds(marked.parse(body));
       const words = body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
+      const internalLinks = new Set();
+      for (const lm of body.matchAll(/\]\((\/[^)\s#]+)/g)) {
+        let target = lm[1];
+        if (target.startsWith("/assets/") || target.startsWith("/fonts/")) continue;
+        if (!target.endsWith("/") && !target.endsWith(".xml")) target += "/";
+        internalLinks.add(target);
+      }
       entries.push({
         slug,
         date,
@@ -125,6 +132,7 @@ if (fs.existsSync(POSTS)) {
         minutes: Math.max(1, Math.round(words / 220)),
         toc,
         html,
+        internalLinks,
       });
     }
   }
@@ -505,6 +513,19 @@ function groupBySlug(items) {
   }
   return m;
 }
+// Build a route-keyed backlink index so older entries automatically show
+// follow-ups and mentions from newer posts without modifying signed posts.
+const backlinks = new Map();
+for (const src of entries) {
+  const srcRoute = `/${src.slug}/${src.date}/`;
+  for (const target of src.internalLinks) {
+    if (target === srcRoute) continue;
+    if (!backlinks.has(target)) backlinks.set(target, []);
+    const list = backlinks.get(target);
+    if (!list.includes(src)) list.push(src);
+  }
+}
+
 const RESERVED = new Set(["category", "assets", "fonts"]);
 for (const [slug, items] of groupBySlug(entries)) {
   if (RESERVED.has(slug)) throw new Error(`project slug "${slug}" collides with a reserved route`);
@@ -517,15 +538,30 @@ for (const [slug, items] of groupBySlug(entries)) {
     active: items[0].category,
     desc: `Diary entries for ${items[0].project} — ${items.length} day${items.length === 1 ? "" : "s"}.`,
   }));
-  for (const p of items) {
+  for (let idx = 0; idx < items.length; idx++) {
+    const p = items[idx];
+    const route = `/${slug}/${p.date}/`;
     const sameCat = entries.filter((e) => e !== p && e.category === p.category).slice(0, 5);
     const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Diary</a><a href="${catHref(p.category)}">${esc(catName(p.category))}</a>${p.project === DAILY_STORY ? "" : `<a href="/${slug}/">${esc(p.project)}</a>`}</nav>`;
-    const keep = entries.filter((e) => e !== p && (e.category === p.category || (e.project === p.project && p.project !== DAILY_STORY))).slice(0, 3);
+    // items are sorted newest-first, so idx + 1 is earlier and idx - 1 is later.
+    const earlier = p.project !== DAILY_STORY && idx + 1 < items.length ? items[idx + 1] : null;
+    const later = p.project !== DAILY_STORY && idx - 1 >= 0 ? items[idx - 1] : null;
+    const seriesHtml = earlier || later
+      ? `<nav class="series-nav" aria-label="${esc(p.project)} series">${earlier ? `<a class="series-link" href="/${earlier.slug}/${earlier.date}/"><span class="series-dir">Earlier in ${esc(p.project)}</span><span class="series-title">${esc(earlier.title)}</span></a>` : ""}${later ? `<a class="series-link" href="/${later.slug}/${later.date}/"><span class="series-dir">Later in ${esc(p.project)}</span><span class="series-title">${esc(later.title)}</span></a>` : ""}</nav>`
+      : "";
+    const mentions = (backlinks.get(route) || []).filter((e) => e !== earlier && e !== later);
+    const backlinksHtml = mentions.length
+      ? `<section class="backlinks"><h2>Follow-ups &amp; mentions</h2><ul class="stories compact">${mentions.slice(0, 6).map(story).join("")}</ul></section>`
+      : "";
+    const seenKeep = new Set([p, earlier, later, ...mentions]);
+    const sameProjKeep = p.project !== DAILY_STORY ? items.filter((e) => !seenKeep.has(e)) : [];
+    const sameCatKeep = entries.filter((e) => !seenKeep.has(e) && !sameProjKeep.includes(e) && e.category === p.category);
+    const keep = [...sameProjKeep, ...sameCatKeep].slice(0, 3);
     write(
       path.join(slug, p.date),
       page(
         p.title.length > 46 ? p.title : `${p.title} · ${SITE}`,
-        `<div class="layout"><article class="col post${p.format === "longform" ? " long" : ""}">${crumbs}<h1>${esc(p.title)}</h1>${meta(p)}${p.summary ? `<p class="dek">${esc(p.summary)}</p>` : ""}${renderStatBar(p)}<div class="prose">${rewriteAssets(p.html, p.date, dayAssets.get(p.date))}</div>${keep.length ? `<section class="keep"><h2>Keep reading</h2><ul class="stories compact">${keep.map(story).join("")}</ul></section>` : ""}</article>${sidebar({ toc: p.toc, more: { title: `More in ${catName(p.category)}`, items: sameCat }, activeCat: p.category })}</div>`,
+        `<div class="layout"><article class="col post${p.format === "longform" ? " long" : ""}">${crumbs}<h1>${esc(p.title)}</h1>${meta(p)}${p.summary ? `<p class="dek">${esc(p.summary)}</p>` : ""}${renderStatBar(p)}<div class="prose">${rewriteAssets(p.html, p.date, dayAssets.get(p.date))}</div>${seriesHtml}${backlinksHtml}${keep.length ? `<section class="keep"><h2>Keep reading</h2><ul class="stories compact">${keep.map(story).join("")}</ul></section>` : ""}</article>${sidebar({ toc: p.toc, more: { title: `More in ${catName(p.category)}`, items: sameCat }, activeCat: p.category })}</div>`,
         {
           path: `${slug}/${p.date}`,
           active: p.category,

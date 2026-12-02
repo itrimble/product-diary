@@ -1,0 +1,194 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { audioProblems } from "../bin/audio-policy.mjs";
+
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("audio-policy accepts valid local audio and rejects autoplay, missing caption/year, and remote URLs", () => {
+  const assets = new Set(["fan-test.mp3"]);
+  const good = '<audio controls preload="none">\n<source src="/assets/2026-12-02/fan-test.mp3" type="audio/mpeg">\n</audio>\n\n*Fan noise recorded on 2 December 2026.*';
+  assert.deepEqual(audioProblems(good, "2026-12-02", assets), []);
+
+  const autoplay = '<audio controls autoplay preload="none">\n<source src="/assets/2026-12-02/fan-test.mp3">\n</audio>\n\n*Fan noise recorded in 2026.*';
+  assert.ok(audioProblems(autoplay, "2026-12-02", assets).some(m => m.includes("autoplay")));
+
+  const missingCap = '<audio controls preload="metadata">\n<source src="/assets/2026-12-02/fan-test.mp3">\n</audio>\n\nPlain text without caption.';
+  assert.ok(audioProblems(missingCap, "2026-12-02", assets).some(m => m.includes("italic caption")));
+
+  const noYear = '<audio controls preload="none">\n<source src="/assets/2026-12-02/fan-test.mp3">\n</audio>\n\n*Fan noise recorded yesterday afternoon.*';
+  assert.ok(audioProblems(noYear, "2026-12-02", assets).some(m => m.includes("capture year")));
+
+  const remote = '<audio controls preload="none">\n<source src="https://example.com/fan.mp3">\n</audio>\n\n*Fan noise recorded in 2026.*';
+  assert.ok(audioProblems(remote, "2026-12-02", assets).some(m => m.includes("same-day")));
+});
+
+test("related-links.py skips index.md and runs --audit cleanly", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-links-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "posts/2026-11-01"), { recursive: true });
+  fs.mkdirSync(path.join(root, "posts/2026-11-02"), { recursive: true });
+  fs.writeFileSync(path.join(root, "posts/2026-11-01/index.md"), "Overview with thermals and voltage.\n");
+  fs.writeFileSync(path.join(root, "posts/2026-11-01/alpha.md"), "---\nproject: Alpha\ntitle: Alpha Thermals Baseline Run\nsummary: Baseline thermals and voltage numbers on alpha hardware.\n---\nAlpha thermals voltage fan benchmark.\n\nSecond paragraph.\n");
+  const draft = path.join(root, "posts/2026-11-02/alpha.md");
+  fs.writeFileSync(draft, "---\nproject: Alpha\ntitle: Alpha Thermals Follow Up Run\nsummary: Follow up thermals and voltage numbers linking back.\n---\nFollow up to [the baseline](/alpha/2026-11-01/) covering alpha thermals voltage fan benchmark.\n\nSecond paragraph.\n");
+
+  const rel = spawnSync("python3", [path.join(repo, "bin/related-links.py"), draft, "--repo", root, "--min", "0.01"], { encoding: "utf8" });
+  assert.equal(rel.status, 0, rel.stderr);
+  assert.doesNotMatch(rel.stdout, /\s\/2026-11-01\/\s/);
+  assert.match(rel.stdout, /\/alpha\/2026-11-01\//);
+
+  const audit = spawnSync("python3", [path.join(repo, "bin/related-links.py"), "--audit", "--repo", root], { encoding: "utf8" });
+  assert.equal(audit.status, 0, audit.stderr);
+  assert.match(audit.stdout, /Link audit: 2 posts/);
+  assert.match(audit.stdout, /Broken internal links: 0/);
+});
+
+test("build.mjs renders series navigation and reciprocal backlinks", () => {
+  const res = spawnSync(process.execPath, [path.join(repo, "build.mjs")], { cwd: repo, encoding: "utf8" });
+  assert.equal(res.status, 0, res.stdout + res.stderr);
+  assert.doesNotMatch(res.stderr, /note: no category for/);
+  const olderHtml = fs.readFileSync(path.join(repo, "dist/eternal-darkness/2026-11-28/index.html"), "utf8");
+  assert.match(olderHtml, /class="series-nav"/);
+  assert.match(olderHtml, /Earlier in Eternal Darkness/);
+  assert.match(olderHtml, /Later in Eternal Darkness/);
+  assert.match(olderHtml, /Follow-ups &amp; mentions/);
+});
+
+test("sync-editor-rules.py is idempotent across installed editor configs", t => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "diary-sync-"));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  for (const rel of [".claude", ".codex", ".gemini", ".config/opencode", ".pi/agent", ".hermes", ".grok", ".qwen"]) {
+    fs.mkdirSync(path.join(home, rel), { recursive: true });
+  }
+  fs.writeFileSync(path.join(home, ".claude/CLAUDE.md"), "# Existing user header\n");
+  const script = path.join(repo, "bin/sync-editor-rules.py");
+
+  const first = spawnSync("python3", [script, "--home", home], { encoding: "utf8" });
+  assert.equal(first.status, 0, first.stderr);
+  assert.match(first.stdout, /claude\s+updated/);
+  assert.match(first.stdout, /gemini\s+created/);
+
+  const claudeText = fs.readFileSync(path.join(home, ".claude/CLAUDE.md"), "utf8");
+  assert.match(claudeText, /^# Existing user header/);
+  assert.match(claudeText, /<!-- product-diary-sidecar:start -->/);
+
+  const second = spawnSync("python3", [script, "--home", home], { encoding: "utf8" });
+  assert.equal(second.status, 0, second.stderr);
+  const lines = second.stdout.trim().split("\n");
+  assert.equal(lines.length, 8);
+  for (const line of lines) assert.match(line, /unchanged/);
+});
+
+test("spawn-diary-draft.sh handles exclusions and dry-run prompt assembly", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-spawn-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const projects = path.join(root, "projects");
+  const proj = path.join(projects, "sample-app");
+  const cache = path.join(root, "cache");
+  fs.mkdirSync(proj, { recursive: true });
+  fs.writeFileSync(path.join(projects, "PROJECTS.md"), "## infra (Foreman ignores)\nomarchy, sample-infra\n");
+  fs.mkdirSync(path.join(projects, "sample-infra"), { recursive: true });
+
+  const spawnScript = path.join(repo, "bin/spawn-diary-draft.sh");
+  const selfSkip = spawnSync("bash", [spawnScript, "--project", repo, "--foreground"], { encoding: "utf8" });
+  assert.equal(selfSkip.status, 0);
+  assert.match(selfSkip.stdout, /skip: refusing to draft/);
+
+  const infraSkip = spawnSync("bash", [spawnScript, "--project", path.join(projects, "sample-infra"), "--dry-run"], {
+    encoding: "utf8",
+    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache },
+  });
+  assert.equal(infraSkip.status, 0);
+  assert.match(infraSkip.stdout, /excluded by PROJECTS\.md/);
+
+  spawnSync("git", ["init", "-q", "-b", "main"], { cwd: proj });
+  fs.writeFileSync(path.join(proj, "README.md"), "# Sample\n");
+  spawnSync("git", ["add", "README.md"], { cwd: proj });
+  spawnSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "Add sample readme"], { cwd: proj });
+
+  const dry = spawnSync("bash", [
+    spawnScript, "--project", proj, "--date", "2026-12-02", "--brief", "Shipped test feature.", "--dry-run", "--backend", "codex",
+  ], {
+    encoding: "utf8",
+    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache },
+  });
+  assert.equal(dry.status, 0, dry.stdout + dry.stderr);
+  assert.match(dry.stdout, /DRY RUN OK/);
+  assert.match(dry.stdout, /sample-app/);
+});
+
+test("diary-stop-hook.sh skips non-qualifying dirs and triggers dry-run on dated commits", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-hook-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const projects = path.join(root, "projects");
+  const proj = path.join(projects, "demo-app");
+  const cache = path.join(root, "cache");
+  fs.mkdirSync(proj, { recursive: true });
+  spawnSync("git", ["init", "-q", "-b", "main"], { cwd: proj });
+  fs.writeFileSync(path.join(proj, "app.txt"), "v1\n");
+  spawnSync("git", ["add", "app.txt"], { cwd: proj });
+  spawnSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "Today milestone"], { cwd: proj });
+
+  const hook = path.join(repo, "bin/diary-stop-hook.sh");
+  const skip = spawnSync("bash", [hook], {
+    input: JSON.stringify({ cwd: "/tmp" }),
+    encoding: "utf8",
+    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache, DIARY_STOP_HOOK_DRY_RUN: "1" },
+  });
+  assert.equal(skip.status, 0);
+  assert.equal(skip.stdout.trim(), "");
+
+  const trig = spawnSync("bash", [hook], {
+    input: JSON.stringify({ cwd: proj }),
+    encoding: "utf8",
+    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache, DIARY_STOP_HOOK_DRY_RUN: "1" },
+  });
+  assert.equal(trig.status, 0, trig.stderr);
+  assert.match(trig.stdout, /DRY RUN OK/);
+});
+
+test("attest-day.sh verifies multiple authorized signers and rejects unlisted keys", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-attest-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const binDir = path.join(root, "bin");
+  const ghDir = path.join(root, ".github");
+  const dayDir = path.join(root, "posts/2026-12-02");
+  fs.mkdirSync(binDir, { recursive: true });
+  fs.mkdirSync(ghDir, { recursive: true });
+  fs.mkdirSync(dayDir, { recursive: true });
+  fs.copyFileSync(path.join(repo, "bin/attest-day.sh"), path.join(binDir, "attest-day.sh"));
+  fs.chmodSync(path.join(binDir, "attest-day.sh"), 0o755);
+  fs.writeFileSync(path.join(dayDir, "index.md"), "Test overview.\n");
+
+  const key1 = path.join(root, "key1");
+  const key2 = path.join(root, "key2");
+  const key3 = path.join(root, "key3");
+  for (const [k, label] of [[key1, "mini"], [key2, "mbp"], [key3, "rogue"]]) {
+    const kg = spawnSync("ssh-keygen", ["-t", "ed25519", "-f", k, "-N", "", "-C", label], { encoding: "utf8" });
+    assert.equal(kg.status, 0, kg.stderr);
+  }
+  const pub1 = fs.readFileSync(`${key1}.pub`, "utf8").trim();
+  const pub2 = fs.readFileSync(`${key2}.pub`, "utf8").trim();
+  fs.writeFileSync(path.join(ghDir, "allowed_signers"), `product-diary ${pub1}\nproduct-diary ${pub2}\n`);
+
+  const attest = path.join(binDir, "attest-day.sh");
+  const sign1 = spawnSync("bash", [attest, "sign", "2026-12-02"], { encoding: "utf8", env: { ...process.env, DIARY_ATTEST_KEY: key1 } });
+  assert.equal(sign1.status, 0, sign1.stderr);
+  const ver1 = spawnSync("bash", [attest, "verify", "2026-12-02"], { encoding: "utf8" });
+  assert.equal(ver1.status, 0, ver1.stderr);
+
+  const sign2 = spawnSync("bash", [attest, "sign", "2026-12-02"], { encoding: "utf8", env: { ...process.env, DIARY_ATTEST_KEY: key2 } });
+  assert.equal(sign2.status, 0, sign2.stderr);
+  const ver2 = spawnSync("bash", [attest, "verify", "2026-12-02"], { encoding: "utf8" });
+  assert.equal(ver2.status, 0, ver2.stderr);
+
+  const sign3 = spawnSync("bash", [attest, "sign", "2026-12-02"], { encoding: "utf8", env: { ...process.env, DIARY_ATTEST_KEY: key3 } });
+  assert.equal(sign3.status, 0, sign3.stderr);
+  const ver3 = spawnSync("bash", [attest, "verify", "2026-12-02"], { encoding: "utf8" });
+  assert.notEqual(ver3.status, 0);
+});
