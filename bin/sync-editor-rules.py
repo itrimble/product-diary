@@ -28,12 +28,17 @@ When you finish a **public-ready milestone** in any repo under `~/projects` — 
 - **Mode B (detached worker — OpenCode, Grok, Qwen, Pi, Hermes, or fallback):** Run:
   `bash ~/projects/product-diary/bin/spawn-diary-draft.sh --project "$PWD" --brief "<1-3 sentence milestone summary>"`
   It detaches, locks per project/day, and generates the draft asynchronously.
+- **Mid-session capture loop (never wait until code closes):** When a visible UI state, benchmark output, game frame, or before/after delta appears on screen, log it in under 3s to the central moment ledger (keeps repo `git status` clean):
+  `node ~/projects/product-diary/bin/capture-moment.mjs --project "<slug>" --kind <screenshot|before|after|iteration|metric> [--scene <view>] [--pair <name>] [--file <png>]`
 - **Standard inside every sidecar run:**
   1. Read `~/projects/product-diary/STYLE-GUIDE.md`, `~/projects/product-diary/bin/ENTRY-CONTRACT.md`, and the `product-diary-blog` skill.
-  2. **Tier 1 media:** Capture 1–3 real single-window screenshots (Peekaboo / `screencapture -l` / Playwright / game frames), inspect every image for privacy, and write dated italic captions.
-  3. **Tier 2 motion (when visual delta proves a claim):** Add a labeled before/after still and/or short self-hosted MP4 clip (game frame dump or `lab-remotion-clips`; for projects without their own Remotion setup, use `node ~/projects/product-diary/remotion/scripts/render-all-formats.mjs --facts <facts.json> --out <dir>` for `MeasuredChart` / `BeforeAfter` / `MilestoneCard` across `blog-square`, `x-landscape`, and `universal-vertical` Reels/Shorts/TikTok safe zones, verified for actual motion — never decorative filler).
-  4. Write in Ian Trimble's MacStories/Thurrott voice with natural contractions and narrative caveats (no stamped `"Not verified:"` checklists, no `"What I would tell you"` aphorisms), run `~/projects/product-diary/bin/related-links.py`, apply the `humanizer` 2-step anti-AI pass, and iterate `bash ~/.agents/skills/product-diary-blog/scripts/blog-check.sh` until `PASS`.
-  5. Save to `<project>/content/blog/YYYY-MM-DD-<slug>/{{post.md, assets/, manifest.json}}` and update `content/x/posts.md` (optionally validate and queue X drafts via `node ~/projects/product-diary/bin/x-queue.mjs add <draft.json>`). **Never** auto-push, merge, deploy, or live-post to X without explicit approval (`review` or `--auto` + `X_PUBLISH_AUTO=1`).
+  2. **Visual Story Playbook (pick what fits the milestone — never force templates):**
+     - *Benchmarks / Hardware:* `stats:` strip + static `.svg` (`~/projects/product-diary/bin/chart-svg.mjs`) + `GroupedCompare` Remotion MP4; for AI/lab projects only, pull opt-in verified data/crops via `node ~/projects/product-diary/bin/benchmaxxer-harvest.mjs`.
+     - *Multi-day iterations / Build evolution:* Stitch dated captures with `node ~/projects/product-diary/bin/build-evolution.mjs` -> `<div class="evolution-strip">`, interactive `<figure class="compare">` slider, `1600x900` X grid PNG, and `IterationReel` MP4.
+     - *UI / Game / Recomp / Bug fix:* 1–3 single-window screenshots (Peekaboo / `screencapture -l` / Playwright / game frames) + `BeforeAfter` / `TelemetryTimeline` / `CodeToAppShowcase` MP4 when visual delta proves a claim.
+     - Package blog + X media (`blog-square`, `x-landscape`, `universal-vertical`) via `node ~/projects/product-diary/bin/visual-pack.mjs`. Always inspect every image for privacy and write dated italic captions.
+  3. Write in Ian Trimble's MacStories/Thurrott voice with natural contractions and narrative caveats (no `"journey"`, no stamped `"Not verified:"` checklists, no `"What I would tell you"` aphorisms), run `~/projects/product-diary/bin/related-links.py`, apply the `humanizer` 2-step anti-AI pass, and iterate `bash ~/.agents/skills/product-diary-blog/scripts/blog-check.sh` until `PASS`.
+  4. Save to `<project>/content/blog/YYYY-MM-DD-<slug>/{{post.md, assets/, manifest.json}}` and update `content/x/posts.md` (optionally validate and queue X drafts via `node ~/projects/product-diary/bin/x-queue.mjs add <draft.json>`). **Never** auto-push, merge, deploy, or live-post to X without explicit approval (`review` or `--auto` + `X_PUBLISH_AUTO=1`).
 {END}"""
 
 

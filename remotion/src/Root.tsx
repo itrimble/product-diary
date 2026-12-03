@@ -4,6 +4,10 @@ import { getPreset } from "./safeZones";
 import { BeforeAfter, BeforeAfterProps } from "./templates/BeforeAfter";
 import { MeasuredChart, MeasuredChartProps } from "./templates/MeasuredChart";
 import { MilestoneCard, MilestoneCardProps } from "./templates/MilestoneCard";
+import { GroupedCompare, GroupedCompareProps } from "./templates/GroupedCompare";
+import { TelemetryTimeline, TelemetryTimelineProps } from "./templates/TelemetryTimeline";
+import { CodeToAppShowcase, CodeToAppShowcaseProps } from "./templates/CodeToAppShowcase";
+import { IterationReel, IterationReelProps } from "./templates/IterationReel";
 
 const SAMPLE_CHART: MeasuredChartProps = {
   format: "blog-square",
@@ -105,6 +109,98 @@ export const RemotionRoot: React.FC = () => {
             fps: preset.fps,
             durationInFrames: Math.round(secs * preset.fps),
           };
+        }}
+      />
+      <Composition
+        id="GroupedCompare"
+        component={GroupedCompare as unknown as React.FC<Record<string, unknown>>}
+        width={1080}
+        height={1080}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{
+          format: "blog-square",
+          durationSeconds: 10,
+          kicker: "AI Lab · Compare",
+          title: "Vulkan vs ROCm throughput",
+          seriesA: { label: "Vulkan", short: "VK" },
+          seriesB: { label: "ROCm", short: "ROCm" },
+          sections: [{ title: "Decode", unit: "tok/s", rows: [{ label: "Qwen3.8", a: 30.7, b: 27.3 }] }],
+          footer: "Measured comparison · 2 Dec 2026",
+        } as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const p = props as unknown as GroupedCompareProps;
+          const preset = getPreset(p.format);
+          const secs = Number(p.durationSeconds) > 0 ? Number(p.durationSeconds) : 10;
+          return { width: preset.width, height: preset.height, fps: preset.fps, durationInFrames: Math.round(secs * preset.fps) };
+        }}
+      />
+      <Composition
+        id="TelemetryTimeline"
+        component={TelemetryTimeline as unknown as React.FC<Record<string, unknown>>}
+        width={1080}
+        height={1080}
+        fps={30}
+        durationInFrames={240}
+        defaultProps={{
+          format: "blog-square",
+          durationSeconds: 8,
+          kicker: "Telemetry",
+          title: "Measured wattage trace",
+          unit: "W",
+          points: [{ x: 0, y: 112 }, { x: 1, y: 121 }, { x: 2, y: 118 }],
+          footer: "Measured telemetry",
+        } as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const p = props as unknown as TelemetryTimelineProps;
+          const preset = getPreset(p.format);
+          const secs = Number(p.durationSeconds) > 0 ? Number(p.durationSeconds) : 8;
+          return { width: preset.width, height: preset.height, fps: preset.fps, durationInFrames: Math.round(secs * preset.fps) };
+        }}
+      />
+      <Composition
+        id="CodeToAppShowcase"
+        component={CodeToAppShowcase as unknown as React.FC<Record<string, unknown>>}
+        width={1080}
+        height={1080}
+        fps={30}
+        durationInFrames={240}
+        defaultProps={{
+          format: "blog-square",
+          durationSeconds: 8,
+          kicker: "Build Showcase",
+          title: "From script to live app",
+          commandOrSnippet: "$ node build.mjs",
+          screenshot: "",
+          footer: "Captured in repo",
+        } as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const p = props as unknown as CodeToAppShowcaseProps;
+          const preset = getPreset(p.format);
+          const secs = Number(p.durationSeconds) > 0 ? Number(p.durationSeconds) : 8;
+          return { width: preset.width, height: preset.height, fps: preset.fps, durationInFrames: Math.round(secs * preset.fps) };
+        }}
+      />
+      <Composition
+        id="IterationReel"
+        component={IterationReel as unknown as React.FC<Record<string, unknown>>}
+        width={1080}
+        height={1080}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{
+          format: "blog-square",
+          durationSeconds: 10,
+          kicker: "Build Evolution",
+          title: "Step-by-step iterations",
+          frames: [{ date: "Nov 16", label: "Baseline", image: "" }, { date: "Dec 1", label: "Shipped", image: "" }],
+          footer: "Captured across build dates",
+        } as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const p = props as unknown as IterationReelProps;
+          const preset = getPreset(p.format);
+          const secs = Number(p.durationSeconds) > 0 ? Number(p.durationSeconds) : 10;
+          return { width: preset.width, height: preset.height, fps: preset.fps, durationInFrames: Math.round(secs * preset.fps) };
         }}
       />
     </>
