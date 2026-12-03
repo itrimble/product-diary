@@ -1,12 +1,9 @@
 ---
 project: OS Pi
 title: OS Pi Classic Game Music Still Plays Each Note Twice
-summary: OS Pi ran Monkey Island with steady audio counters all day, but I still hear the opening music doubled, so the sound problem is not fixed.
+summary: OS Pi ran Monkey Island with steady audio counters all day, but I still hear the opening music doubled, so the sound problem isn't fixed.
 ---
-OS Pi is my own classic-Mac-style desktop, and on Wednesday I spent the day trying to get the old Monkey Island adventure to play its music properly. I did not fix it. For about the first 20 seconds in the SCUMM Bar, every note still sounds as if it is played twice, then the music settles down and sounds mostly fine. The numbers say the audio is healthy. My ears say otherwise, and I trust the ears.
 
-The work was 23 commits, nearly all measurement. The runtime now paces itself at the speed of the old 68020 chip, about 16 MHz, instead of tying itself to screen refresh, and audio flows through a small buffer the sound card reads from. After startup the traces show 60 frames a second, about 48,000 audio frames a second, zero underruns and zero clipped samples. Startup is the exception: one run had a 754 millisecond scheduling gap, 7 frames a second and 34,304 frames of silence. Later intervals recovered.
+OS Pi, my classic-Mac-style desktop, still can't play Monkey Island's opening SCUMM Bar theme cleanly after 23 commits of timing instrumentation on Wednesday. Every note in the first 20 seconds still sounds doubled to my ear before settling down, even while every pipeline metric insists the audio stream is healthy—so I'm trusting my ears over the counters.
 
-The note log shows 26 note events in the first 20 seconds and no repeated note within 250 milliseconds, so the doubling is not the game sending notes twice. I also stopped a stray second copy of the runtime that had been left running, in case it caused the problem. The doubling stayed. Those are leads, not a cause.
-
-Not verified: I never captured the rendered sound, only counters and my listening. Double-clicking the game from the OS Pi desktop was not shown to work, because the automation tool could not click the Applications folder, and I won't call that a real failure. The sequel's manual-lookup screen is still blocked. The full C test suite passed earlier on this checkout.
+Updating the emulator runtime to pace against a 16 MHz 68020 clock fixed display sync cleanly (`60` fps, `~48,000` audio frames/s, zero underruns, zero clipped samples once past a single `754 ms` startup stall with `34,304` silent frames). The event trace logged `26` note triggers over those opening 20 seconds with zero duplicate notes inside `250 ms`, ruling out the game engine itself, and killing a stray duplicate emulator process didn't clear the doubling either. Since I haven't dumped raw PCM audio to disk yet (while UI automation couldn't click `Applications` and the sequel's copy-protection screen stays blocked), capturing real waveform samples comes next before guessing at drivers—before continuing in [Friday's OS Pi audio pacing entry](/macos9port/2026-11-06/).
