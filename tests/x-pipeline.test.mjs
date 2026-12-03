@@ -5,8 +5,11 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   buildOAuth1Header,
+  buildOAuth2AuthorizeUrl,
   checkPacing,
+  createPkcePair,
   deleteTweet,
+  exchangeOAuth2Code,
   loadXEnv,
   publishDraft,
   recordPublished,
@@ -581,4 +584,60 @@ test('Gate 2 Stranger Test rejects slash commands in Post 1 and deleteTweet call
   assert.equal(calls[0].method, 'DELETE');
   assert.equal(calls[0].url, 'https://api.x.com/2/tweets/2128512287942045777');
   assert.equal(calls[0].auth, 'Bearer tok_del');
+});
+
+test('PKCE helpers build S256 media.write authorize URL and exchangeOAuth2Code persists mode-600 tokens', async () => {
+  const { codeVerifier, codeChallenge, state } = createPkcePair();
+  assert.ok(codeVerifier.length >= 43);
+  assert.ok(codeChallenge.length >= 43);
+  assert.match(state, /^[0-9a-f]{32}$/);
+
+  const urlStr = buildOAuth2AuthorizeUrl({
+    clientId: 'cid123',
+    redirectUri: 'http://127.0.0.1:8080/callback',
+    state,
+    codeChallenge,
+  });
+  const parsed = new URL(urlStr);
+  assert.equal(parsed.origin + parsed.pathname, 'https://x.com/i/oauth2/authorize');
+  assert.equal(parsed.searchParams.get('code_challenge_method'), 'S256');
+  assert.match(parsed.searchParams.get('scope'), /\bmedia\.write\b/);
+  assert.match(parsed.searchParams.get('scope'), /\boffline\.access\b/);
+
+  const dir = makeTempDir();
+  const envPath = path.join(dir, 'x-env');
+  fs.writeFileSync(envPath, 'X_HANDLE=itrimble\nX_CLIENT_ID=cid123\nX_CLIENT_SECRET=csec456\n', {
+    mode: 0o600,
+  });
+
+  let tokenCall = null;
+  const ex = await exchangeOAuth2Code({
+    code: 'auth_code_1',
+    codeVerifier,
+    redirectUri: 'http://127.0.0.1:8080/callback',
+    creds: { clientId: 'cid123', clientSecret: 'csec456' },
+    envPath,
+    fetchFn: async (url, init) => {
+      tokenCall = { url, headers: init.headers, body: init.body.toString() };
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          access_token: 'pkce_acc_1',
+          refresh_token: 'pkce_ref_1',
+          expires_in: 7200,
+          scope: 'tweet.read tweet.write users.read media.write offline.access',
+        }),
+      };
+    },
+  });
+
+  assert.equal(ex.ok, true);
+  assert.equal(tokenCall.url, 'https://api.x.com/2/oauth2/token');
+  assert.match(tokenCall.headers.Authorization, /^Basic /);
+  assert.match(tokenCall.body, /code_verifier=/);
+  assert.equal(fs.statSync(envPath).mode & 0o777, 0o600);
+  const reloaded = loadXEnv(envPath);
+  assert.equal(reloaded.oauth2AccessToken, 'pkce_acc_1');
+  assert.equal(reloaded.oauth2RefreshToken, 'pkce_ref_1');
 });

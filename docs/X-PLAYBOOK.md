@@ -21,10 +21,11 @@ X_OAUTH2_REFRESH_TOKEN=your_refresh_token
 X_HANDLE=your_x_handle
 EOF
 chmod 600 ~/.config/product-diary/x-env
+node bin/x-publish.mjs --oauth2-login
 node bin/x-publish.mjs --verify-auth
 ```
 
-Because X rotates refresh tokens whenever an OAuth 2.0 access token is refreshed, `bin/x-publish.mjs` atomically writes the updated `X_OAUTH2_ACCESS_TOKEN`, `X_OAUTH2_REFRESH_TOKEN`, and `X_OAUTH2_EXPIRES_AT` back into `x-env` at mode `600`. *(Legacy apps created before December 1, 2026 can still use OAuth 1.0a keys `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`.)*
+Use `node bin/x-publish.mjs --oauth2-login` (with `http://127.0.0.1:8080/callback` registered under **User authentication settings** in `console.x.com`) to grant the full `tweet.read tweet.write users.read media.write offline.access` scopes—one-click tokens generated in the portal without `media.write` fail on v2 media upload with `403 Forbidden`. Because X rotates refresh tokens whenever an OAuth 2.0 access token is refreshed, `bin/x-publish.mjs` atomically writes the updated `X_OAUTH2_ACCESS_TOKEN`, `X_OAUTH2_REFRESH_TOKEN`, and `X_OAUTH2_EXPIRES_AT` back into `x-env` at mode `600`. *(Legacy apps created before December 1, 2026 can still use OAuth 1.0a keys `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`.)*
 
 `bin/x-publish.mjs` refuses to read `x-env` if its file mode is looser than `600`.
 
