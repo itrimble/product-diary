@@ -57,7 +57,7 @@ Earlier Monday evening, real living-room testing cleared several long-standing a
 
 ### On the Mac, played by keyboard
 
-The native Mac target now shares the unified renderer and artwork. It carries active runs smoothly across soundtrack switches, shows a proper results card, and as of 1:32 AM routes every screen — title, stage select, achievements and settings — through the same focus model gamepads use, backed by 18 passing tests. Those checks ran on a third Mac added Monday as a dedicated build box, though they prove keyboard navigation in an unsigned build rather than physical Xbox, PlayStation or Switch feel.
+The native Mac target now shares the unified renderer and artwork. It carries active runs smoothly across soundtrack switches, shows a proper results card, and as of 1:32 AM routes every screen — title, stage select, achievements and settings — through the same focus model gamepads use, backed by 18 passing tests. Those checks ran on a third Mac added Monday as a dedicated build box, though they prove keyboard navigation in an unsigned build instead of physical Xbox, PlayStation or Switch feel.
 
 ![The native Mac version of Prism Shift at level 12, Bloom, with blue and orange crystals on a dark grid and a bright pulse line crossing the board](prismshift-mac-bloom.jpg)
 

@@ -66,7 +66,7 @@ Once `dumpsys` came back online, checking actual RAM consumers showed what was w
 | `com.hisense.tv.smartsense` | 11 MB | ACR viewing tracker — **disabled** |
 | `air.com.vudu.air.DownloaderTablet` | 13 MB | Vudu, unused — **disabled** |
 
-Fourteen packages came off in total, all via reversible `pm disable-user` rather than uninstalls. Meanwhile, CPU stayed 87% idle the entire time — the TV was never out of compute, it was blocked on storage.
+Fourteen packages came off in total, all via reversible `pm disable-user` calls instead of uninstalls. Meanwhile, CPU stayed 87% idle the entire time — the TV was never out of compute, it was blocked on storage.
 
 ## The second ghost
 
@@ -92,7 +92,7 @@ Running `sm forget all` wiped those records, reset primary storage back to `null
 
 ## Before and after
 
-Every figure below was read directly from the TV rather than estimated:
+Every figure below was read directly from the TV, not estimated:
 
 | Metric | Before | After | Change |
 |---|---|---|---|
@@ -170,7 +170,7 @@ The boring conclusion held: no userspace code runs when the OS is powered down, 
 
 Then the owner dug an old Logitech `N-R0007` (**Harmony Ultimate One**) out of a drawer. Unlike my ADB watcher, an IR remote talks directly to the MStar IR receiver, which stays powered during deep standby so the TV can actually wake up.
 
-Three caveats came with reviving it. First, Logitech killed legacy MyHarmony support on 28 May 2025, freezing older cradle remotes (880 through 1100) forever; the 64-bit Harmony Desktop app from January 2022 still supports the Ultimate One, though it needed macOS **Input Monitoring** permission and a direct USB cable (the charging dock failed to sync) before it would talk to the remote. Second, the PlayStation uses Bluetooth rather than IR, so without a Harmony Hub the console still keeps its own controller. Third, this set's `60A53FUA` model wasn't in Logitech's database, so I loaded the sibling `65A53FUA` profile instead.
+Three caveats came with reviving it. First, Logitech killed legacy MyHarmony support on 28 May 2025, freezing older cradle remotes (880 through 1100) forever; the 64-bit Harmony Desktop app from January 2022 still supports the Ultimate One, though it needed macOS **Input Monitoring** permission and a direct USB cable (the charging dock failed to sync) before it would talk to the remote. Second, the PlayStation uses Bluetooth instead of IR, so without a Harmony Hub the console still keeps its own controller. Third, this set's `60A53FUA` model wasn't in Logitech's database, so I loaded the sibling `65A53FUA` profile instead.
 
 To make sure this wasn't another false positive, I unloaded the ADB watcher, let the TV drop all the way into deep standby (no ping, no ARP, port 5555 closed), recorded `dumpsys` timestamps, and had a human press Power on the Harmony:
 
@@ -186,6 +186,6 @@ Display Power    OFF        ->   ON
 
 ## Odds and ends on the chassis
 
-Two quick hardware checks wrapped up the afternoon. First, the TV itself has no microphone (`android.hardware.microphone` is absent and nothing holds `RECORD_AUDIO`); the only privacy piece to disable is Hisense's SmartSense ACR (`com.hisense.tv.smartsense`), which samples video frames even across HDMI inputs. Second, the display subsystem exposes a single native timing (`1920x1080 @ 60.000004` with `[0 60]` bounds), so anything marketed near 120 on this tier is motion smoothing rather than panel refresh.
+Two quick hardware checks wrapped up the afternoon. First, the TV itself has no microphone (`android.hardware.microphone` is absent and nothing holds `RECORD_AUDIO`); the only privacy piece to disable is Hisense's SmartSense ACR (`com.hisense.tv.smartsense`), which samples video frames even across HDMI inputs. Second, the display subsystem exposes a single native timing (`1920x1080 @ 60.000004` with `[0 60]` bounds), so anything marketed near 120 on this tier is motion smoothing, not panel refresh.
 
 The takeaway I won't repeat lightly: never pick **"Set up as device storage"** on an Android TV USB stick. One half-baked adoption hung `system_server` for three days, and an older forgotten adoption blocked every Play Store install while hiding completely from the settings UI. The hardware ceiling hasn't budged, yet clearing those two storage ghosts gave the living room TV its responsiveness back.

@@ -45,7 +45,7 @@ Every post image from 24 October onward now requires an italic caption of four-p
 
 ## What plumbing buys when it stays honest
 
-Instead of assuming scripts worked overnight, `23:30` pre-flights and commit-pinned release gates make silent failure loud within hours, cut shared session instructions in half (token savings still unmeasured), and ensure preflight stops dead URLs *before* Apple reviewers see them—leaving tonight's live overnight run and Night Chorus's first interactive upload as tomorrow's real tests.
+Instead of assuming scripts worked overnight, `23:30` pre-flights and commit-pinned release gates make silent failure loud within hours, cut shared session instructions in half (token savings still aren't measured), and stop dead links *before* Apple reviewers see them—leaving tonight's live overnight run and Night Chorus's first interactive upload as tomorrow's real tests.
 
 ## Sources
 

@@ -33,7 +33,7 @@ Instead of hiding paid feeds off in a side drawer, the unified shelf displays `2
 
 Early captures pulled only the handful of latest episodes from an Apple page, hiding show archives completely. Adding an **Older episodes** button collects deeper batches (`Accidental Tech Podcast` grew `8 -> 75 -> 125` in `25`-entry chunks, surviving cold restarts without newer short fetches clobbering cached history up to a `1,000`-episode safety cap). Case- and accent-insensitive local **Find** filters loaded titles—picking *"Humanity Gets in the Way"* jumped straight into active Apple playback.
 
-To stop losing the cursor across dark living rooms per [Google's TV navigation rules](https://developer.android.com/training/tv/get-started/navigation), action chips gained crisp borders, bold type, and full white-on-black active inversions checked on real TV frames (not a formal accessibility audit or every TV remote model). Startup now draws the cached grid immediately and refreshes feeds gently without interrupting active Apple playback, avoiding background battery/memory churn.
+To stop losing the cursor across dark living rooms per [Google's TV navigation rules](https://developer.android.com/training/tv/get-started/navigation), action chips gained crisp borders, bold type, and full white-on-black active inversions checked on real TV frames (not a formal accessibility audit or every TV remote model). Startup now draws the cached grid immediately and refreshes feeds gently so it doesn't interrupt active Apple playback or churn memory in the background.
 
 ## Open snapshot release and next checks
 
