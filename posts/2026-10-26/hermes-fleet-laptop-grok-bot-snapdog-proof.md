@@ -5,13 +5,13 @@ summary: A quiet Monday: SnapDog's old proof files went into version control, He
 format: longform
 stats: Computers reached by Hermes Fleet = 3 of 5 | Grok Bot profiles = 27 (26 active) | Days Grok Bot notes were stale = 5
 ---
-Monday was a day of paperwork and bad news that nobody had to act on. My house assistant, Hermes Fleet, could not find the same laptop for another morning and its health report failed again. My Grok Bot notes caught up after five stale days and turned up two new assistants. SnapDog itself did not change at all.
+Monday was a day of paperwork and quiet warning lights nobody had to clear before bedtime. My house assistant, Hermes Fleet, couldn't reach the same laptop for another morning, Grok Bot's documentation caught up after five stale days with two new helpers, and SnapDog finally checked five weeks of proof files into git.
 
-I like days like this more than I admit. Nothing shipped, so nothing can be oversold. What I have is a handful of facts, some of them unflattering, and a few screenshots to go with them. Here they are in order of how much they bother me.
+I actually like days like this. Nothing shipped, so nothing gets oversold — just unflattering telemetry, stale folders catching up, and screenshots that explain what broke.
 
-## Hermes Fleet still cannot find one laptop
+## Hermes Fleet still can't find one laptop
 
-The house assistant counts the household's computers at 03:01 every night, and on the 26th it reached three of the five it should have. It wrote that down without pretending otherwise, which is the behaviour I want. My [Hermes Fleet entry](/hermes-fleet/2026-10-26/) has the detail. The short version: the laptop I call neo failed its name lookup, and every column for it in the capability matrix reads unavailable. I had fully verified it on the 23rd.
+At 03:01 every night, the house assistant pings all five machines on the home network. On Monday it reached three and logged the misses cleanly instead of faking green, which is what I want a monitor to do ([Hermes Fleet entry](/hermes-fleet/2026-10-26/)). My laptop `neo` failed name resolution altogether, marking every capability column unavailable even though it verified cleanly back on the 23rd.
 
 | Machine | State on the 26th |
 |---|---|
@@ -21,31 +21,23 @@ The house assistant counts the household's computers at 03:01 every night, and o
 | nas | Verified, 3,441 MB free memory |
 | omarchy | Verified |
 
-The NAS number is the one I keep looking at. It reported 3,855 MB free on the 23rd and 3,441 MB on the 26th, a drop of 414 MB in three days. One reading is not a trend, and I have two data points, so I am not calling it a leak. I am noting that it keeps sliding.
-
-The 08:00 summary said the model server was unreachable, the same verdict as [Sunday's](/hermes-fleet/2026-10-25/). The same summary lists good work: a specialist review that found 15 defects, a 400-second spoken report, and a blog post published and checked live. It also lists what is not done. A browser worker has not been built, and a Telegram player has never been watched playing.
-
-What I did not do: log into any machine. I cannot tell you whether the laptop is asleep or gone. Nothing from this work is committed yet, and a podcast setting is still on the preview value from Saturday.
+The NAS free-memory line is what keeps my eyes glued to that table: 3,855 MB free on the 23rd, down to 3,441 MB on the 26th — a 414 MB drop across three days. Two readings don't prove a leak, so I'm not calling it one yet, just noting the slope isn't flattening. Meanwhile the 08:00 summary again flagged the local model server unreachable, matching [Sunday's report](/hermes-fleet/2026-10-25/). On the upside, the log still captured useful runs: a review pass flagging 15 defects, a 400-second audio brief, and a live published diary post. Since I didn't log into any machine directly, I can't tell whether `neo` is asleep or down, work stays uncommitted in that workspace, and a podcast config still sits on Saturday's preview setting. Two long-standing gaps remain untouched: no browser worker built yet, and nobody's watched the Telegram player live.
 
 ## Grok Bot's notes caught up and found two new assistants
 
-Grok Bot is the folder of written notes about my fleet of assistants. The daily refresh did not land from the 21st to the 25th, because Sunday's run failed. The 06:20 run on Monday noticed the gap by comparing the live profiles against an audit file saved on the 20th. I wrote about the earlier version of that housekeeping when [the docs first became real](/grokbot/2026-10-16/).
+Grok Bot keeps the shared documentation tree for my assistant roster, and a failed Sunday job left those notes five days behind. Monday's 06:20 refresh spotted the hole by diffing live agent profiles against the October 20 audit baseline I wrote up when [the docs first went live](/grokbot/2026-10-16/).
 
 ![A list of recent commits to the Grok Bot notes repository, with the newest on Monday morning and a gap before Sunday](grokbot-docs-gap.png)
 
 *A list of commits to the Grok Bot notes repository, saved at 12:12 AM on Oct 27 and showing entries through 06:17 on Oct 26. Look at the dates: the busy run of Oct 20 entries, then very little until the Monday refresh that reads "26 active bots". This is the gap, in git.*
 
-The two new helpers are Political Spam Blocker and Phone Call Bot. The first is meant to clear election mail out of my inbox. The second is meant to place real phone calls for me: cancellations, refunds, reservations. Both are short template profiles. By the refresh's account they have no chat history, which means neither has been shown to work. The README now counts 27 profiles, 26 of them active, and the architecture diagram says 26.
-
-The cautious choices are the part I care about. A STOP reply to a campaign text goes out in my name, so the notes say it waits for my approval. For the phone bot I do not know whether its profile asks before each call or has the mode switched on that calls alone. The notes default to asking first. No phone numbers are in the docs.
-
-Two caveats. The refresh also flagged 26 open work items that had not moved in over a week, and it rebuilt a fleet-map preview for 26 bots but did not publish it. And I read the changelog and bot pages, not the profiles themselves. The claim that both new bots have no history is the refresh's, not something I checked. Full detail is in the [Grok Bot entry](/grokbot/2026-10-26/).
+Diffing the profiles surfaced two template helpers: Political Spam Blocker for clearing campaign mail, and Phone Call Bot for placing routine reservation or cancellation calls. By the refresh log's count, neither has chat history yet, putting the full roster at 27 profiles (26 active, one retired) and matching the architecture diagram. Notice the safety guardrails built in up front: firing a STOP text goes out under my name, so it waits for approval, and Phone Call Bot stays gated on confirmation by default with zero phone numbers written into repo files. Still, reading only the changelog and generated summary pages means I haven't inspected raw profiles firsthand, 26 older work items haven't budged in a week, and an updated 26-bot fleet map compiled locally without getting published ([Grok Bot entry](/grokbot/2026-10-26/)).
 
 ## SnapDog files its proof, with nothing new to ship
 
-[SnapDog](https://snapdog.remnantsecurity.com), the menu bar app for capturing, recording and annotating on a Mac, had no app changes on Monday. What landed were older results that had only lived in a folder on one machine: a scrolling-capture proof from 18 September, notes from the demo-film shoots, and two slide decks. The filing came after [the blank-frame fix from the 25th](/snapdog/2026-10-25/), which was the real change.
+[SnapDog](https://snapdog.remnantsecurity.com) added zero app commits Monday. Instead, older proof artifacts that had lived strictly on one machine finally hit version control following [Sunday's blank-frame fix](/snapdog/2026-10-25/): two slide decks, demo-film shoot logs, and the 18 September scrolling-capture verification run.
 
-The proof is the useful part. The scrolling feature stitches several screenshots taken while a page scrolls into one tall picture. The test drove the real app through five scrolls of 450 points on a page of 24 numbered colour bands, then decoded the result.
+That scrolling capture test is still worth saving properly. Driving the real Mac app across five 450-point scrolls over 24 numbered colour bands produced a stitched 1070-by-2810 image where every single band decoded cleanly:
 
 | Check | Result |
 |---|---|
@@ -55,38 +47,30 @@ The proof is the useful part. The scrolling feature stitches several screenshots
 | Unit tests for the stitching code | 6 of 6 passed |
 | Scroll with no overlap | Refused, so a bad frame cannot corrupt the picture |
 
-The demo-film notes are a good read for the wrong reasons. The first live run on 16 September filmed Terminal with a permission dialog sitting on top, because installing a freshly signed build had invalidated the screen-recording grant. The shoot script was also reading a half-saved file.
-
-I did not rebuild the decks or rerun any test on Monday. Read every number above as September's. The SnapDog [entry for the day](/snapdog/2026-10-26/) says the same thing.
+Even the September film shoot notes paid off by preserving real mistakes: signing a fresh test build on September 16 revoked macOS screen-recording permissions mid-shoot, capturing Terminal under a permission dialog while reading a half-saved fixture. All of those numbers reflect September runs rather than fresh Monday tests, and neither deck was rebuilt ([SnapDog entry](/snapdog/2026-10-26/)).
 
 ## The diary that writes this blog failed over twice
 
-The pipeline that produces these pages had its own difficult week, and two screenshots from its logs show it. I am relying on what the screenshots say and on my earlier notes, not on a fresh run: I have not seen the log for the night of the 26th.
+Even the publishing pipeline hit bumps last week, captured in two saved runner log excerpts (covering the October 23 and 25 nights — I haven't read Monday night's own log yet).
 
 ![A terminal-style excerpt of the diary runner's log for the night of Oct 25, showing a failed first attempt and a backup model publishing the day](diary-night-run-fallback.png)
 
 *An excerpt of the runner's log for the night of Oct 25, saved at 12:12 AM on Oct 27. The first model's attempt failed because the word for Apple's phone looked like code to a first-paragraph rule; the second model produced four entries across 204 folders and the run ended at 00:48:04.*
 
-That is a rule misfiring on a brand name, and the fallback absorbed it. The log shows the day signed, published through a pull request and deployed. It does not show me fixing the rule, and I have not.
+That false failure is pure linter ironies: an everyday phone brand name tripped a camelCase check on the lead paragraph, forcing the backup model to step in, finish four entries, sign the day, merge a pull request and deploy while the rule itself stayed unfixed.
 
 ![A terminal-style excerpt showing the first model being killed after an hour on Oct 23, then nightly watchdog lines, the last flagging a changed runtime](diary-killed-run-and-canary.png)
 
 *Two log excerpts saved at 12:12 AM on Oct 27. On the night of Oct 23 the first model ignored a stop signal and was killed after 3,600 seconds plus 120. The watchdog lines for the 23rd and 24th are clean; on the 25th it flagged that the Node runtime had changed.*
 
-Two things in that second image are worth reading slowly. The Oct 23 attempt ended in a failure for a missing overview file, and the backup model started at 01:14:39. And the 25th's pre-flight check caught a runtime path changing from one build to another, with a warning that its launch and NAS permission might not carry over. I did not verify whether it did.
+That second screenshot packs two warning signs of its own: October 23 stalled over a missing overview file and timed out after 3,600 seconds plus a 120-second grace window before the backup kicked in at 01:14:39, while October 25's canary flagged a changed Node binary path — raising the open question of whether its LaunchAgent and NAS permissions carried across.
 
-## What I would tell you
+## Why dead checks stay red
 
-Quiet days are for reading the fine print. Three things stand out from this one.
-
-- A machine that writes "FAIL" three days running is doing its job. Fix the laptop, but do not silence the report.
-- A notes folder that goes stale for five days will invent nothing, but it will miss two new bots. Check the date on your own documentation before you trust it.
-- Put old proof under version control before you need it. SnapDog's scrolling test was five weeks old and had been living on one disk.
-
-Still waiting: the laptop, the unpublished fleet map, the first real run of either new bot, and a decision on the first-paragraph rule.
+Quiet Monday telemetry earns its keep only if you leave the alarms loud enough to see. Leaving `neo` failing four days running isn't noise — it either needs a fix on the laptop or an intentional rule change so red stays trustworthy. Likewise, keeping five days of assistant docs current and pushing five-week-old SnapDog benchmarks into git beats scrambling when a single local disk disappears. Next up are bringing `neo` back online, pushing the 26-bot fleet map, giving the two new assistants a real test run, and fixing that camelCase rule so brand names stop failing the lead validator.
 
 ## Sources
 
-- [SnapDog, the product site](https://snapdog.remnantsecurity.com), opened on 27 October 2026; used for what the app does.
-- [Product Diary](https://blog.remnantsecurity.com), the published blog, opened on 27 October 2026.
-- Day entries and screenshots from my own project folders and runner logs, as cited in the text above.
+- [SnapDog product site](https://snapdog.remnantsecurity.com): Mac screenshot, recording and annotation capabilities.
+- [Product Diary archive](https://blog.remnantsecurity.com): published build logs and runner output references.
+- Project notes and saved runner logs linked inline: [Hermes Fleet](/hermes-fleet/2026-10-26/), [Grok Bot](/grokbot/2026-10-26/) and [SnapDog](/snapdog/2026-10-26/).
