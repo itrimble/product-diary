@@ -15,9 +15,9 @@ The speed-up came from doubling the game's clock during the opening, then return
 
 The first corrected run missed the jump tutorial: the robot's attack timer started at launch, so the shorter opening changed its move at battle. I re-anchored it to the first recognised gameplay frame. The next run reached the battle at 128.9 seconds, the jump tutorial at 242.0 and Death's arena at 382.9. Two later runs ended without a save, with the boss around 72 percent health at best.
 
-The graphics page is a seventh row in the original Options list. It offers 30, 40 or 60 frames a second, 1x to 3x internal resolution, two upscalers and two edge smoothers. Upscaling and smoothing apply at once; frame rate and resolution wait for a restart. I changed the resolution from 2x to 3x in the real game and the setting saved. Choices that would not be honest stay greyed out: uncapped frame rate, wide-range colour and baked lighting.
+The graphics page is a seventh row in the original Options list. It offers 30, 40 or 60 frames a second, 1x to 3x internal resolution, two upscalers and two edge smoothers. Upscaling and smoothing apply at once; frame rate and resolution wait for a restart. I changed the resolution from 2x to 3x in the real game and the setting saved. Choices that wouldn't be honest stay greyed out: uncapped frame rate, wide-range colour and baked lighting.
 
-I looked at the screen and asked for the page to lose its brown backdrop and the title-bar readout, so the next build calls it simply Graphics. I have no physical controller test. I also built a private 8.3 GB app bundle, ad-hoc signed, not tried on a second Mac.
+I looked at the screen and asked for the page to lose its brown backdrop and the title-bar readout, so the next build calls it simply Graphics. I haven't tested a physical controller, and my private 8.3 GB ad-hoc bundle isn't checked on a second Mac.
 ![The original Options list with Recomp Graphics as a new seventh row](dante-recomp-host-options-recomp-graphics-row.png)
 *The Options list around 23:11 on 20 November 2026, with Recomp Graphics as a seventh row.*
 ![The Recomp Graphics page still on 2x resolution with a brown backdrop](dante-recomp-host-recomp-graphics-menu-2x.png)

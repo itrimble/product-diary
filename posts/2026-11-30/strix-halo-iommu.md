@@ -7,7 +7,7 @@ category: ai-local-models
 stats: Halogen, IOMMU off vs on = -0.2% to +0.9% | llama.cpp ROCm = -1.1% to +0.7% | llama.cpp Vulkan = +1.7% to +5.9% | Published claims = +5% to +38% | Thunderbolt links broken by the firmware switch = 2 of 2
 ---
 
-A handful of guides for my kind of computer say that switching off one memory-protection feature makes local AI models noticeably faster, by as much as a third in one write-up. I run two of these machines as a test lab, so I measured it properly on one of them, the same afternoon, with the switch on and then off. My main model didn't change at all. One of the two other ways I run models got a few percent faster. And flipping the switch in the firmware quietly broke the high-speed cable link between my two boxes until I flipped it back. It stays on.
+A handful of guides for my kind of computer say that switching off one memory-protection feature makes local AI models noticeably faster, by as much as a third in one write-up. I run two of these machines as a test lab, so I measured it properly on one of them, the same afternoon, with the switch on and then off. My main model didn't change at all. One of the two other ways I run models got a few percent faster. And flipping the switch in the firmware silently broke the high-speed cable link between my two boxes until I flipped it back. It stays on.
 
 ## The claim
 

@@ -9,4 +9,4 @@ The Deck needs a build made against an older system library than most of my mach
 
 So I made a new container with Apple's own container tool, version 1.7.1. It runs the Intel-flavoured Fedora image through Rosetta, with six processors and 8 GB of memory, and the project folder mounted into it. The build tools are installed, and the configure step ran cleanly: 142 chunks, 2,403 steps. I stopped there. The full compile hasn't been run, so I haven't compared its output against the known-good program.
 
-I also backed up the old Docker volumes to an external drive and put the commands in the project's handover notes, so the recipe lives in the repository rather than in my head. The one fact worth remembering is the version trap: a build made on Arch needs a newer library than SteamOS ships and won't start on a Deck at all.
+I also backed up the old Docker volumes to an external drive and put the commands in the project's handover notes, so the recipe lives in the repository instead of my head. The one fact worth remembering is the version trap: a build made on Arch needs a newer library than SteamOS ships and won't start on a Deck at all.

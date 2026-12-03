@@ -11,4 +11,4 @@ The odd part is upstream. A saved register in the thread-creation routine came b
 
 The second piece is a rail level that stays black through one load command and draws through another. I ran both side by side on that level and they matched: 59.94 against 60.00 frames a second, the same shader counts, near-identical lighting. Brightness alone isn't failure.
 
-The commit also added the Steam Deck blog draft and its run logs, plus a 26-level batch that was still on its fourth boot when I stopped. Boots one to three held about 60 frames a second on every level, though one reported its load as still in progress. Boot four showed no frame for four of five levels, which I haven't explained, and I left out the largest log, an 11 GB run, rather than commit it.
+The commit also added the Steam Deck blog draft and its run logs, plus a 26-level batch that was still on its fourth boot when I stopped. Boots one to three held about 60 frames a second on every level, though one reported its load as still in progress. Boot four showed no frame for four of five levels, which I haven't explained, and I left out the largest 11 GB log instead of committing it.

@@ -7,9 +7,9 @@ My browser golf game, Quiet Links, now draws a more believable pond. Trees and s
 
 Before, the pond could only reflect what was already on screen. A second camera, mirrored at the water level, now renders the scene at half resolution, and the water reads it. The screen-space trace still refines a hit, and falls back to the mirrored picture on a miss. The pond bottom is looked up with an offset taken from the wave direction, which gives the refraction. The water is still one opaque colour, not truly see-through. The water cost is timed by the graphics chip itself where the browser allows it: 0.55 ms on the GPU against 2.31 ms of CPU submission in the final run. A `?perf=1` link adds a small frame-rate readout, and on this Mac it showed 42.0 frames per second on the high tier with ray tracing off.
 
-The bug came from a test that forces a shader failure. When the driver rejected the water shader, the cleanup ran in the middle of drawing and crashed the next step. Cleanup now waits a frame. A virtual game controller also changed clubs, aimed and completed a three-click swing in a browser test, though a real controller was not used.
+The bug came from a test that forces a shader failure. When the driver rejected the water shader, the cleanup ran in the middle of drawing and crashed the next step. Cleanup now waits a frame. A virtual game controller also changed clubs, aimed and completed a three-click swing in a browser test, though a real controller wasn't used.
 
-Not solved: ambient shading is still screen-space, so something off-screen cannot darken what is on screen. I did not test on a real iPhone. The unit suite was 483 of 483.
+Not solved: ambient shading is still screen-space, so something off-screen can't darken what's on screen. I didn't test on a real iPhone. The unit suite was 483 of 483.
 
 ![The pond with the Ray tracing setting on, showing reflection and contact shading](quiet-links-pond-ray-tracing-on.png)
 *The first hole's pond in Chromium on 24 November 2026, with ray tracing on.*

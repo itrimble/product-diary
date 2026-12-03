@@ -7,4 +7,4 @@ Remnant Security Academy picked up a sales-tax toggle in checkout Wednesday, lef
 
 Checkout logic gates tax calculation strictly behind `STRIPE_AUTOMATIC_TAX_ENABLED` matching `"true"`, collecting billing addresses and creating Stripe customer records only once flipped on — it won't fire prematurely.
 
-Alongside it, payment webhooks fixed an error check that previously read an error code without verifying an error existed — now catching genuine recording faults cleanly while ignoring expected duplicate events, backed by a 1,900-word ad brief pointing ads strictly at the beta waitlist without building, paying or deploying tonight.
+Alongside it, payment webhooks fixed an error check that previously read an error code when it hadn't checked whether an error existed — now catching genuine recording faults cleanly while ignoring expected duplicate events, backed by a 1,900-word ad brief pointing ads strictly at the beta waitlist without building, paying or deploying tonight.

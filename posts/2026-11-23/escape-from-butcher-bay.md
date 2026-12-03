@@ -16,4 +16,4 @@ The new path is a native Metal backend of about 4,000 lines, with generated shad
 ![The courtyard rendered through the new Metal path at 4K, scaled down for this page](butcher-bay-metal-4k-courtyard.png)
 *A 4K Metal frame of the courtyard captured on the evening of 23 November 2026, scaled to 1600 pixels wide.*
 
-I did not run a long play session on the Metal path, and I have no frame rate figures for it. The dark characters from [Sunday](/escape-from-butcher-bay/2026-11-22/) look right in these captures, but I have not compared them side by side against the emulator.
+I didn't run a long play session on the Metal path, and I don't have frame rate figures for it yet. The dark characters from [Sunday](/escape-from-butcher-bay/2026-11-22/) look right in these captures, though I haven't compared them side by side against the emulator.

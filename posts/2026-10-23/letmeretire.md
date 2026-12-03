@@ -9,6 +9,6 @@ I shipped a pure gag site on Friday. While [Learning to Sell](/learning-to-sell/
 ![The Let Me Retire homepage with its headline and call to action](letmeretire.png)
 *The Let Me Retire homepage as rendered on 24 October 2026, headline, dream and disclaimer included.*
 
-Even the joke has real plumbing behind it: clicking the button hits a live cloud worker built to open checkout sessions — smoke-tested tonight to confirm it returns "checkout is not configured" because I intentionally haven't saved payment keys there. Nobody's spending a million dollars by accident.
+Even the joke has real plumbing behind it: clicking the button hits a live cloud worker built to open checkout sessions — smoke-tested tonight to confirm it returns "checkout is not configured" because I intentionally haven't saved payment keys there. It won't charge anyone a cent, so nobody's spending a million dollars by accident.
 
 Privacy, terms and cookie disclosures sit properly at the bottom anyway, with worker code tucked into its own repo if the joke somehow turns serious later.

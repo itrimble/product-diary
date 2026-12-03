@@ -25,7 +25,7 @@ Every routing decision writes down why alternatives were rejected — for instan
 
 ## Making the recording, and checking it
 
-The spoken summary runs as a two-stage pipeline: `qwen3:4b` in Ollama condenses the finished answer into spoken prose, and Kokoro-82M turns that script into an MP3 encoded so Telegram displays a full scrub bar and duration rather than a raw voice-note bubble.
+The spoken summary runs as a two-stage pipeline: `qwen3:4b` in Ollama condenses the finished answer into spoken prose, and Kokoro-82M turns that script into an MP3 encoded so Telegram displays a full scrub bar and duration instead of a raw voice-note bubble.
 
 Getting the audio was the easy part; stopping the summarizer from hallucinating took most of the day. A recording that claims everything passed when half the suite timed out is worse than silence, so a gate compares the narration against the source reply before Kokoro ever speaks a word. It flags invented numbers, dropped limitations, and false pass claims — which immediately caught an early test where Qwen padded a short reply with a made-up metric and forced a rewrite.
 
@@ -33,7 +33,7 @@ My first two versions of that fact-checker were brittle. Version one demanded ex
 
 ## Where the pipeline still stops short
 
-The automatic trigger hasn't fired unprompted in a live Telegram chat yet. Every piece passes standalone and the full chain works end-to-end when invoked manually, so wiring it into live conversations just waits on restarting the chat daemon — and once that happens, I still need to eyeball the audio player on an actual phone rather than trusting raw Telegram API payloads. Browser automation on the Linux desktop is also intentionally parked until the text-and-audio path has a few live runs under its belt.
+The automatic trigger hasn't fired unprompted in a live Telegram chat yet. Every piece passes standalone and the full chain works end-to-end when invoked manually, so wiring it into live conversations just waits on restarting the chat daemon — and once that happens, I still need to eyeball the audio player on an actual phone instead of trusting raw Telegram API payloads. Browser automation on the Linux desktop is also intentionally parked until the text-and-audio path has a few live runs under its belt.
 
 An independent audit also caught me out on one placement call. I'd initially assigned `qwen3:4b` to the closet box, until checking memory pressure and noticing its Ollama instance binds to localhost only, making it unreachable from other hosts anyway. Moving the narration model to the Linux desktop (with over 50 GB free) while keeping Kokoro next to the finished answer fixed both issues. That same review cleared six smaller bugs — including a filename separator mismatch that kept a check from ever failing, a summary printing a file path instead of its report, and a voice setting that was read from config and never passed to Kokoro.
 
