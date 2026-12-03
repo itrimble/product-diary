@@ -175,8 +175,8 @@ helps, link nothing. Never link just to link.
 
 Each project has a standing page at `projects/<project-slug>/index.md`, shown
 above its list of entries. When you write an entry for a project, write or
-refresh that file: one short paragraph, two to four sentences, saying what the
-project is and where it currently stands. No frontmatter, no heading.
+refresh that file: 1–3 short paragraphs (`2–10` sentences, `25–240` words total), saying what the
+project is, where it currently stands, and linking key chapters (`/<slug>/<date>/`) when helpful. No frontmatter, no heading.
 
 It is the answer to "what is this thing?" for someone landing on the page from a
 search result, so it should read as current fact, not as news. If the file
@@ -232,10 +232,12 @@ Write as Ian, in the first person, the way MacStories or Thurrott.com would
 cover a week of his own apps: candid and hands-on, with natural contractions
 (`didn't`, `won't`, `don't`), varied sentence rhythm, a plain opinion, and an
 occasional dry aside. Tell what changed for the person using it, what went
-wrong, and how it was found. Past tense. No marketing, no banned AI words, and
-no stamped `"Not verified:"` checklists at the end — weave what wasn't tested
-into the story where it belongs. Before stopping, ask yourself what still sounds
-AI-written in each entry and rewrite those lines once.
+wrong, and how it was found. Past tense. No marketing, no banned AI words, no
+`## What I would tell you` aphorism closers, and no stamped `"Not verified:"`
+checklists at the end — weave what wasn't tested into the story where it belongs.
+Do not name private/do-not-promote project folders (`leaving_kentucky`,
+`hotdogcity`, `revenge-tour`) in public entries or day overviews. Before stopping,
+ask yourself what still sounds AI-written in each entry and rewrite those lines once.
 
 - Lead with the human consequence, not the commit. Do not quote commit hashes or
   list file paths; name a file only when it is the cause of something the reader

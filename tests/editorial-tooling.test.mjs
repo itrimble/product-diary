@@ -217,3 +217,115 @@ test("attest-day.sh verifies multiple authorized signers and rejects unlisted ke
   const ver3 = spawnSync("bash", [attest, "verify", "2026-12-02"], { encoding: "utf8" });
   assert.notEqual(ver3.status, 0);
 });
+
+test("validate-entries.mjs enforces editorial craft guards, private-project rules, and flexible project hubs", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-val-craft-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const day = "2026-12-02";
+  fs.mkdirSync(path.join(root, "posts", day, "assets"), { recursive: true });
+  fs.mkdirSync(path.join(root, "posts", "2026-11-30"), { recursive: true });
+  fs.mkdirSync(path.join(root, "projects/alpha"), { recursive: true });
+  fs.writeFileSync(path.join(root, "categories.json"), fs.readFileSync(path.join(repo, "categories.json")));
+  fs.writeFileSync(path.join(root, "tags.json"), fs.readFileSync(path.join(repo, "tags.json")));
+  fs.writeFileSync(path.join(root, "posts/2026-11-30/alpha.md"), "---\nproject: Alpha\n---\nPrev.\n");
+  fs.writeFileSync(path.join(root, "posts", day, "assets/alpha-screen-mac.png"), "png");
+  fs.writeFileSync(path.join(root, "posts", day, "assets/beta-screen-mac.png"), "png");
+  fs.writeFileSync(path.join(root, "posts", day, "assets/gamma-screen-mac.png"), "png");
+  fs.writeFileSync(path.join(root, "posts", day, "index.md"), "Alpha and Beta both moved on Mac hardware today.\n");
+  for (const s of ["alpha", "beta", "gamma", "delta"]) {
+    const entryPad = "I updated this Mac utility on my laptop so build checks catch broken links before deployment. ".repeat(5);
+    fs.writeFileSync(
+      path.join(root, "posts", day, `${s}.md`),
+      `---\nproject: ${s}\ntitle: ${s} Gets Faster Build Verification Runs\nsummary: I updated ${s} so build checks catch broken links before anything goes live.\n---\nI updated ${s} on my laptop so build checks catch broken links right away. That didn't take long to verify after the patch landed.\n\nSecond paragraph has 2 concrete timings and ran cleanly. ${entryPad}\n`,
+    );
+  }
+  fs.writeFileSync(
+    path.join(root, "projects/alpha/index.md"),
+    "Alpha is a native Mac utility for testing local builds before release. It tracks build timing across Xcode and SwiftPM.\n\nStart with the [latest Alpha run](/alpha/2026-12-02/) or compare with [November's baseline](/alpha/2026-11-30/). Both chapters stay current as tests evolve.\n",
+  );
+
+  const run = () => spawnSync(process.execPath, [path.join(repo, "bin/validate-entries.mjs"), day], {
+    encoding: "utf8",
+    env: { ...process.env, DIARY_NO_SURVEY: "1", DIARY_ROOT: root },
+  });
+
+  const makeStory = (extraBody, extraSources = "- [Alpha site](https://example.com/alpha)") => {
+    const filler = "Alpha didn't stall during today's test run on my laptop. We measured 14 seconds on the build queue and verified every link across four local projects before tagging anything ready. ".repeat(24);
+    return `---
+project: Daily Story
+title: Alpha Build Verification Runs Twice as Fast on Mac
+summary: Today's local build checks ran in 14 seconds across four projects after trimming stale cache lookups and tightening link verification.
+format: longform
+---
+Alpha finished its full local build suite in 14 seconds on my MacBook today after I stripped out a redundant cache check across four active apps.
+
+## Alpha build timing
+
+I linked [Alpha](/alpha/2026-12-02/), [Beta](/beta/2026-12-02/), [Gamma](/gamma/2026-12-02/), and [Delta](/delta/2026-12-02/) for the raw measurements, plus [November's Alpha run](/alpha/2026-11-30/). ${filler}
+
+![Alpha build queue timing table captured in macOS](alpha-screen-mac.png)
+
+*Alpha build queue captured on 2 December 2026.*
+
+## Beta and Gamma runs
+
+![Beta verification output captured on Mac laptop](beta-screen-mac.png)
+
+*Beta verification output captured on 2 December 2026.*
+
+![Gamma link checker captured on Mac laptop](gamma-screen-mac.png)
+
+*Gamma link checker captured on 2 December 2026.*
+
+${extraBody}
+
+## Sources
+
+${extraSources}
+`;
+  };
+
+  const storyPath = path.join(root, "posts", day, "alpha-build-checks-get-faster.md");
+
+  // 1. Valid self-contained story (1 real https source + 4+ internal links), PocketGenie allowed, 2-para hub allowed
+  fs.writeFileSync(storyPath, makeStory("## Where this leaves tomorrow\n\nPocketGenie stays public here, and we'll test the remaining queue tomorrow."));
+  let res = run();
+  assert.equal(res.status, 0, res.stdout + res.stderr);
+
+  // 2. Rejects "## What I would tell you"
+  fs.writeFileSync(storyPath, makeStory("## What I would tell you\n\nAlways measure twice before shipping."));
+  res = run();
+  assert.notEqual(res.status, 0);
+  assert.match(res.stdout, /What I would tell you/);
+
+  // 3. Rejects stamped "Not verified:" checklist
+  fs.writeFileSync(storyPath, makeStory("## Next checks\n\n- Not verified: older macOS 13 laptops."));
+  res = run();
+  assert.notEqual(res.status, 0);
+  assert.match(res.stdout, /stamped "Not verified:"/);
+
+  // 4. Rejects padded Sources disclaimer
+  fs.writeFileSync(storyPath, makeStory("## Next checks\n\nTomorrow's run tests the queue.", "- [Steam Deck](https://store.steampowered.com/) — cited only to confirm the product exists."));
+  res = run();
+  assert.notEqual(res.status, 0);
+  assert.match(res.stdout, /padded\/hollow Sources/);
+
+  // 5. Rejects raw survey bookkeeping dump in Daily Story
+  fs.writeFileSync(storyPath, makeStory("## Next checks\n\nThe survey flagged more folders than I wrote up today."));
+  res = run();
+  assert.notEqual(res.status, 0);
+  assert.match(res.stdout, /raw internal survey bookkeeping dump/);
+
+  // 6. Rejects zero contractions in >=600w longform
+  const stiffBody = makeStory("## Next checks\n\nWe will test the queue tomorrow.").replace(/didn't/g, "did not");
+  fs.writeFileSync(storyPath, stiffBody);
+  res = run();
+  assert.notEqual(res.status, 0);
+  assert.match(res.stdout, /zero contractions/);
+
+  // 7. Rejects private project leak (leaving_kentucky)
+  fs.writeFileSync(storyPath, makeStory("## Next checks\n\nI skipped leaving_kentucky from this run."));
+  res = run();
+  assert.notEqual(res.status, 0);
+  assert.match(res.stdout, /private\/do-not-promote project/);
+});

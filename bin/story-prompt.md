@@ -39,9 +39,9 @@ which are missing. The validator will drop it rather than publish a story withou
 ## Links
 
 Link the day's project entries with their routes (`/<project-slug>/DIARY_DATE/`), and run
-`DIARY_REPO/bin/related-links.py <your-draft.md>` for earlier stories worth linking. End with a `## Sources` section of
-at least two https links to things you actually opened (the product's public site, a store listing, documentation).
-Never cite a page you did not open.
+`DIARY_REPO/bin/related-links.py <your-draft.md>` for earlier stories worth linking. Do not dump raw internal survey
+folder lists (`"The survey flagged more folders..."`) or mention private/do-not-promote project folders (`leaving_kentucky`, `hotdogcity`, `revenge-tour`) in the story. End with a `## Sources` section of
+at least two https links to things you actually opened and used for facts or specifications (the product's public site, a store listing, documentation) — or at least one real opened https link if the story is self-contained local work with four or more distinct internal diary links. Never cite a page merely to confirm a product exists or write `"not re-read in full"`.
 
 ## Finishing
 

@@ -189,7 +189,10 @@ name the main apps and what happened (`lightfence-app-review-snapdog-linux-gifs.
   Screenshots and frames from Ian's own game ports and recomp projects (Dante's Inferno recomp host, Eternal Darkness, GoW3 recomp, Escape from Butcher Bay, and similar) are publishable and should be used, with the same hygiene. Do not write that those frames are being withheld. The catalog rule is unchanged.
 - **Links.** At least three distinct internal links (the day's project entries, project pages, earlier stories), at
   least one of them to a project entry of the same day, and a `## Sources` section with at least two distinct https
-  links. Every internal link must point at a page that exists.
+  links (or at least one genuine external link when the story is self-contained local work with four or more distinct
+  internal diary links). Every internal link must point at a page that exists. Never pad Sources with pages cited
+  only to "confirm the product exists" or marked "not re-read in full", and never dump raw internal survey exclusion
+  lists or private folder names into public posts.
 - **Failure is not fatal.** The story is written after the project entries have passed. A story that fails
   validation is dropped and the entries still publish; the log says why.
 
@@ -234,11 +237,11 @@ folder the survey could not read at all (`error:`) counts as flagged.
 gets an entry:
 
 - No frontmatter, no heading.
-- One paragraph, 2-4 sentences, 25-120 words.
-- Present tense, describing what the project is and where it stands. Not news,
+- 1–3 short paragraphs, 2–10 sentences, 25–240 words total.
+- Present tense, describing what the project is, where it stands, and key chapters (`/<slug>/<date>/`) to start with. Not news,
   not a changelog — someone arriving from a search result should learn what they
   are looking at.
-- Same banned words and same secret and internal-host rules as an entry.
+- Same banned words and same secret, private-project, and internal-host rules as an entry.
 
 ## Entries must match the evidence
 
@@ -258,9 +261,12 @@ reported as a note, not a failure.
 ## Voice
 
 First person as Ian, candid and hands-on, in the spirit of MacStories and
-Thurrott.com. Not marketing. Short sentences next to one precise detail. Name the
-thing. Past tense for what happened. Commit hashes and file paths do not belong in
-running text unless the file is the cause of something the reader should know.
+Thurrott.com, with natural contractions (`didn't`, `won't`, `it's`, especially on
+longform pieces of 600+ words). Not marketing. Short sentences next to one precise
+detail. Name the thing. Past tense for what happened. Commit hashes and file paths
+do not belong in running text unless the file is the cause of something the reader
+should know. Do not end with a `## What I would tell you` aphorism section or
+stamped `"Not verified:"` / `"What I did not verify:"` checklists.
 
 Banned outright, because they are how a model fills space when it has nothing:
 *delve, leverage, robust, seamless, elevate, unlock, empower, game-changing,

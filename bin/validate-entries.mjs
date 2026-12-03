@@ -21,7 +21,9 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
   console.error("usage: validate-entries.mjs YYYY-MM-DD");
   process.exit(2);
 }
-const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const ROOT = process.env.DIARY_ROOT
+  ? path.resolve(process.env.DIARY_ROOT)
+  : path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DAY = path.join(ROOT, "posts", date);
 
 // Stems, not whole words: "leveraged" and "delving" are the same tell. Each
@@ -62,6 +64,12 @@ const INTERNAL = [
   [/\/Volumes\//, "local NAS path"],
   [/\/Users\/[a-z]+\//i, "home directory path"],
 ];
+const PRIVATE_PROJECTS = [
+  /\bleaving_kentucky\b/i,
+  /\bleaving kentucky\b/i,
+  /\bhotdogcity\b/i,
+  /\brevenge-tour\b/i,
+];
 
 const problems = [];
 const bad = (file, msg) => problems.push(`${file}: ${msg}`);
@@ -80,6 +88,10 @@ function frontmatter(src) {
 function scanShared(file, text) {
   for (const [re, what] of SECRETS) if (re.test(text)) bad(file, `looks like a ${what} — refusing to publish`);
   for (const [re, what] of INTERNAL) if (re.test(text)) bad(file, `contains ${what}`);
+  for (const re of PRIVATE_PROJECTS) {
+    const m = text.match(re);
+    if (m) bad(file, `mentions private/do-not-promote project "${m[0]}"`);
+  }
 }
 
 if (!fs.existsSync(DAY)) {
@@ -356,12 +368,12 @@ if (files.includes("index.md")) {
       if (/^---\n/.test(src)) bad(rel, "must not have frontmatter");
       if (/^#{1,6}\s/m.test(src)) bad(rel, "must not have a heading");
       const words = src.trim().split(/\s+/).filter(Boolean).length;
-      if (words < 25 || words > 120) bad(rel, `${words} words, contract says 25-120`);
+      if (words < 25 || words > 240) bad(rel, `${words} words, contract says 25-240`);
       const paras = src.trim().split(/\n\s*\n/).filter((p2) => p2.trim());
-      if (paras.length > 1) bad(rel, `${paras.length} paragraphs, contract says 1`);
+      if (paras.length > 3) bad(rel, `${paras.length} paragraphs, contract says 1-3`);
       const sentences = src.trim().split(/[.!?]+(?:\s|$)/).filter((x) => x.trim());
-      if (sentences.length < 2 || sentences.length > 4) {
-        bad(rel, `${sentences.length} sentences, contract says 2-4`);
+      if (sentences.length < 2 || sentences.length > 10) {
+        bad(rel, `${sentences.length} sentences, contract says 2-10`);
       }
       for (const w of BANNED_WORDS) {
         const m = src.match(new RegExp(`\\b${w}\\b`, "i"));
@@ -514,7 +526,13 @@ for (const f of entries) {
     if (!src) bad(f, 'long form needs a "Sources" section with links a reader can open');
     else {
       const n = new Set((src[1].match(/\]\((https?:\/\/[^)\s]+)\)/g) || [])).size;
-      if (n < 2) bad(f, `"Sources" has ${n} distinct https links; long form needs at least 2`);
+      const internalCount = new Set(
+        [...body.matchAll(/\[[^\]]+\]\((\/[^)\s]*)\)/g)]
+          .map((m) => m[1].split("#")[0])
+          .filter((u) => internalLinkOk(u)),
+      ).size;
+      const minExternal = STORY && internalCount >= 4 ? 1 : 2;
+      if (n < minExternal) bad(f, `"Sources" has ${n} distinct https links; needs at least ${minExternal}`);
     }
   }
 
@@ -568,6 +586,22 @@ for (const f of entries) {
   }
   for (const re of BANNED_PHRASES) {
     if (re.test(prose)) bad(f, `banned construction ${re}`);
+  }
+  if (/^##\s+What I would tell you\b/mi.test(body)) {
+    bad(f, 'templated "## What I would tell you" closer; end with a genuine closing section instead (see STYLE-GUIDE.md)');
+  }
+  if (/(?:^|\n)\s*(?:[-*]\s*)?(?:\*\*|##\s*)?(?:What I did not verify|Not verified|Unverified)\s*:/im.test(withoutFences)) {
+    bad(f, 'stamped "Not verified:" / "What I did not verify:" checklist; weave caveats naturally into the prose (see STYLE-GUIDE.md)');
+  }
+  if (/confirm the product exists|not re-read in full|page title confirmed|confirmed reachable/i.test(withoutFences)) {
+    bad(f, "padded/hollow Sources disclaimer; cite only pages genuinely used for facts or specs");
+  }
+  if (STORY && /\bthe survey flagged more folders\b/i.test(withoutFences)) {
+    bad(f, "raw internal survey bookkeeping dump in a Daily Story; keep folder-exclusion notes out of public stories");
+  }
+  const CONTRACTION_RE = /\b(?:don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|won't|wouldn't|couldn't|shouldn't|can't|it's|that's|there's|here's|what's|who's|I'm|I've|I'll|I'd|you're|you've|you'll|we're|we've|we'll|they're|they've|they'll|let's)\b/i;
+  if (LONG && words >= 600 && !CONTRACTION_RE.test(prose)) {
+    bad(f, "longform piece over 600 words has zero contractions; write in natural contracted prose (see STYLE-GUIDE.md)");
   }
 
   // The first paragraph is for a non-technical reader, so it is the one place
