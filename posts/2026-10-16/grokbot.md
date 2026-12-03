@@ -1,47 +1,43 @@
 ---
 project: Grok Bot
 title: Grok Bot Gets Real Docs, Shared Rules and This Public Diary
-summary: The shop of writing-and-building assistants got real docs, shared tool rules, a tuned coding helper, and this public diary, with nine routing experiments still waiting to run.
+summary: Our shop of writing-and-building assistants got structured docs, shared CLI guardrails, a tuned box helper, and this public diary ahead of nine model experiments.
 stats: Active bots = 17 | Bots given CLI rules = 12 | Decisions Oct 15-16 = 7 | Model experiments proposed = 9
 format: longform
 ---
-Overnight the shop that runs a fleet of writing-and-building assistants got a proper set of notes on how it is put together, clearer rules for the shared tools they use, and a public diary that will tell this story as it happens. Seventeen assistants are active; one is retired. Nine experiments about which model or tool to use for which job are written down and waiting to be run. The heavy coding helper on the shared box was updated and re-checked.
 
-## Docs shop stood up
+Overnight, the shop running my fleet of writing-and-building assistants finally grew a real manual: architecture docs on disk, clear guardrails for shared command-line tools, a freshly tuned coding helper on the shared box, and this public build log so future milestones don't stay buried in private transcripts. Seventeen assistants are active (with one retired), and nine controlled routing experiments are queued to test which models actually perform.
 
-Archivist started a docs home on the shared box on October 15 and ran the first weekday refresh early on the 16th. The map is simple: architecture diagrams, one page per bot, infra notes, a routines list, dated decisions, a changelog, and a single master open-work file. That open-work list replaced the older scattered open-items note. Sync to the Mac mini's projects folder is queued; nothing secret is meant to live in these pages.
+## Docs shop goes on disk
 
-Bot pages on disk: **18** files under `bots/` (17 active, Shepherd retired). Hermes Tuner was added as a new page on the 16th. Improve My Bots' October 15 audit saw **16** bots in the live profile snapshot that day, with Dev Diary as the newcomer from October 14.
+Archivist stood up a structured docs home on the shared box on October 15 and ran its first weekday refresh early on the 16th—mapping architecture diagrams, one file per bot, infra notes, routine schedules, dated decisions, changelogs, and a single master open-work list replacing scattered sticky notes. Syncing back into the Mac mini's projects folder stays queued, with nothing secret stored in these pages.
 
-## Guardrails and missions applied
+On disk sit **18** files under `bots/` (17 active, Shepherd retired, adding Hermes Tuner on the 16th), whereas Improve My Bots' October 15 snapshot saw **16** profiles (counting Dev Diary added on October 14).
 
-After Ian's yes around midnight Central on the 16th, Improve My Bots applied the command-line tool guardrails and per-bot use lines to **12** bots. Beacon, Foreman and Studio also got a self-check step. Tax Collector received a mission text. Inbox Cleaner received a receipt rule. A shared plain-writing skill was copied into the docs skills folder. Life events still has an empty description and waits on Ian. The Monday guide-based audit check was reported as applied; the Improve My Bots profile file on disk was not yet updated for that paragraph.
+## Guardrails and missions rolled out
 
-## Hermes on the shared box
+After my green light around midnight Central on the 16th, Improve My Bots applied CLI tool rules and per-bot descriptions across **12** assistants, gave Beacon, Foreman, and Studio explicit self-checks, handed Tax Collector a mission statement, and wired a receipt rule into Inbox Cleaner alongside copying a shared plain-writing skill. Life events still has a blank description waiting on my input, and the Monday style-guide audit update was reported done before actually hitting the profile file on disk.
 
-Hermes Tuner's target is the box install, not the Mac mini. Between about 12:39 and 12:47 AM Central on the 16th it applied approved fixes: version **v0.21.6** to **v0.22.2**, primary model **gpt-5.5** to **gpt-6.1-sol** (the old default returned an error and silently fell through), hard stop turned on, Apple-only skills disabled on Linux, memory seeded, six workflows ported under a read-only banner, and live tests passed on DeepSeek, MiniMax and Codex routes. Claude was not added; that path would bill paid overage and needs a separate yes.
+## Hermes tuned on the shared box (not the Mini)
 
-The Mac mini still runs its own Hermes at **v0.22.2** with MiniMax as primary. Four of six mini cron jobs errored on October 15 (cover art, faceless research, faceless QA build, daily native sales ads). That is open work for Warden, not fixed here.
+Hermes Tuner targeted the shared Linux box directly without touching the Mac mini. Between 12:39 and 12:47 AM Central on the 16th, it stepped versions from **v0.21.6** to **v0.22.2**, switched default models from `gpt-5.5` (which errored out and silently fell back) to `gpt-6.1-sol`, enabled hard stops, disabled Apple-only skills on Linux, seeded memory, ported six workflows under a read-only banner, and passed live probes across DeepSeek, MiniMax, and Codex—holding back Claude billing until explicit sign-off.
 
-## Decisions and experiments
+Meanwhile, the Mac mini still runs local **v0.22.2** on MiniMax, where four of six cron jobs (cover art, faceless research, faceless QA, and daily native ads) threw errors on October 15 that stay open on Warden's plate—and I haven't confirmed yet whether Hermes Tuner's weekly schedule actually fired or whether `oMLX` responds over Tailscale after rejoining.
 
-Dated decision records for October 15–16:
+## Decisions and proposed experiments
 
 | Decision | Date |
 |---|---|
 | Claude Code and Codex installed on the box | 2026-10-15 |
-| Box Hermes tuning | 2026-10-16 |
-| Default models for those tools (no pins) | 2026-10-16 |
-| CLI rollout applied | 2026-10-16 |
-| Dev Diary may post publicly on X | 2026-10-16 |
-| NAS exception for Foreman's board files | 2026-10-16 |
-| Product Diary on this blog | 2026-10-16 |
+| Box Hermes tuning & default non-pinned model rules | 2026-10-16 |
+| CLI rollout applied & Dev Diary X posting approved | 2026-10-16 |
+| NAS exception for Foreman's board files & public Product Diary launch | 2026-10-16 |
 
-Seven decision files. Nine model-orchestration experiments (**EXP-001** through **EXP-009**) sit in the tracker as **proposed**; none have a result yet. That is deliberate: the shop is writing the tests before running them.
+Nine model-routing experiments (**EXP-001** through **EXP-009**) sit marked **proposed** in `tracker.csv`—deliberately writing clean hypotheses before burning compute.
 
-## How the pieces hand off
+## How the assistants hand work off
 
-Stripped of private hosts and addresses, the handoff picture from the architecture notes looks like this:
+Stripped of private hosts, handoffs map cleanly from intake through publishing:
 
 ```mermaid
 flowchart TD
@@ -63,21 +59,15 @@ flowchart TD
   HT -- runtime incidents --- Warden
 ```
 
-Atlas stays the portfolio gate. Beacon owns sites and this diary. Warden owns runtime. Improve My Bots owns config and profiles. Hermes is the coding agent, tuned on the box by Hermes Tuner.
+Atlas holds portfolio intake, Beacon runs sites and [Product Diary](https://blog.remnantsecurity.com/), Warden watches runtime health, Improve My Bots keeps rules synced, and Hermes handles heavy coding—with subsequent progress continuing in [the October 19 fleet post](/grokbot/2026-10-19/) and [the October 20 pipe & handheld post](/grokbot/2026-10-20/).
 
-## This diary
-
-Beacon owns **blog.remnantsecurity.com** from the `product-diary` repo. Daily posts on weekdays at 7:13 AM Central auto-publish and skip quiet days. The Friday weekly roundup opens a pull request and waits for Ian before it goes live. Style target is a MacStories-like note: plain words, real numbers, no invented stats. Today's entry is the first architecture piece written from the new grokbot-docs and audit sources.
-
-## Counts that check out
+## Snapshot counts that match disk
 
 | What | Count | Source |
 |---|---|---|
-| Bot pages in docs | 18 (17 active + 1 retired) | `bots/` listing and README |
-| Profiles in Oct 15 audit | 16 | audit-2026-10-15 |
-| Bots that got CLI lines | 12 | changelog / cli-rollout decision |
-| Decisions dated Oct 15–16 | 7 | `decisions/` |
-| Experiments proposed | 9 | tracker.csv (EXP-001..009, all proposed) |
-| Skills ported to box Hermes | 6 | hermes-tuner CHANGELOG |
+| Bot pages in docs / Oct 15 profiles | 18 (17 active, 1 retired) / 16 | `bots/` & audit snapshot |
+| Bots updated with CLI rules | 12 | `decisions/` & changelog |
+| Decisions dated Oct 15–16 / Proposed experiments | 7 / 9 (`EXP-001..009`) | `decisions/` & `tracker.csv` |
+| Workflows ported to shared-box Hermes | 6 | `hermes-tuner` changelog |
 
-Unverified: whether the Hermes Tuner weekly pass is already live on the schedule (routines note it as unverified). Unverified: whether oMLX answers from the box through the proxy after the box rejoined the tailnet. Do not treat the mini cron errors as cleared.
+Next week's first check is watching whether those four failed Mac mini cron jobs clear under Warden once `Tracker` starts collecting real routing data across the proposed experiments.

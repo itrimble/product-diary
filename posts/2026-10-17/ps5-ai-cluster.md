@@ -5,25 +5,25 @@ summary: Eight used game consoles add up to 128 GB of fast memory on paper, but 
 format: longform
 stats: Memory per console = 16 GB | Network per console = 1 Gbit | Consoles for 128 GB = 8 | Console firmware that runs Linux = 3.00 to 7.61
 ---
-I keep wondering whether a shelf of used game consoles could replace a three-thousand-dollar computer for running artificial intelligence at home. On paper it adds up fast. Eight consoles, sixteen gigabytes of memory each, and you have 128 gigabytes, which is the size of the machines I would otherwise be pricing. I have not bought or built anything. This is the homework, written down before I spend money, and the short answer is that eight used PS5s is the wrong way to do it, but the idea has a cheaper cousin that people are already clustering.
+I keep wondering whether a shelf of used game consoles could replace a three-thousand-dollar computer for running artificial intelligence at home. On paper it adds up fast: eight consoles, sixteen gigabytes of memory each, giving you 128 gigabytes in total. I haven't bought or built anything yet. Here's the research written down before spending a dollar—and the short answer is that eight used PS5s are the wrong play, though the exact same silicon already exists on a cheaper surplus board people are clustering today.
 
 ## The pitch
 
 A PS5 is a surprisingly good computer for this. The base and Slim models have 16 GB of GDDR6 memory with a peak speed of 448 GB/s, an eight-core Zen 2 processor and a graphics chip rated at 10.28 teraflops, per [Digital Foundry](https://www.digitalfoundry.net/articles/digitalfoundry-2020-playstation-5-specs-and-tech-that-deliver-sonys-next-gen-vision) and [Wikipedia](https://en.wikipedia.org/wiki/PlayStation_5). Memory speed is what decides how fast a language model talks, and 448 GB/s is a lot for a box that sells used for a few hundred dollars. Multiply by eight and the memory total matches a Mac Studio or one of the new AMD mini PCs with 128 GB of shared memory.
 
-Those mini PCs are the benchmark. The listings I found today for Ryzen AI Max+ 395 machines ([eBay](https://www.ebay.com/shop/ai-395-max?_nkw=ai+395+max), [Amazon](https://www.amazon.com/GMKtec-Computers-LPDDR5X-8000MHz-EVO-X2/dp/B0F53XL9DP)) ran from about $2,700 to about $4,400, though I did not verify the memory size of each. A used Slim runs somewhere between $180 and $450 depending on the source: [BankMyCell](https://www.bankmycell.com/blog/how-much-is-a-ps5-worth) puts the Slim at $180 to $365, and [Reddit threads](https://www.reddit.com/r/consoles/comments/1p5xk20/how_much_are_yall_finding_used_ps5s_for/) talk about $349 to $450. Eight of them is $1,440 to $3,600, which is not the bargain it looks like once you reach the middle of that range.
+Those mini PCs are the benchmark. The listings I found today for Ryzen AI Max+ 395 machines ([eBay](https://www.ebay.com/shop/ai-395-max?_nkw=ai+395+max), [Amazon](https://www.amazon.com/GMKtec-Computers-LPDDR5X-8000MHz-EVO-X2/dp/B0F53XL9DP)) ran from about $2,700 to about $4,400, though I didn't verify the memory size of each. A used Slim runs somewhere between $180 and $450 depending on the source: [BankMyCell](https://www.bankmycell.com/blog/how-much-is-a-ps5-worth) puts the Slim at $180 to $365, and [Reddit threads](https://www.reddit.com/r/consoles/comments/1p5xk20/how_much_are_yall_finding_used_ps5s_for/) talk about $349 to $450. Eight of them hit $1,440 to $3,600, which isn't nearly the bargain it looks like once you hit the middle of that range.
 
 ## Problem one: Sony's lock
 
-A console does not run Linux. A PS5 only runs it with a jailbreak, and the one that does it, the [ps5-linux loader](https://github.com/ps5-linux/ps5-linux-loader), supports only the Phat and Slim models on firmware versions from 3.00 to 7.61. Its FAQ answers the obvious question with one word: firmware 8.00 and above will not be supported.
+A retail console doesn't boot Linux cleanly. A PS5 runs it only with a jailbreak, and the [ps5-linux loader](https://github.com/ps5-linux/ps5-linux-loader) supports only Phat and Slim models on firmware 3.00 through 7.61—its FAQ bluntly answers that firmware 8.00 and above won't be supported.
 
 ![The ps5-linux-loader GitHub page, whose readme says it works on PS5 Phat and Slim consoles running firmware 3.00 to 7.61](ps5-linux-loader.png)
 
 *The loader's own page, captured 2026-10-17: Phat and Slim only, firmware 3.00 to 7.61. Screenshot of github.com/ps5-linux/ps5-linux-loader, credit to its contributors.*
 
-Another jailbreak that reached firmware 13.60 does homebrew and Switch emulation, according to [Tom's Hardware](https://www.tomshardware.com/video-games/playstation/new-ps5-relapse-jailbreak-enables-homebrew-and-switch-emulation-but-is-hamstrung-by-rapidly-changing-firmware-revisions-jailbreak-unlocks-firmware-13-60-but-newer-games-already-demand-firmware-14-00), but that is not Linux. Two more facts make this worse for a shopping trip. The Linux method is a soft mod, so a restart drops the console back to the normal system until you run the exploit again, according to [TechPowerUp's report](https://www.techpowerup.com/forums/threads/linux-now-officially-available-for-playstation-5.348624/). And the only way to put a newer console on a supported version is a downgrade method that the same report says may not always work. You cannot read the firmware off a used listing. Eight consoles means eight rolls of the dice, and I would want to read up on the legal side before breaking the protections on eight machines. I have not.
+Another jailbreak reaching firmware 13.60 runs homebrew and Switch emulation per [Tom's Hardware](https://www.tomshardware.com/video-games/playstation/new-ps5-relapse-jailbreak-enables-homebrew-and-switch-emulation-but-is-hamstrung-by-rapidly-changing-firmware-revisions-jailbreak-unlocks-firmware-13-60-but-newer-games-already-demand-firmware-14-00), yet it still isn't Linux. Worse for bargain shopping: the Linux method is a soft mod that resets on reboot per [TechPowerUp's report](https://www.techpowerup.com/forums/threads/linux-now-officially-available-for-playstation-5.348624/), downgrades aren't guaranteed, you can't verify firmware from an eBay photo, and I haven't read the legal boundaries around breaking protections on eight consoles.
 
-## Problem two: it is not one 128 GB pool
+## Problem two: it isn't one 128 GB pool
 
 Eight consoles do not make one big memory. Each has its own 16 GB, shared with the system and the graphics chip. To run a big model across them you use something like llama.cpp's RPC mode, which splits the model into layers and hands each machine a slice. Every word the model produces has to travel through every machine in turn.
 
@@ -87,11 +87,11 @@ Tecce's conclusions matter more than the headline numbers. Splitting the 35B mix
 
 Power is where the cluster gets awkward. Eight boards at the guide's measured draw is about 810 to 930 watts, and at the rated maximum it could reach about 1,760 watts. That is my arithmetic, not a measurement.
 
-## What I would actually do
+## What I'd actually build
 
-I am not buying eight PS5s. The firmware problem alone makes the shopping list unreliable. If I want to find out whether cheap clustered boards are worth it, the test is small: buy one BC-250, measure it with the models I already run on my own box, then buy a second one with a 2.5 Gbit network card and measure what the split costs. If a single board does what the guide says and two boards behave the way Tecce found, then the question is whether capacity is what I am missing.
+I'm not buying eight PS5s—the firmware lottery alone kills the economics. If I want to find out whether cheap surplus clustering makes sense, the honest test is tiny: buy one BC-250 first, benchmark it against the models I already run, then add a second over 2.5 Gbit Ethernet to measure split overhead directly. Until someone demonstrates a split model holding over 20 tok/s across four boards for real coding—or until I simply step up to a unified-memory box—an 8 GB GPU + 64 GB RAM desktop already limps through 35B MoE locally without managing eight power bricks.
 
-Right now it is not. A box with 8 GB of video memory and 64 GB of system memory already runs the 35B mixture-of-experts model slowly, and I have not found anyone showing a clean eight-board result. What would change my mind is one measured case of a split model across four or more boards staying above 20 tokens per second for coding.
+I haven't built or measured anything on a BC-250 or PS5 yet; the only first-hand benchmark here belongs to my own box.
 
 ## Sources and what I did not check
 
@@ -121,7 +121,4 @@ Everything below was read on 2026-10-17. Prices and listings move daily.
 - [Jesse Stevens, June 2026](https://jessestevens.com.au/2026/06/27/using-a-bc250-crypto-mining-board-as-an-ai-inference-processor-for-local-llms/), saying boards could be had for just over AUD$200
 
 **My own measurement and a related post**
-- The benchmark screenshot above is my own run. The memory problem on that machine is in [my other post from today](/omarchy-ai-node/2026-10-17/).
-- Grok Bot's research is quoted from its summary and checked only where the table above says so.
-
-I have built nothing and measured nothing on a BC-250 or a PS5. The one measurement in this post is my own box.
+- **My own measurement:** The llama-bench run above is my own, while the memory fault is documented in [the Omarchy AI box story](/omarchy-ai-node/2026-10-17/). Grok Bot research rows stayed marked unconfirmed where sources didn't back them up, and I didn't execute akandr's BC-250 runs myself.

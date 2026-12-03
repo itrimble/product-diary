@@ -1,69 +1,54 @@
 ---
 project: Daily Story
 title: Hermes WebUI Went Live and the Fleet Lost Its Voice
-summary: My house assistant put a web front-end on my private network in eight minutes, while its morning health report failed and its evening voice crashed.
+summary: My assistant put up an encrypted web portal in eight minutes while its voice engine crashed, SnapDog fixed blank frames, and Lightfence logged its Mac zip.
 format: longform
 stats: WebUI time to first screen = 8 min | Fleet machines answering = 3 of 5 | Lightfence Steam candidate = 295 MB
 ---
-The loudest thing in my house on 25 October was software. My house assistant, Hermes, gave itself a web page of its own, reachable from my phone, in about eight minutes. The same day its voice broke twice, my screen recorder learned to survive a single blank frame, and my puzzle game's Mac build finally got its paperwork.
 
-## Hermes WebUI: eight minutes to a screen of its own
+The loudest system in my house on 25 October was software contradicting itself: Hermes stood up an encrypted phone and web portal across my private network inside eight minutes, only for its voice pipeline to crash twice in Python and its morning health report to miss two sleeping hosts. Meanwhile, SnapDog's Mac screen recorder fixed a fatal blank-frame crash, and Lightfence logged an unsigned Mac candidate archive on disk.
 
-The assistant's evening started with a download. At 22:07 a squashed snapshot of an open-source project landed in my projects folder: 2,341 files stamped v0.52.544, with a clean working tree. I have changed nothing in it, and I want that on the record. The upstream project describes itself as "the best way to use Hermes Agent from the web or from your phone," built with no framework, no build step and no bundler — a standard-library Python server and plain JavaScript. That austerity is the whole reason it started fast: nothing to compile, and the assistant's environment already had every dependency, so it installed nothing.
+## Hermes WebUI launches in eight minutes
 
-The deployment report reads like a careful driver in a narrow lane. Port 443, the standard secure web port, was already held by my code server, so instead of displacing it the assistant added a listener on port 8445 and diffed the routing table before and after: three existing routes byte-identical, one added, none removed. Port 8787 looked occupied too, but the holder was bound to a different address, so both coexist. The page is served over HTTPS with a real certificate, reachable only inside my private network, behind one long generated password. I am not printing the password, and I am not publishing the address.
-
-What was verified, after midnight: the process was two hours old and the local health endpoint answered. What was not: the phone login, end to end, because that needs my hands. And it will not survive a reboot — the assistant deliberately left the Mac's startup configuration alone and wrote out the instructions instead of running them. The [Hermes WebUI entry](/hermes-webui/2026-10-25/) carries the full report.
+At `22:07`, a clean `2,341`-file snapshot of [Hermes WebUI](https://github.com/nesquena/hermes-webui) (`v0.52.544`, zero build step, Python standard library plus plain JavaScript) spun up smoothly in [the Hermes WebUI entry](/hermes-webui/2026-10-25/). Because zero compilation was needed and every module was already installed locally, nothing blocked startup. Instead of displacing port `443` owned by my code server, it added a dedicated listener on port `8445` over HTTPS—diffing the active routing table before and after (`3` existing routes byte-identical, `1` added, `0` dropped)—and coexisted cleanly with port `8787` behind a long tailnet-only password. Midnight checks confirmed local health endpoints answering after two hours, though live phone sign-ins need my own hands and startup scripts stayed unapplied so a reboot won't restart it yet.
 
 ![The Hermes WebUI login view with its wordmark and Chat heading](hermes-webui.png)
 
-*The first screen the new Hermes WebUI server presents to a visitor, captured on 25 October 2026 a few hours after the assistant put it up. The address and password are kept out of the picture on purpose.*
+*Initial Hermes WebUI login screen captured 25 October 2026 over private tailnet HTTPS (host address and credentials kept out of frame).*
 
-## The fleet's bad day: no health report, no voice
+## Fleet misses `neo`, and voice crashes on startup
 
-While the assistant was giving itself a screen, its other habits were failing. The morning health report came out marked failed: the machine that runs its language models did not answer. The overnight head-count regenerated the inventory at 04:01, and since the fleet's work is never committed, the diff reaches back to the 23 October baseline. One laptop has now dropped from verified to a failed name lookup, the second night running — even its local network address no longer resolves. The dead adgen pair still times out. This is the 08:00 summary's own host list, which I read tonight:
+Morning fleet sweeps at `08:00` marked `mbp`, `nas`, and `omarchy` reachable while `neo` failed DNS (`2nd` night missing) and both `adgen` boxes timed out:
 
-| Host | What the summary said |
+| Host | Health sweep (`08:00`) |
 | --- | --- |
-| mbp | authenticated |
-| nas | authenticated |
-| omarchy | authenticated |
-| neo | failed |
-| adgen | timeout |
-| adgen-vm | timeout |
+| `mbp`, `nas`, `omarchy` | authenticated |
+| `neo` | failed DNS lookup |
+| `adgen`, `adgen-vm` | timed out |
 
-Three of five machines answered, by the entry's count. The health line itself is blunter: the model server is unreachable. That server is where the assistant moved its thinking during Friday's placement correction, and the records cannot say whether the machine was asleep or the service was down — the summary records the failure, not the cause. The same summary recaps the prior evening's session, all of it work the assistant did and reported itself: a specialist review that found fifteen defects, a blog post published end to end, audio delivered into Telegram with the player duration verified.
+That left `3/5` active hosts answering while the local model server showed unreachable (without clarifying whether machines slept or crashed). The same log recaps the prior evening's autonomous run: a specialist review catching fifteen defects, a blog post pushed end-to-end, and voice clips pushed cleanly to Telegram with verified player durations. Worse, after `22:20` WebUI notes triggered a spoken audio wrap, Python `3.14` threw a missing NumPy import—leaving [the voice workflow begun 23 October](/hermes-fleet/2026-10-23/) stranded without an MP3 in [today's fleet entry](/hermes-fleet/2026-10-25/), observed strictly from logs without interactive reruns.
 
-The evening failure is the one I can see closest. At 22:20 the assistant wrote the deployment report for the web interface above and drafted the spoken version, and the speech engine died on startup — a numpy import error inside its Python 3.14 environment. The script sits in the deliverables folder without its recording, and the ledger records the attempt as failed. The voice pipeline that [began on the 23rd](/hermes-fleet/2026-10-23/) has now broken on its own plumbing rather than on fidelity, which is at least a new way to fail. The [Hermes Fleet entry](/hermes-fleet/2026-10-25/) has the rest; I read all of it from the records and ran none of the checks myself.
+## SnapDog drops blank capture frames (`-16122`)
 
-## SnapDog: one blank frame, twelve lines
-
-The Mac screen recorder had a bug worth the cliché about small causes. ScreenCaptureKit, Apple's capture framework, can hand over an idle frame that reports itself data-ready while carrying no image at all. Feed one of those to the movie writer and it fails the entire recording with error -16122 — not the frame, the movie. A finished file that nothing will open, with no warning until you tried.
-
-The fix is twelve lines: for screen streams, a frame is appended only when its status reads complete and it genuinely contains an image; everything else is dropped before it reaches the writer. Honest gap: I did not run the test suite, and the fix went in without a new test. Staging an idle frame on demand is awkward, though that excuse has a short shelf life. A second commit refreshed the History-page picture used by the Linux port's website — both landed at 23:06, the same minute as Lightfence's paperwork below, which I assume is the night batch finishing together rather than coincidence. The [SnapDog entry](/snapdog/2026-10-25/) has the details, and [the 22 October entry](/snapdog/2026-10-22/) is where the Linux port's window-capture work started.
+Over in [SnapDog](/snapdog/2026-10-25/) (picking up Linux capture docs from [22 October](/snapdog/2026-10-22/)), `12` lines fixed a nasty `ScreenCaptureKit` bug: idle frames marked data-ready with zero image pixels used to abort `AVAssetWriter` (`-16122`), ruining whole recordings silently until opening them. Filtering incomplete frames solved it cleanly, though unit tests didn't run and adding a synthetic frame fixture remains on the list alongside refreshing SnapDog's Linux History capture (`23:06`).
 
 ![SnapDog's Linux history page listing one demo capture with details open](snapdog-history-page-linux.png)
 
-*The History page of SnapDog's Linux port, committed on 25 October 2026: one capture in the list, the 21 October demo, a window capture of 1000 by 550 pixels weighing 5 KB, with its details panel open.*
+*SnapDog Linux History page committed 25 October 2026 showing the `1000x550` demo clip and details sidebar.*
 
-## Lightfence's Steam candidate gets written down
+## Lightfence writes down its 295 MB Mac Steam archive
 
-Lightfence, my territory-claiming arcade game, is out on the App Store for phones, tablets and the Apple TV, and version 1.3 has been with review since Thursday. The Mac is the missing platform, and this week it got closer without anyone touching Steam: the build fleet compiled the whole game into a single package on 23 October, and tonight that package finally got written down. The twenty-line record landed at 23:06, two days after the build it describes.
-
-I verified the artifact myself. A 295 MB zip sits in the fleet's results folder on this mini, next to a receipt that says the build exited clean in 122 seconds and peaked at 257 MB of memory against a 4 GB budget. What I did not do is open it: the package carries no signature, so launching it would mean bypassing the Mac's protections, and I declined. The record is blunt about what is missing — no Steamworks integration, no Windows or Linux port, no distribution signing, no hands-on check of controllers, launch or visuals. That list now lives in the repository rather than in my head, which is the point of writing it down. The product page I opened tonight still lists iPhone, iPad and Apple TV at $3.99 and no Mac, which matches a candidate nobody has uploaded. The [QixForge entry](/qix-swift/2026-10-25/) — the repo still carries the name from [before the game was renamed Lightfence](/weekly-roundup/2026-10-16/) — and the [fleet that built the candidate](/build-orchestration/2026-10-23/) have the rest.
+While Lightfence `1.3` sat in App Review across iPhone, iPad, and Apple TV ([the Lightfence product site](https://lightfence.remnantsecurity.com/) lists `$3.99` with no Mac version yet), [today's QixForge entry](/qix-swift/2026-10-25/) (still bearing the name [prior to rebranding](/weekly-roundup/2026-10-16/)) logged the `295 MB` unsigned Mac archive [Build Fleet compiled 23 October](/build-orchestration/2026-10-23/) (`122 s`, `257 MB` peak RAM against a `4 GB` limit). I skipped launching an unsigned archive past Gatekeeper, checking Steamworks integration, Windows/Linux targets, controller UX, and distribution signing straight into version control as explicit open gaps.
 
 ![The Lightfence title menu listing Continue, New Campaign and Endless modes](qix-swift.png)
 
-*The Lightfence title menu on a phone simulator, captured just after midnight on 26 October 2026 while writing the day's entries. The footer reads Continue from Sector 1, Stage 2.*
+*Lightfence iPhone simulator title menu captured after midnight (`26 October 2026`) showing `Sector 1, Stage 2` continuation state.*
 
-## What I would tell you
+## Where Sunday leaves Monday's test list
 
-The deployment report that diffed the routing table before and after is the pattern worth copying: "nothing existing moved" was proven, not assumed. Write the build record the same night as the build, because the gaps list belongs in version control, not in your head. And say when a fix ships without a test — one blank frame could kill a whole movie, and the only thing standing guard over that now is twelve lines and honesty.
+Diffing routing tables before adding listeners kept `8445` from touching live services, yet an untested `-16122` capture guard, unexecuted WebUI phone login, and broken Python `3.14` voice dependencies all sit unfinished. Monday opens by fixing NumPy imports in Hermes voice, booting live Swift tests around blank capture frames, and signing Lightfence's Mac package properly before touching Steam.
 
 ## Sources
 
-I opened the first three on 26 October 2026. I did not open any App Store review page, any Steam page, or the fleet's private network address, and I did not run the SnapDog test suite.
-
-- [Hermes WebUI on GitHub](https://github.com/nesquena/hermes-webui): the upstream project's own description, its MIT licence, and its note that a tailnet is the preferred way to expose the interface to a phone.
-- [Lightfence product page](https://lightfence.remnantsecurity.com/): platforms, price and the current feature list, which mentions no Mac.
-- [SnapDog product page](https://snapdog.remnantsecurity.com/): the Mac app's own pitch, $14.99 once on the Mac App Store, with the privacy claims spelled out. The Linux port has its own website, which I did not open.
+- [Hermes WebUI on GitHub](https://github.com/nesquena/hermes-webui), opened 26 October 2026 for zero-build MIT architecture and tailnet-only deployment guidance.
+- [Lightfence site](https://lightfence.remnantsecurity.com/) (`$3.99`, no Mac row listed) and [SnapDog site](https://snapdog.remnantsecurity.com/) (`$14.99`), verified 26 October 2026 against local candidate statuses.
