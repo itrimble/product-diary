@@ -1,0 +1,13 @@
+---
+project: Local Build Compare
+title: Local Build Compare Checks Agent Game Builds From Disk
+summary: A new comparison skill reads each game build's real screenshots and saves side by side so an agent's chat story cannot override what is on disk.
+category: ai-local-models
+---
+When two coding assistants are building different versions of the same game, asking them how it's going doesn't tell you much. One model might brag about turn 120 when the save on disk stopped at turn 10, or show off a close-up camera crop as if the whole world map existed. I added a user-wide local comparison tool today that reads each build's own screenshots and saves side by side in a browser, letting the files on disk overrule whatever an assistant claimed in chat.
+
+Whenever the agent's summary disagrees with a save file or timestamp, the page says so in one plain line and displays the file's numbers directly. Every frame caption carries its file path, modification time, pixel size, map seed, and turn number so a tight camera zoom won't pass as full map coverage. Terrain textures and kit previews (such as Kenney tiles) sit in their own labeled art strip separate from actual game windows, while the opening same-seed map and latest save get separate rows drawn at one shared hex size. Finding an `end_turn` function in source code doesn't count as a played match either; without a newer save file, it stays marked unrun.
+
+Running the comparison stays just as strict about not stepping on an active build. Instead of importing a Python map generator inside a live project folder and dropping bytecode next to an assistant's edits, the skill copies the generator and its data into `/tmp` and runs there, then stamps "still writing" only from fresh file timestamps or an open process. Before it claims the page is ready, a headless browser check confirms every `<img>` reports `naturalWidth > 0` and every map canvas actually drew pixels. That fits the same verify-from-disk rule we've been wiring into [Escape from Butcher Bay](/escape-from-butcher-bay/2026-11-30/) with 72-byte frame footers and [Eternal Darkness](/eternal-darkness-trailer/2026-12-01/) after its trailer grader kept looping five clips.
+
+I deliberately left out live file watchers, synthetic quality scores, and launching Godot just to manufacture missing screenshots, because any of those can stall an active run or invent a picture that wasn't there. You ask for a fresh render whenever you want one (the copy currently open in my browser already sits behind a 6:09 pm texture update). The skill lives in `~/.grok/skills/local-build-compare/` and is now symlinked into Claude, Codex, Gemini, and shared agent skill directories so it works from any checkout.

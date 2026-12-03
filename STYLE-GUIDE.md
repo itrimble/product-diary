@@ -57,11 +57,13 @@ Don't obscure ordinary tools behind generic circumlocutions to dodge technical j
    - Zero backticks, zero filenames (`foo.swift`), zero raw code camelCase (`handleTouchEvent`), and zero dev acronyms (`API`, `CLI`, `SDK`, `JSON`, `HTTP`, `SQL`, `SHA`). Everyday consumer/brand names (`MacBook`, `iPhone`, `GitHub`, `SteamOS`) are fine.
 2. **Evidence & cross-links:**
    - Every major claim gets a number, command, screenshot, or source link.
+   - **The file on disk wins when it disagrees with an agent's chat summary:** state the disagreement plainly in one line instead of averaging or softening it, and treat an unrun turn or export function in source as unrun until a save file or log proves it ran.
    - Link earlier entries naturally inline (`/<slug>/<date>/`) when a post continues, fixes, or retracts earlier work. Do not repeat background an earlier post already explained — link it and move forward.
    - **Never copy project-entry paragraphs verbatim into the Daily Story.** The Daily Story synthesizes the day's arc, connects themes across projects, and points readers to the individual entries for raw diffs.
 3. **Visuals & motion:**
    - Stills prove numbers, UI states, and before/after deltas; every image needs real alt text and an italic caption with what it shows and when it was captured.
    - Video clips and animations (including `lab-remotion-clips`) are for real motion or clear visual comparisons — never decorative loops.
+   - For multi-agent game and engine comparisons (see `/local-build-compare`): keep fixture art, terrain textures, and kit previews strictly separate from live game screenshots; stamp frame captions with source path, mtime, seed, and turn so a zoomed camera isn't mislabeled as a full world; run comparison generators from `/tmp` so they never drop bytecode into an active agent checkout; and verify `naturalWidth > 0` plus non-zero canvas bitmaps in a browser before treating any comparison page as ready.
 
 ---
 

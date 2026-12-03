@@ -86,6 +86,7 @@ first paragraph should still have learned something true and complete.
   success or a one-line reason it could not, and never fails the run. A reason
   is an acceptable outcome; not trying is not.
   Screenshots and frames from Ian's own game ports and recomp projects (Dante's Inferno recomp host, Eternal Darkness, GoW3 recomp, Escape from Butcher Bay, and similar) are publishable and should be used. Apply the same hygiene: one window, and no emails, tokens, internal addresses or other people's data. Do not write that those frames are being withheld. Art or footage that `site-templates/docs/CATALOG.md` marks do-not-publish still stays out.
+- **Multi-build and game comparisons (`/local-build-compare`):** keep fixture, terrain, and kit preview art separate from real game screenshots; never launch a game binary inside an active agent checkout just to manufacture a missing frame; state file-vs-chat disagreements in one line directly from disk artifacts; and verify non-empty rendered `<img>` and `<canvas>` pixels before citing a comparison page.
 - No code fences longer than 12 lines. No bare URLs to internal hosts
   (`192.168.*`, `*.local`, `/Volumes/*`).
 
