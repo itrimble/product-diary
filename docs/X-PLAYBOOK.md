@@ -42,7 +42,7 @@ Because X rotates refresh tokens whenever an OAuth 2.0 access token is refreshed
 ## 2. Publishing Safety Gates (`bin/x-publish.mjs`)
 
 Every draft passes six checks before `--dry-run` or live posting succeeds:
-1. **Shape & Link-in-Reply hygiene:** Post 1 (`posts[0]`) must be `<= 280` characters and contain **no URL** (`blog_url` goes in the automated reply).
+1. **Shape, Stranger Test & Link-in-Reply hygiene:** Post 1 (`posts[0]`) must be `<= 280` characters, pass the **3-Second Stranger Test** (lead with a recognizable problem + concrete surprise/number, zero unexplained internal slash commands like `/foo-bar`, internal hostnames, or raw level IDs), and contain **no URL** (`blog_url` goes in the automated reply).
 2. **Content & Privacy:** Rejects secrets, RFC1918/Tailscale IPs, `/Users/<name>/` filesystem paths, and AI cliché phrases.
 3. **Media & Catalog compliance:** Verifies media files exist, enforces `>= 3` words of `alt` text, validates H.264 + `yuv420p` MP4 encoding via `ffprobe`, and blocks restricted `CATALOG.md` titles (`Astral Forge`, `yolkSouls`, `Hotdog City`, `Leaving Kentucky`, `Pocket Genie`, `Prism Shift`).
 4. **Live URL check:** Confirms `blog_url` returns HTTP `2xx`/`3xx` before posting.

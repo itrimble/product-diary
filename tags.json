@@ -1,0 +1,103 @@
+{
+  "maxTagsPerEntry": 4,
+  "tags": [
+    {
+      "slug": "strix-halo",
+      "name": "Strix Halo",
+      "blurb": "AMD Strix Halo 128 GB mini-PCs, Bosgame M5 nodes, ROCm vs Vulkan, and unified-memory tuning.",
+      "projects": ["Bosgame M5", "M5 Omarchy Day One", "Local AI Lab"],
+      "patterns": ["\\bstrix[\\s_-]?halo\\b", "\\bstrix[12]\\b", "\\bbosgame\\b", "\\b128\\s*gb\\b", "\\blibstrix\\b"]
+    },
+    {
+      "slug": "local-ai",
+      "name": "Local AI",
+      "blurb": "Running LLMs locally: llama.cpp, Halogen, quantization, speculative decoding, and local inference.",
+      "projects": ["AI Benchmark Suite", "AI Budget Build", "AI Models", "DeepSeek Harness", "Local AI Lab", "Meshy"],
+      "patterns": ["\\bllama\\.cpp\\b", "\\bgguf\\b", "\\brocm\\b", "\\btok/s\\b", "\\bquantiz", "\\bhalogen\\b", "\\bollama\\b", "\\bqwen\\b", "\\bdeepseek\\b"]
+    },
+    {
+      "slug": "benchmarks",
+      "name": "Benchmarks",
+      "blurb": "Paired A/B tests, throughput charts, frame timings, retractions, and hardware numbers.",
+      "projects": ["AI Benchmark Suite", "Dante Audit Host"],
+      "patterns": ["\\bbenchmark", "\\ba/b\\s+test", "\\btok/s\\b", "\\bretract(?:ed|ion)\\b", "\\bframe\\s+time", "\\b1[\\d.]+\\s*ms\\b"]
+    },
+    {
+      "slug": "agent-workflows",
+      "name": "Agent Workflows",
+      "blurb": "Multi-editor coding assistants, harnesses, subagents, build verification, and diary automation.",
+      "projects": ["Grok Bot", "Grok Bot Wiki", "Hermes AI", "Hermes Fleet", "Hermes WebUI", "DeepSeek Harness", "Local Build Compare", "Second Brain"],
+      "patterns": ["\\bclaude\\s+code\\b", "\\bcodex\\b", "\\bhermes\\b", "\\bmcp\\b", "\\bsidecar\\b", "\\bswarm\\b", "\\bsubagent"]
+    },
+    {
+      "slug": "retro-recomp",
+      "name": "Retro Recomp",
+      "blurb": "Static recompilation and decompilation ports of GameCube, Xbox, and PS3 classics.",
+      "projects": ["Eternal Darkness", "Escape from Butcher Bay", "Dante Recomp Host", "Dante Audit Host", "Dante's Inferno Recomp PS3", "Dante's Interno Recomp PS3", "GoW3 Recomp"],
+      "patterns": ["\\brecomp(?:il)?\\b", "\\bdecomp", "\\beternal\\s+darkness\\b", "\\bbutcher\\s+bay\\b", "\\bpower\\s*pc\\b", "\\bdolphin\\b"]
+    },
+    {
+      "slug": "steam-deck",
+      "name": "Steam Deck",
+      "blurb": "SteamOS packaging, 60 Hz frame pacing, controller UX, and Linux runtime fixes on Steam Deck.",
+      "projects": [],
+      "patterns": ["\\bsteam\\s*deck\\b", "\\bsteamos\\b", "\\bproton\\b", "\\bkde\\s+desktop\\b"]
+    },
+    {
+      "slug": "graphics-vulkan",
+      "name": "Graphics & Vulkan",
+      "blurb": "Vulkan renderers, shaders, ray-traced shadows, DirectX/NV2A translation, and frame capture verification.",
+      "projects": [],
+      "patterns": ["\\bvulkan\\b", "\\bshader", "\\bray[-\\s]trac", "\\bnv2a\\b", "\\bopengl\\b", "\\bmetal\\b", "\\bmetal3\\b"]
+    },
+    {
+      "slug": "apple-platforms",
+      "name": "Apple Platforms",
+      "blurb": "macOS, iOS, iPadOS, tvOS apps, SwiftUI, Xcode/SwiftPM workflows, and App Store Connect.",
+      "projects": ["StatBar", "Monitor Switch", "SnapDog", "TilePilot", "Window Switcher Pro", "mac-bin", "LaunchDeck", "Lectern", "Night Chorus"],
+      "patterns": ["\\bswiftui\\b", "\\bxcode\\b", "\\bappkit\\b", "\\btestflight\\b", "\\bapp\\s+store\\b", "\\bnotariz", "\\btvos\\b", "\\bipados\\b"]
+    },
+    {
+      "slug": "voice-audio",
+      "name": "Voice & Audio",
+      "blurb": "Local speech-to-text dictation, Kokoro/Whisper models, DSP queues, and audio sync.",
+      "projects": ["Voice by Default", "Coding Voice by Default", "Night Chorus"],
+      "patterns": ["\\bwhisper\\b", "\\bkokoro\\b", "\\bdictation\\b", "\\b48\\s*khz\\b", "\\bspeech[-\\s]to[-\\s]text\\b", "\\baudio\\s+sync\\b"]
+    },
+    {
+      "slug": "game-dev",
+      "name": "Game Dev",
+      "blurb": "Original games, procedural map generators, gameplay loops, trailers, and Godot/Unity prototypes.",
+      "projects": ["Golfprompt", "Comfy Golf", "Epochs of Power", "QixForge", "Pipe Flow", "Prism Shift", "Equilibrium", "Civic Fortune 2026", "Sprout and the Clockwork Orchard", "YOLK SOULS"],
+      "patterns": ["\\bgodot\\b", "\\bunity\\b", "\\bgameplay\\b", "\\btrailer\\b", "\\bmap\\s+gen"]
+    },
+    {
+      "slug": "homelab",
+      "name": "Homelab",
+      "blurb": "Closet servers, Proxmox, NAS storage, USB4 links, TV control, and headless Linux boxes.",
+      "projects": ["Omarchy", "Build Fleet", "Hisense TV Tune-up", "Hisense A4", "Fire TV Cleanup", "OS Pi"],
+      "patterns": ["\\bproxmox\\b", "\\bhomelab\\b", "\\busb4\\b", "\\btailscale\\b", "\\bssh\\b", "\\bubuntu\\b", "\\barch\\s+linux\\b", "\\bsmb\\b"]
+    },
+    {
+      "slug": "security",
+      "name": "Security",
+      "blurb": "Training labs, privacy checks, attestation signing, App Store security tools, and defensive audits.",
+      "projects": ["CyberSim", "Insider Threat Assessment Tool", "Remnant Security Academy", "Remnant Security Courses", "SecureWatch"],
+      "patterns": ["\\battest", "\\bsigning\\b", "\\bcyber", "\\binsider\\s+threat\\b", "\\bmalware\\b", "\\bhardening\\b"]
+    },
+    {
+      "slug": "publishing",
+      "name": "Publishing",
+      "blurb": "Book pipelines, static site generation, storefront sales tracking, SEO, and social publishing.",
+      "projects": ["BookForge pipeline", "Book manuscripts", "Books Site", "Learning to Sell", "AdGenerator", "Site Templates", "Remnant Security", "Let Me Retire"],
+      "patterns": ["\\bgumroad\\b", "\\bkdp\\b", "\\bremotion\\b", "\\bseo\\b", "\\bbacklink", "\\bmirror\\b|\\bsitemap\\b"]
+    },
+    {
+      "slug": "retro-computing",
+      "name": "Retro Computing",
+      "blurb": "Classic Mac OS 9 ports, Motorola 68k/PowerPC nostalgia, and vintage OS tooling.",
+      "projects": ["macOS 9 Port", "OS Pi"],
+      "patterns": ["\\bmac\\s*os\\s*9\\b", "\\bm68k\\b", "\\bsheepshaver\\b", "\\bqemu\\b", "\\bsystem\\s*7\\b"]
+    }
+  ]
+}

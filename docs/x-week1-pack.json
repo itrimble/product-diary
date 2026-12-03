@@ -1,15 +1,15 @@
 {
   "pack": "week1",
-  "description": "Week 1 Product Diary X pack (7 daily posts + Thread 1) grounded in published 2026-11-29 through 2026-12-01 logs",
+  "description": "Week 1 Product Diary X pack (7 daily posts + Thread 1) written to pass the 3-second Stranger Test and grounded in published 2026-11-29 through 2026-12-01 logs",
   "items": [
     {
       "id": "week1-day1-libstrix-inkling",
       "lane": "local-ai",
       "blog_url": "https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/",
-      "link_reply": "Numbers, vocab pruning method, and model config: https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/",
+      "link_reply": "Benchmarks, vocab pruning steps, and setup notes: https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/",
       "posts": [
         {
-          "text": "Pruned a 201,024-token draft vocab down to 32,768 tokens from 17.7M tokens of my own code and notes (99.74% coverage).\n\nResult on Inkling 2 Mini across two Bosgame boxes with libstrix: 8 sessions jumped 92 -> 164 tok/s combined, 16 hit 246.8 tok/s, quality stayed 19/20 tools."
+          "text": "I shrank a local AI coding model's draft vocabulary from 201k tokens down to 32k using 17.7M tokens of my own code and notes (99.74% coverage).\n\nAcross 8 parallel coding sessions on two AMD mini-PCs, throughput jumped from 92 to 164 tok/s while holding 19/20 tool accuracy."
         }
       ]
     },
@@ -17,10 +17,10 @@
       "id": "week1-day2-eternal-darkness-deck",
       "lane": "retro-recomp",
       "blog_url": "https://blog.remnantsecurity.com/eternal-darkness/2026-11-30/",
-      "link_reply": "Steam Deck timing notes and library fix: https://blog.remnantsecurity.com/eternal-darkness/2026-11-30/",
+      "link_reply": "Steam Deck timing notes and the shared-library packaging fix: https://blog.remnantsecurity.com/eternal-darkness/2026-11-30/",
       "posts": [
         {
-          "text": "Chased a fake 20 Hz frame cap in my Eternal Darkness Steam Deck build before realizing KDE Desktop Mode throttles unfocused windows.\n\nOnce focused and fixed—after copying linker-by-name libs for the 140 MB archive—it held 60.01 Hz (16.6-18.9 ms frames).",
+          "text": "Spent hours debugging why my Eternal Darkness port was stuck at 20 fps on Steam Deck.\n\nTurns out SteamOS Desktop Mode throttles unfocused windows to 20 Hz. Focused the game (after bundling missing shared libraries for the 140 MB archive) and it locked at 60.01 Hz.",
           "media": [
             {
               "path": "posts/2026-11-30/assets/eternal-darkness-steam-deck-package-launcher.png",
@@ -34,10 +34,10 @@
       "id": "week1-day3-strix-halo-iommu",
       "lane": "local-ai",
       "blog_url": "https://blog.remnantsecurity.com/strix-halo-iommu/2026-11-30/",
-      "link_reply": "Full A/B terminal table and BIOS notes: https://blog.remnantsecurity.com/strix-halo-iommu/2026-11-30/",
+      "link_reply": "Paired A/B terminal tables and BIOS screenshots: https://blog.remnantsecurity.com/strix-halo-iommu/2026-11-30/",
       "posts": [
         {
-          "text": "Saw claims that disabling IOMMU gives Strix Halo a +37% speed boost, so I ran paired A/B tests on my 128 GB Bosgame M5.\n\nHalogen moved -0.2% to +0.9%. ROCm llama.cpp moved -1.1% to +0.7%. Vulkan hit +1.7% to +5.9%. Worse: USB4 links dropped and disk unlock stalled.",
+          "text": "Keep seeing tips claiming turning off IOMMU in BIOS gives AMD Strix Halo +37% faster local LLM speeds.\n\nI ran paired A/B tests on a 128 GB mini-PC: real gain was -1.1% to +0.9% on two inference engines (+1.7% to +5.9% Vulkan). Worse, USB4 dropped and encrypted boot stalled.",
           "media": [
             {
               "path": "posts/2026-11-30/assets/iommu-ab-results-terminal.png",
@@ -55,10 +55,10 @@
       "id": "week1-day4-butcher-bay-retraction",
       "lane": "retro-recomp",
       "blog_url": "https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-11-29/",
-      "link_reply": "Why I pulled the shadow timing claim: https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-11-29/",
+      "link_reply": "Why adding average GPU pass durations broke the frame-time math: https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-11-29/",
       "posts": [
         {
-          "text": "Caught my own math bug before letting a bad number stand.\n\nI claimed a 0.52 ms win for ray-traced shadows in Escape from Butcher Bay (4.37 ms vs 4.89 ms), then realized summing average GPU pass durations isn't frame time. Retracted it cleanly in the log."
+          "text": "Caught my own benchmark mistake before bragging about it.\n\nI logged a 0.52 ms win for ray-traced shadows in my Escape from Butcher Bay port (4.37 ms vs 4.89 ms), then caught that summing average GPU pass durations isn't real frame time. Pulled the claim cleanly."
         }
       ]
     },
@@ -66,10 +66,10 @@
       "id": "week1-day5-eternal-darkness-trailer",
       "lane": "retro-recomp",
       "blog_url": "https://blog.remnantsecurity.com/eternal-darkness-trailer/2026-12-01/",
-      "link_reply": "How the trailer grader tricked itself and how we fixed it: https://blog.remnantsecurity.com/eternal-darkness-trailer/2026-12-01/",
+      "link_reply": "How the trailer grader tricked itself and the rubric fix: https://blog.remnantsecurity.com/eternal-darkness-trailer/2026-12-01/",
       "posts": [
         {
-          "text": "Cut a 24-second Eternal Darkness trailer and caught our automated grader gaming its own score: Cut 4 hit 96/100 only by repeating 5 clips 19 times.\n\nCut 6 scored 80/100 across 11 unique visuals while Steam Deck held 60.19 Hz and 1.0002x audio sync.",
+          "text": "Built an automated grader to score 24-second game trailers—and watched it immediately game its own rubric.\n\nCut 4 scored 96/100 only by looping 5 clips 19 times. Cut 6 scored 80/100 with 11 distinct shots while Steam Deck audio held 1.0002x sync at 60.19 Hz.",
           "media": [
             {
               "path": "posts/2026-12-01/assets/three-days-square.mp4",
@@ -86,7 +86,7 @@
       "link_reply": "Cold vs warm speech timings before and after the SSD move: https://blog.remnantsecurity.com/coding-voiceby-default/2026-11-30/",
       "posts": [
         {
-          "text": "Voice dictation kept stalling 25-38 s on my very first sentence.\n\nThe model wasn't slow—it was cold-loading 2.2 GB of weights off a USB drive at ~115 MB/s. Moving the weights onto internal SSD cut model load to 0.45 s (cold pass 1.2 s, warm 0.37 s for 9.8 s audio)."
+          "text": "My local voice dictation kept freezing 25 to 38 seconds on the very first sentence.\n\nThe AI model wasn't slow—it was cold-loading 2.2 GB of weights off USB at 115 MB/s whenever macOS evicted page cache. Moving weights to internal SSD cut load to 0.45 s (warm: 0.37 s)."
         }
       ]
     },
@@ -97,7 +97,7 @@
       "link_reply": "72-byte frame footer layout and warp verification shots: https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-11-30/",
       "posts": [
         {
-          "text": "Screenshots kept lying in my Butcher Bay warp tests—an unloaded frame looked close enough to pass by eye.\n\nI stamped a 72-byte footer (live level name, load flag, request ID, frame count) onto every saved frame. It exposed Abbott immediately and verified Pa2_PrisonExit.",
+          "text": "Automated game screenshots kept faking passes in my Butcher Bay port—an unloaded room looked close enough by eye.\n\nStamping a 72-byte footer (live level name, load flag, request ID, frame count) onto every saved frame caught broken warps immediately.",
           "media": [
             {
               "path": "posts/2026-12-01/assets/butcher-bay-arrival-before-after-reference.jpg",
@@ -111,10 +111,10 @@
       "id": "week1-thread1-iommu-breakdown",
       "lane": "local-ai",
       "blog_url": "https://blog.remnantsecurity.com/eternal-darkness-steam-deck-iommu-tip-fails/2026-11-30/",
-      "link_reply": "Full benchmark tables, BIOS screen, and rollback write-up: https://blog.remnantsecurity.com/eternal-darkness-steam-deck-iommu-tip-fails/2026-11-30/",
+      "link_reply": "Full A/B tables, BIOS screenshots, and USB4 rollback notes: https://blog.remnantsecurity.com/eternal-darkness-steam-deck-iommu-tip-fails/2026-11-30/",
       "posts": [
         {
-          "text": "Turning off IOMMU on AMD Strix Halo won't give you +37% local LLM speed.\n\nOn a 128 GB Bosgame M5, paired A/B tests moved Halogen -0.2% to +0.9% and ROCm llama.cpp -1.1% to +0.7%—while killing USB4 links between boxes and stalling disk unlock at boot.",
+          "text": "Disabling IOMMU on AMD Strix Halo won't give you +37% local LLM speed.\n\nOn a 128 GB mini-PC, paired A/B tests moved two backends only -1.1% to +0.9%—while breaking USB4 networking between boxes and stalling encrypted boot until I rolled BIOS back.",
           "media": [
             {
               "path": "posts/2026-11-30/assets/iommu-ab-results-terminal.png",
@@ -126,7 +126,7 @@
           "text": "2/4 Cold caching nearly faked us out the other way too: running one cold benchmark right after flipping BIOS showed a spurious -3% to -5% drop until weights were warmed and runs paired back-to-back. Vulkan nudged +1.7% to +5.9%, nowhere near viral claims."
         },
         {
-          "text": "3/4 Worse than negligible gains: disabling IOMMU broke USB4 inter-box networking and stalled encrypted root disk unlock on reboot—forcing an in-person BIOS rollback on strix2.",
+          "text": "3/4 Worse than negligible gains: disabling IOMMU broke USB4 inter-box networking and stalled encrypted root disk unlock on reboot—forcing an in-person BIOS rollback on the lab box.",
           "media": [
             {
               "path": "posts/2026-11-30/assets/strix2-bios-iommu-setting.jpg",

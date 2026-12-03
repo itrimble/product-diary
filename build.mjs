@@ -57,7 +57,7 @@ function parseOptional(file) {
   return fs.existsSync(file) ? parse(file) : { meta: {}, body: "" };
 }
 
-// ---- categories ------------------------------------------------------------
+// ---- categories & tags -----------------------------------------------------
 // The nightly story is the one post per day that covers every project. It has no
 // project page of its own: a page per story slug would be thin duplicate content.
 const DAILY_STORY = "Daily Story";
@@ -74,6 +74,38 @@ function categoryOf(meta, project) {
   if (mapped) return mapped;
   unmapped.add(project);
   return CAT.default;
+}
+
+const TAG_CFG = fs.existsSync(path.join(ROOT, "tags.json"))
+  ? JSON.parse(fs.readFileSync(path.join(ROOT, "tags.json"), "utf8"))
+  : { maxTagsPerEntry: 4, tags: [] };
+const TAGS = (TAG_CFG.tags || []).map((t) => ({
+  ...t,
+  compiledPatterns: (t.patterns || []).map((pat) => new RegExp(pat, "i")),
+}));
+const tagBySlug = new Map(TAGS.map((t) => [t.slug, t]));
+const MAX_TAGS = TAG_CFG.maxTagsPerEntry || 4;
+function tagsOf(meta, project, title, summary, body) {
+  const chosen = [];
+  const addSlug = (slug) => {
+    if (chosen.length < MAX_TAGS && !chosen.includes(slug)) chosen.push(slug);
+  };
+  if (meta.tags) {
+    for (const rawSlug of meta.tags.split(",").map((s) => s.trim()).filter(Boolean)) {
+      if (!tagBySlug.has(rawSlug)) throw new Error(`unknown tag "${rawSlug}" (see tags.json)`);
+      addSlug(rawSlug);
+    }
+  }
+  for (const t of TAGS) {
+    if (Array.isArray(t.projects) && t.projects.includes(project)) addSlug(t.slug);
+  }
+  if (chosen.length < MAX_TAGS) {
+    const haystack = `${title || ""}\n${summary || ""}\n${body || ""}`;
+    for (const t of TAGS) {
+      if (t.compiledPatterns.some((re) => re.test(haystack))) addSlug(t.slug);
+    }
+  }
+  return chosen;
 }
 
 // ---- collect entries -------------------------------------------------------
@@ -118,13 +150,16 @@ if (fs.existsSync(POSTS)) {
         if (!target.endsWith("/") && !target.endsWith(".xml")) target += "/";
         internalLinks.add(target);
       }
+      const metaTitle = meta.title || `${project} — ${date}`;
+      const metaSummary = meta.summary || "";
       entries.push({
         slug,
         date,
         project,
         category: categoryOf(meta, project),
-        title: meta.title || `${project} — ${date}`,
-        summary: meta.summary || "",
+        tags: tagsOf(meta, project, metaTitle, metaSummary, body),
+        title: metaTitle,
+        summary: metaSummary,
         stats: meta.stats || "",
         format: meta.format || "",
         author: meta.format === "longform" ? "Ian Trimble" : "Product Diary",
@@ -251,7 +286,15 @@ function jsonLd(opts, title, desc, url, img) {
 
 // ---- page shell ------------------------------------------------------------
 const catHref = (slug) => `/category/${slug}/`;
+const tagHref = (slug) => `/tag/${slug}/`;
 const catCounts = new Map(CATS.map((c) => [c.slug, entries.filter((e) => e.category === c.slug).length]));
+const tagCounts = new Map(TAGS.map((t) => [t.slug, entries.filter((e) => e.tags.includes(t.slug)).length]));
+const activeTags = [...TAGS].filter((t) => tagCounts.get(t.slug) > 0).sort((a, b) => tagCounts.get(b.slug) - tagCounts.get(a.slug) || a.name.localeCompare(b.name));
+const tagName = (slug) => tagBySlug.get(slug)?.name || slug;
+const renderTags = (tags, cls = "tag-list") =>
+  tags && tags.length
+    ? `<ul class="${cls}" aria-label="Topics">${tags.map((s) => `<li><a class="tag" href="${tagHref(s)}">#${esc(s)}</a></li>`).join("")}</ul>`
+    : "";
 const nav = (active) =>
   `<nav class="catbar" id="catbar" aria-label="Categories"><div class="wrap"><ul>` +
   `<li><a href="/"${active === "home" ? ' aria-current="page"' : ""}>Home</a></li>` +
@@ -293,7 +336,7 @@ const page = (title, content, opts = {}) => {
 <meta name="author" content="${esc(opts.article.author)}">
 <meta property="article:published_time" content="${opts.article.date}T12:00:00Z">
 <meta property="article:modified_time" content="${opts.article.date}T12:00:00Z">
-<meta property="article:section" content="${esc(opts.article.section)}">
+<meta property="article:section" content="${esc(opts.article.section)}">${(opts.article.tags || []).map((t) => `\n<meta property="article:tag" content="${esc(t)}">`).join("")}
 <meta property="article:author" content="https://${DOMAIN}/">` : ""}
 <meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/rss+xml" title="${esc(SITE)}" href="/feed.xml">
@@ -343,7 +386,7 @@ const thumb = (p, cls = "thumb") => {
 };
 
 const story = (p) =>
-  `<li class="story${firstImage(p) ? "" : " no-thumb"}">${thumb(p)}<div class="card"><h3><a href="/${p.slug}/${p.date}/">${esc(p.title)}</a></h3>${meta(p, { project: true })}${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}</div></li>`;
+  `<li class="story${firstImage(p) ? "" : " no-thumb"}">${thumb(p)}<div class="card"><h3><a href="/${p.slug}/${p.date}/">${esc(p.title)}</a></h3>${meta(p, { project: true })}${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}${renderTags(p.tags, "tag-list compact")}</div></li>`;
 
 const stories = (items) =>
   items.length
@@ -371,7 +414,7 @@ const projectCounts = (() => {
   return [...m.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
 })();
 
-function sidebar({ toc = [], more = null, activeCat = "" } = {}) {
+function sidebar({ toc = [], more = null, activeCat = "", activeTag = "" } = {}) {
   const blocks = [];
   if (toc.length >= 3)
     blocks.push(
@@ -391,6 +434,16 @@ function sidebar({ toc = [], more = null, activeCat = "" } = {}) {
       )
       .join("")}</ul></section>`,
   );
+  if (activeTags.length)
+    blocks.push(
+      `<section class="side"><h2>Topics</h2><ul class="cats">${activeTags
+        .slice(0, 10)
+        .map(
+          (t) =>
+            `<li><a href="${tagHref(t.slug)}"${activeTag === t.slug ? ' aria-current="page"' : ""}>#${esc(t.slug)}</a><span class="n">${tagCounts.get(t.slug)}</span></li>`,
+        )
+        .join("")}</ul><p class="all-link"><a href="/tags/">All topics →</a></p></section>`,
+    );
   blocks.push(
     `<section class="side"><h2>Recent days</h2><ul class="mini">${days
       .slice(0, 7)
@@ -489,6 +542,41 @@ for (const c of CATS) {
   );
 }
 
+// Topic / tag pages.
+if (activeTags.length) {
+  const tagCards = activeTags
+    .map((t) => {
+      const n = tagCounts.get(t.slug);
+      return `<article class="tag-card"><h2><a href="${tagHref(t.slug)}">#${esc(t.slug)}</a></h2><p class="tag-name">${esc(t.name)} · ${n} ${n === 1 ? "entry" : "entries"}</p><p>${esc(t.blurb)}</p></article>`;
+    })
+    .join("");
+  write(
+    "tags",
+    page(
+      `Topics · ${SITE}`,
+      `<div class="layout"><div class="col"><h1>Topics</h1><p class="blurb">Cross-cutting themes across hardware benches, recomp ports, local AI tools, and builds.</p><div class="tag-grid">${tagCards}</div></div>${sidebar()}</div>`,
+      {
+        path: "tags",
+        desc: `Topic index across ${activeTags.length} tags on ${SITE}.`,
+      },
+    ),
+  );
+  for (const t of activeTags) {
+    const items = entries.filter((e) => e.tags.includes(t.slug));
+    write(
+      path.join("tag", t.slug),
+      page(
+        `#${t.slug} (${t.name}) · ${SITE}`,
+        `<div class="layout"><div class="col"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Diary</a><a href="/tags/">Topics</a></nav><div class="list-head"><div><h1>#${esc(t.slug)}</h1><p class="blurb">${esc(t.name)} — ${esc(t.blurb)}</p></div>${viewToggle()}</div>${stories(items)}</div>${sidebar({ activeTag: t.slug })}</div>`,
+        {
+          path: `tag/${t.slug}`,
+          desc: `${t.blurb} ${items.length} ${items.length === 1 ? "story" : "stories"}.`,
+        },
+      ),
+    );
+  }
+}
+
 // Day overviews.
 for (const date of days) {
   const f = path.join(POSTS, date, "index.md");
@@ -526,7 +614,7 @@ for (const src of entries) {
   }
 }
 
-const RESERVED = new Set(["category", "assets", "fonts"]);
+const RESERVED = new Set(["category", "tag", "tags", "assets", "fonts"]);
 for (const [slug, items] of groupBySlug(entries)) {
   if (RESERVED.has(slug)) throw new Error(`project slug "${slug}" collides with a reserved route`);
   const pj = path.join(PROJECTS, slug, "index.md");
@@ -561,7 +649,7 @@ for (const [slug, items] of groupBySlug(entries)) {
       path.join(slug, p.date),
       page(
         p.title.length > 46 ? p.title : `${p.title} · ${SITE}`,
-        `<div class="layout"><article class="col post${p.format === "longform" ? " long" : ""}">${crumbs}<h1>${esc(p.title)}</h1>${meta(p)}${p.summary ? `<p class="dek">${esc(p.summary)}</p>` : ""}${renderStatBar(p)}<div class="prose">${rewriteAssets(p.html, p.date, dayAssets.get(p.date))}</div>${seriesHtml}${backlinksHtml}${keep.length ? `<section class="keep"><h2>Keep reading</h2><ul class="stories compact">${keep.map(story).join("")}</ul></section>` : ""}</article>${sidebar({ toc: p.toc, more: { title: `More in ${catName(p.category)}`, items: sameCat }, activeCat: p.category })}</div>`,
+        `<div class="layout"><article class="col post${p.format === "longform" ? " long" : ""}">${crumbs}<h1>${esc(p.title)}</h1>${meta(p)}${p.summary ? `<p class="dek">${esc(p.summary)}</p>` : ""}${renderTags(p.tags)}${renderStatBar(p)}<div class="prose">${rewriteAssets(p.html, p.date, dayAssets.get(p.date))}</div>${seriesHtml}${backlinksHtml}${keep.length ? `<section class="keep"><h2>Keep reading</h2><ul class="stories compact">${keep.map(story).join("")}</ul></section>` : ""}</article>${sidebar({ toc: p.toc, more: { title: `More in ${catName(p.category)}`, items: sameCat }, activeCat: p.category })}</div>`,
         {
           path: `${slug}/${p.date}`,
           active: p.category,
@@ -573,8 +661,9 @@ for (const [slug, items] of groupBySlug(entries)) {
             date: p.date,
             author: p.author,
             section: catName(p.category),
+            tags: p.tags.map(tagName),
             words: p.words,
-            keywords: [p.project === DAILY_STORY ? "" : p.project, catName(p.category), SITE].filter(Boolean).join(", "),
+            keywords: [p.project === DAILY_STORY ? "" : p.project, catName(p.category), ...p.tags.map(tagName), SITE].filter(Boolean).join(", "),
             crumbs: [
               { name: SITE, url: `https://${DOMAIN}/` },
               { name: catName(p.category), url: `https://${DOMAIN}${catHref(p.category)}` },
@@ -643,7 +732,7 @@ const feedItems = entries
     <guid isPermaLink="true">https://${DOMAIN}/${p.slug}/${p.date}/</guid>
     <pubDate>${rfc822(p.date)}</pubDate>
     <category>${esc(catName(p.category))}</category>
-    <category>${esc(p.project)}</category>
+    <category>${esc(p.project)}</category>${p.tags.map((t) => `\n    <category>${esc(tagName(t))}</category>`).join("")}
     <description>${esc(p.summary || p.title)}</description>
   </item>`,
   )
@@ -669,6 +758,7 @@ const urls = [
   "learning-to-sell",
   "learning-to-sell/tracker",
   ...CATS.filter((c) => catCounts.get(c.slug) > 0).map((c) => `category/${c.slug}`),
+  ...(activeTags.length ? ["tags", ...activeTags.map((t) => `tag/${t.slug}`)] : []),
   ...days.map((d) => d),
   ...[...groupBySlug(entries)].filter(([, v]) => v[0].project !== DAILY_STORY).map(([k]) => k),
   ...entries.map((p) => `${p.slug}/${p.date}`),
@@ -678,7 +768,7 @@ const lastmodOf = (u) => (/^\d{4}-\d{2}-\d{2}$/.test(u) ? u : /\/(\d{4}-\d{2}-\d
 fs.writeFileSync(
   path.join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.w3.org/2005/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>https://${DOMAIN}/${u ? `${u}/` : ""}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join("\n")}
 </urlset>
 `,
@@ -690,7 +780,15 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(DIST, "search.json"),
   JSON.stringify(
-    entries.map((p) => ({ t: p.title, s: p.summary, p: p.project, c: catName(p.category), u: `/${p.slug}/${p.date}/`, d: p.date })),
+    entries.map((p) => ({
+      t: p.title,
+      s: p.summary,
+      p: p.project,
+      c: catName(p.category),
+      g: p.tags,
+      u: `/${p.slug}/${p.date}/`,
+      d: p.date,
+    })),
   ),
 );
 
@@ -702,5 +800,5 @@ fs.writeFileSync(path.join(DIST, "CNAME"), DOMAIN + "\n");
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
 console.log(
   `Built ${entries.length} entries across ${groupBySlug(entries).size} projects, ${days.length} days, ` +
-    `${CATS.length} categories + feed/sitemap/robots/search -> dist/`,
+    `${CATS.length} categories, ${activeTags.length} tags + feed/sitemap/robots/search -> dist/`,
 );

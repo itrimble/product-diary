@@ -524,11 +524,16 @@ export async function validateXDraft(draft, options = {}) {
     errors.push(`link_reply exceeds ${MAX_POST_LENGTH} characters (${linkReplyText.length})`);
   }
 
-  // Gate 2: Content / privacy / secrets / anti-AI voice
+  // Gate 2: Content / privacy / secrets / anti-AI voice / Stranger Test
   if (Array.isArray(draft.posts)) {
     draft.posts.forEach((post, idx) => {
       if (typeof post?.text === 'string') {
         scanTextForIssues(`posts[${idx}].text`, post.text, errors);
+        if (idx === 0 && /(?:^|\s)\/[a-z][a-z0-9]*-[a-z0-9-]+\b/i.test(post.text)) {
+          errors.push(
+            'posts[0].text opens or uses an internal slash command (/foo-bar); lead with the plain-English problem instead',
+          );
+        }
       }
     });
   }
@@ -973,6 +978,36 @@ export async function verifyAuth(options = {}) {
   return { ok: true, authType, user: data?.data || data };
 }
 
+/** Delete a tweet by ID or URL via X API v2 using configured user credentials. */
+export async function deleteTweet(tweetIdOrUrl, options = {}) {
+  const raw = String(tweetIdOrUrl || '').trim();
+  const match = raw.match(/status\/(\d+)/);
+  const tweetId = match ? match[1] : raw;
+  if (!/^\d+$/.test(tweetId)) {
+    throw new Error(`Invalid tweet ID or status URL for deleteTweet: ${tweetIdOrUrl}`);
+  }
+  const envPath = options.envPath || DEFAULT_X_ENV_PATH;
+  const creds = options.creds || loadXEnv(envPath);
+  if (!creds) {
+    throw new Error(`X API credentials not found at ${envPath}`);
+  }
+  const authType = creds.authType || 'oauth1';
+  const fetchFn = options.fetchFn || globalThis.fetch;
+  const url = `https://api.x.com/2/tweets/${encodeURIComponent(tweetId)}`;
+  const res =
+    authType === 'oauth2'
+      ? await oauth2Fetch(url, { method: 'DELETE' }, creds, { ...options, envPath, fetchFn })
+      : await fetchFn(url, {
+          method: 'DELETE',
+          headers: { Authorization: buildOAuth1Header({ method: 'DELETE', url, params: {}, creds }) },
+        });
+  if (!res.ok) {
+    throw new Error(`X DELETE /2/tweets/${tweetId} failed (${res.status}): ${await res.text()}`);
+  }
+  const data = await res.json();
+  return { ok: Boolean(data?.data?.deleted ?? true), tweetId, authType, data: data?.data || data };
+}
+
 function parseBirdTweetId(output) {
   const urlMatch = output.match(/status\/(\d+)/);
   if (urlMatch) return urlMatch[1];
@@ -1222,6 +1257,7 @@ function parseCliArgs(argv) {
     if (tok === '--dry-run') args.dryRun = true;
     else if (tok === '--verify-auth') args.verifyAuth = true;
     else if (tok === '--setup-auth') args.setupAuth = true;
+    else if (tok === '--delete') args.deleteId = argv[++i];
     else if (tok === '--skip-url-check') args.skipUrlCheck = true;
     else if (tok === '--allow-duplicate') args.allowDuplicate = true;
     else if (tok === '--pack') args.pack = argv[++i];
@@ -1249,9 +1285,14 @@ async function runCli() {
     console.log(`AUTH OK (${check.authType}) @${u.username || 'unknown'} (id=${u.id || 'unknown'})`);
     process.exit(0);
   }
+  if (args.deleteId) {
+    const del = await deleteTweet(args.deleteId);
+    console.log(`DELETED (${del.authType}) tweetId=${del.tweetId}`);
+    process.exit(0);
+  }
   if (args.help || (args._.length === 0 && !args.pack)) {
     console.log(
-      'Usage: node bin/x-publish.mjs [--setup-auth] [--verify-auth] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
+      'Usage: node bin/x-publish.mjs [--setup-auth] [--verify-auth] [--delete <tweet-id>] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
     );
     process.exit(0);
   }
