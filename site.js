@@ -81,3 +81,60 @@
   });
   document.addEventListener("click", function (e) { if (!e.target.closest(".search")) out.hidden = true; });
 })();
+
+// Progressive enhancement for <figure class="compare"> before/after sliders.
+(function () {
+  var compares = document.querySelectorAll("figure.compare");
+  compares.forEach(function (fig) {
+    var imgs = fig.querySelectorAll("img");
+    if (imgs.length !== 2) return;
+    var beforeImg = imgs[0];
+    var afterImg = imgs[1];
+    var caption = fig.querySelector("figcaption");
+    var beforeLabel = fig.getAttribute("data-before-label") || "Before";
+    var afterLabel = fig.getAttribute("data-after-label") || "After";
+
+    var stage = document.createElement("div");
+    stage.className = "compare-stage";
+    afterImg.classList.add("compare-after");
+    beforeImg.classList.add("compare-before");
+
+    var beforeWrap = document.createElement("div");
+    beforeWrap.className = "compare-before-wrap";
+    beforeWrap.appendChild(beforeImg);
+
+    var pillBefore = document.createElement("span");
+    pillBefore.className = "compare-pill before";
+    pillBefore.textContent = beforeLabel;
+
+    var pillAfter = document.createElement("span");
+    pillAfter.className = "compare-pill after";
+    pillAfter.textContent = afterLabel;
+
+    var divider = document.createElement("div");
+    divider.className = "compare-divider";
+
+    var range = document.createElement("input");
+    range.type = "range";
+    range.min = "0";
+    range.max = "100";
+    range.value = "50";
+    range.className = "compare-range";
+    range.setAttribute("aria-label", "Before and after comparison (" + beforeLabel + " vs " + afterLabel + ")");
+    range.addEventListener("input", function () {
+      stage.style.setProperty("--pos", range.value + "%");
+    });
+
+    stage.appendChild(afterImg);
+    stage.appendChild(beforeWrap);
+    stage.appendChild(pillBefore);
+    stage.appendChild(pillAfter);
+    stage.appendChild(divider);
+    stage.appendChild(range);
+
+    fig.innerHTML = "";
+    fig.appendChild(stage);
+    if (caption) fig.appendChild(caption);
+    fig.classList.add("compare-ready");
+  });
+})();

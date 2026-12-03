@@ -1,0 +1,1 @@
+Side-by-side dated screenshots trace how Comfy Golf progressed from a red missing-art warning card to offline Steam Deck play over sixteen days, and how the macOS port of Escape from Butcher Bay moved from dark cellblocks to 4K Metal and 32-level capture sweeps.

@@ -2,13 +2,29 @@
 project: AI Benchmark Suite
 title: AI Lab Finds Vulkan Writes Faster, ROCm Reads Faster
 summary: I measured three local AI models on one lab computer with two graphics drivers, and the winner depends on whether the job is reading or writing.
+stats: Vulkan Decode Lead = +12% to +15% | Result Cards = 18 | Peak Short Prefill = 630 tok/s | Context Depths = 512 & 8,192
 ---
-I finally have a side-by-side answer to a question that has nagged me all week: which graphics driver should my lab computer use to run local AI models? The answer is that it depends on the job. One driver writes text faster for all three models I tried. The other reads a long prompt faster for two of them. Anyone picking a setup for chat, where the answer streams back, will want a different choice from someone feeding in whole documents.
 
-The numbers come from 18 new result cards on strix1, my first Bosgame box, each one three repeats of the same test. Writing speed first, in tokens a second, ROCm against Vulkan: Inkling 2 Mini 22 against 25, Qwen3.8 Flash-Next 27 against 31, and GLM 5.3 Flash 17 against 19. Vulkan was ahead by 12 to 15 percent every time. It held the lead with 8,192 tokens of conversation already loaded (Inkling 21 against 27).
+I finally have a side-by-side answer to a question that has nagged me all week: which graphics driver should my lab computer use to run local AI models? The answer is that it depends on the job. One driver writes text faster for all three models I tried, while the other reads a long prompt faster for two of them.
 
-Reading was messier. On a short 512-token prompt, Vulkan read Inkling at 552 against 505 and Qwen at 630 against 578, but ROCm took GLM, 260 against 205. At 8,192 tokens, Vulkan pulled far ahead on Inkling, 491 against 339, while ROCm edged Qwen, 633 against 601. One ROCm Qwen run swung between 433 and 650 across its three repeats, so I wouldn't lean on that single figure.
+The numbers come from `18` new result cards on `strix1`, my first Bosgame box, each one three repeats of the same test. Vulkan led writing speed by `12` to `15` percent across Inkling 2 Mini (`25` vs `22` tok/s), Qwen3.8 Flash-Next (`31` vs `27`), and GLM 5.3 Flash (`19` vs `17`), holding its lead at `8,192` tokens (`27` vs `21` on Inkling).
 
-Getting the long-context runs needed a two-line change to the benchmark wrapper, which wasn't passing the depth setting through to the tool underneath. The dashboard also gained a card listing which model endpoints are running on each host, and the manual and readme got a documentation pass, with the PDF and EPUB rebuilt.
+![Grouped bar chart comparing Vulkan and ROCm tokens per second on strix1](aibenchmarksuite-2026-12-02.svg)
+*Grouped driver comparison across decode, 512-token prefill, and 8,192-token prefill on strix1, captured 2 December 2026.*
 
-This is one machine, one quantisation per model and a synthetic test. I haven't checked whether the faster driver changes answer quality, I haven't repeated any of it on strix2, and the real coding runs from [yesterday's entry](/aibenchmarksuite/2026-12-01/) weren't redone on either driver.
+<video controls preload="none" playsinline aria-label="Play animated Vulkan vs ROCm throughput comparison" poster="/assets/2026-12-02/aibenchmarksuite-blog-square-poster.png"><source src="/assets/2026-12-02/aibenchmarksuite-blog-square.mp4" type="video/mp4">Your browser cannot play this video.</video>
+
+*Animated Remotion walkthrough of all three measured strix1 context tiers, rendered from the December 2026 result cards.*
+
+| Model | Decode (ROCm vs Vulkan) | 512 Prefill | 8,192 Prefill |
+| --- | ---: | ---: | ---: |
+| Inkling 2 Mini (`Q8_0`) | 22 vs 25 tok/s | 505 vs 552 tok/s | 339 vs 491 tok/s |
+| Qwen3.8 Flash-Next (`IQ4_XS`) | 27 vs 31 tok/s | 578 vs 630 tok/s | 633 vs 601 tok/s |
+| GLM 5.3 Flash (`IQ2_XXS`) | 17 vs 19 tok/s | 260 vs 205 tok/s | 218 vs 178 tok/s |
+
+Reading was messier. On `512` tokens, Vulkan led Inkling (`552` vs `505`) and Qwen (`630` vs `578`), while ROCm took GLM (`260` vs `205`). At `8,192` tokens, Vulkan stretched Inkling to `491` against `339`, while ROCm edged Qwen (`633` vs `601`) and GLM (`218` vs `178`)—though ROCm Qwen swung between `433` and `650` across three repeats, so I wouldn't lean hard on that single number.
+
+![BenchmaXXer Engine and sweep leaderboard showing strix1 throughput cards](benchmaxxer-strix1-sweeps-2026-12-02.png)
+*Live BenchmaXXer sweep leaderboard panel for strix1 and strix2, captured from the local dashboard in December 2026.*
+
+Getting the long-context runs needed a two-line depth fix in the benchmark wrapper alongside rebuilding the manual PDF and EPUB. It's still one machine and one synthetic suite: I haven't tested answer quality across drivers, repeated runs on `strix2`, or redone [yesterday's live coding runs](/aibenchmarksuite/2026-12-01/) on either driver.

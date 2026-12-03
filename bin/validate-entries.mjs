@@ -16,6 +16,15 @@ import { videoProblems } from "./video-policy.mjs";
 import { audioProblems } from "./audio-policy.mjs";
 import { fileURLToPath } from "node:url";
 
+let svgProblems = () => [];
+let compareProblems = () => [];
+let referencedHtmlAssets = () => new Set();
+try {
+  ({ svgProblems, compareProblems, referencedHtmlAssets } = await import("./compare-policy.mjs"));
+} catch (e) {
+  if (e?.code !== "ERR_MODULE_NOT_FOUND") throw e;
+}
+
 const date = process.argv[2];
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
   console.error("usage: validate-entries.mjs YYYY-MM-DD");
@@ -336,6 +345,7 @@ if (sourcePartial && entries.length === 0) {
 }
 const assetsDir = path.join(DAY, "assets");
 const assets = fs.existsSync(assetsDir) ? new Set(fs.readdirSync(assetsDir)) : new Set();
+for (const problem of svgProblems(assetsDir, assets)) bad("assets", problem);
 
 if (!files.includes("index.md")) bad("index.md", "missing — every day needs an overview");
 
@@ -435,6 +445,7 @@ for (const f of entries) {
   const { meta, body } = frontmatter(src);
   for (const problem of videoProblems(body, date, assets)) bad(f, problem);
   for (const problem of audioProblems(body, date, assets)) bad(f, problem);
+  for (const problem of compareProblems(body, date, assets, path.join(ROOT, "posts"))) bad(f, problem);
 
   if (!meta) {
     bad(f, "no frontmatter block");
@@ -483,14 +494,24 @@ for (const f of entries) {
 
   // Body shape.
   const withoutFences = body.replace(/```[\s\S]*?```/g, "");
-  const words = withoutFences.trim().split(/\s+/).filter(Boolean).length;
+  const words = withoutFences.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
   const wMax = LONG ? 7000 : 450;
   if (words < 80 || words > wMax) bad(f, `body is ${words} words, contract says 80-${wMax}`);
 
-  // A fenced block is not a paragraph, and neither is a markdown table: a
-  // table has no prose shape, and its cells trip the em-dash rule below,
-  // which is there to stop em-dash-heavy prose, not to police table columns.
-  const isBlock = (p) => p.trim().startsWith("```") || /^\s*\|/.test(p);
+  // A fenced block is not a paragraph, and neither is a markdown table,
+  // standalone media/caption block, or declarative visual HTML block
+  // (<figure class="compare">, .evolution-strip, .fig-grid).
+  const isBlock = (p) => {
+    const t = p.trim();
+    return (
+      t.startsWith("```") ||
+      /^\s*\|/.test(p) ||
+      /^<(?:video|audio)\b/i.test(t) ||
+      /^!\[[^\]]*\]\([^)]+\)(?:\s*\n+\*[^*\n]+\*)?$/.test(t) ||
+      (/^\*[^*\n]+\*$/.test(t) && !t.includes("\n")) ||
+      /^<(?:figure\b[^>]*\bcompare\b|div\b[^>]*\b(?:evolution-strip|fig-grid)\b)/i.test(t)
+    );
+  };
   const paras = body.trim().split(/\n\s*\n/).filter((p) => p.trim() && !isBlock(p));
   const pMax = LONG ? 200 : 6;
   if (paras.length < 2 || paras.length > pMax) bad(f, `${paras.length} paragraphs, contract says 2-${pMax}`);
@@ -723,6 +744,7 @@ const referenced = new Set();
 for (const f of entries) {
   const body = fs.readFileSync(path.join(DAY, f), "utf8");
   for (const m of body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) referenced.add(m[1]);
+  for (const name of referencedHtmlAssets(body, date)) referenced.add(name);
   for (const m of body.matchAll(/<(?:source|video)\b[^>]*\b(?:src|poster)="([^"]+)"/gi)) {
     const prefix = `/assets/${date}/`;
     if (m[1].startsWith(prefix)) referenced.add(m[1].slice(prefix.length));

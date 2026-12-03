@@ -197,16 +197,23 @@ function collectDayAssets() {
 }
 
 // og:image wants an absolute path; entries reference images by bare filename.
+// Prefer raster stills or video posters over .svg charts since social scrapers ignore .svg.
 function firstImage(p) {
-  const m = p.html.match(/<img[^>]*\ssrc="([^"]+)"/);
-  if (!m) return "";
-  const file = path.basename(m[1]);
+  const imgs = [...p.html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+  const raster = imgs.find((src) => !/\.svg(?:$|\?)/i.test(src));
+  const pick = raster || p.html.match(/<video[^>]*\sposter="([^"]+)"/)?.[1] || imgs[0] || "";
+  if (!pick) return "";
+  if (pick.startsWith("/assets/")) return pick;
+  const file = path.basename(pick);
   return `/assets/${p.date}/${encodeURIComponent(file)}`;
 }
 
 function firstImageAlt(p) {
-  const m = p.html.match(/<img[^>]*\salt="([^"]*)"/);
-  return m ? m[1] : "";
+  const matches = [...p.html.matchAll(/<img([^>]*)>/g)];
+  const raster = matches.find((m) => !/\.svg(?:$|"|\?)/i.test(m[1]));
+  const target = raster || matches[0];
+  if (!target) return "";
+  return target[1].match(/\salt="([^"]*)"/)?.[1] || "";
 }
 
 function rewriteAssets(html, date, dayAssets) {
@@ -214,7 +221,7 @@ function rewriteAssets(html, date, dayAssets) {
     if (/^(https?:)?\/\//.test(src) || src.startsWith("/")) return full;
     const file = path.basename(src);
     return `${a}/assets/${date}/${encodeURIComponent(file)}${c}`;
-  }).replace(/<img /g, '<img loading="lazy" decoding="async" ');
+  }).replace(/<img(?![^>]*\bloading=) /g, '<img loading="lazy" decoding="async" ');
 }
 
 function renderStatBar(p) {

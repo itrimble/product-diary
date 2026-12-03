@@ -209,10 +209,12 @@ ${STATUS_SUMMARY:-"(clean)"}
 ## Instructions (follow in order)
 1. Read \`$DIARY_REPO/STYLE-GUIDE.md\`, \`$DIARY_REPO/bin/ENTRY-CONTRACT.md\`, and \`$HOME/.agents/skills/product-diary-blog/SKILL.md\`.
 2. Inspect the real code, tests, docs, and any existing screenshots/assets in \`$PROJECT\`. Never invent claims, numbers, or sources.
-3. **Visuals (Tier 1 & Tier 2):**
+3. **Visuals (Tier 1 Screenshots, Charts & Tier 2 Motion):**
+   - Check the central moment ledger first (\`${DIARY_MOMENTS_ROOT:-$HOME/.local/state/product-diary/moments}/$PROJ_NAME/$DATE/moments.jsonl\` and earlier dates for multi-day \`--scene\` progressions).
    - Capture or collect 1–3 real single-window screenshots into \`$TARGET_DIR/assets/\` (Peekaboo / \`screencapture -l\` / Playwright / project capture script / game frames). Open and inspect every image for privacy (no emails, tokens, internal IPs, or stray windows).
-   - Only when a visual delta or motion genuinely proves a claim, produce a labeled before/after still or a short self-hosted MP4 clip (following \`video-policy.mjs\` and \`lab-remotion-clips\`, with a same-day poster). If the project has no dedicated Remotion folder, you can batch-render \`MeasuredChart\`, \`BeforeAfter\`, or \`MilestoneCard\` across blog/X/Reels/Shorts/TikTok safe zones in one command:
-     \`node $DIARY_REPO/remotion/scripts/render-all-formats.mjs --facts <facts.json> --out <out-dir> --formats blog-square,universal-vertical\` (copy the \`blog-square\` MP4 + poster into \`$TARGET_DIR/assets/\` and keep social cuts in \`$PROJECT/content/x/media/$DATE/\`).
+   - For benchmark/hardware/numeric milestones, generate static \`.svg\` charts (\`node $DIARY_REPO/bin/chart-svg.mjs\`) + \`stats:\` frontmatter; for AI/lab projects only, check \`node $DIARY_REPO/bin/benchmaxxer-harvest.mjs --project "$PROJ_NAME"\` (skips cleanly if port 8767 is offline or non-AI).
+   - For multi-day visual iterations (\`--scene\` or prior dated assets), assemble \`<div class="evolution-strip">\`, interactive \`<figure class="compare">\`, and \`1600x900\` grid cards via \`node $DIARY_REPO/bin/build-evolution.mjs\`.
+   - Only when visual delta or motion genuinely proves a claim, bundle blog + X/Reels/Shorts/TikTok outputs (\`GroupedCompare\`, \`TelemetryTimeline\`, \`CodeToAppShowcase\`, \`IterationReel\`, \`MeasuredChart\`, \`BeforeAfter\`, \`MilestoneCard\`) verified for actual motion via \`node $DIARY_REPO/bin/visual-pack.mjs --project "$PROJ_NAME" --date "$DATE" --slug "$SLUG" --facts <facts.json> --out "$TARGET_DIR/assets"\`.
 4. Write \`$TARGET_DIR/post.md\` as a \`format: longform\` article (or concise diary draft if the change is small, still using \`format: longform\` when drafting a standalone milestone package with \`## Sources\` and screenshots so \`blog-check.sh\` passes cleanly):
    - Use natural contractions (\`didn't\`, \`won't\`, \`don't\`), varied sentence rhythm, real tool names, and narrative caveats (no stamped \`"Not verified:"\` checklists, no \`"What I would tell you"\` aphorism bullets).
    - Run \`python3 $DIARY_REPO/bin/related-links.py "$TARGET_DIR/post.md"\` and link relevant earlier entries inline.

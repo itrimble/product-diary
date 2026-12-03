@@ -8,11 +8,20 @@
  *                               [--poster-only] [--show-safe-zones]
  *                               [--browser-executable /path/to/chrome]
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VALID_TEMPLATES = new Set(["MeasuredChart", "BeforeAfter", "MilestoneCard"]);
+const VALID_TEMPLATES = new Set([
+  "MeasuredChart",
+  "BeforeAfter",
+  "MilestoneCard",
+  "GroupedCompare",
+  "TelemetryTimeline",
+  "CodeToAppShowcase",
+  "IterationReel",
+]);
 const VALID_FORMATS = new Set([
   "blog-square",
   "x-landscape",
@@ -124,6 +133,12 @@ delete baseProps.slug;
 for (const key of ["beforeImage", "afterImage", "screenshot"]) {
   if (baseProps[key]) baseProps[key] = inlineLocalImage(baseProps[key]);
 }
+if (Array.isArray(baseProps.frames)) {
+  baseProps.frames = baseProps.frames.map((fr) => ({
+    ...fr,
+    image: fr.image ? inlineLocalImage(fr.image) : fr.image,
+  }));
+}
 
 const remotionRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const entryPoint = path.join(remotionRoot, "src", "index.ts");
@@ -179,6 +194,12 @@ for (const format of formats) {
   });
 
   let videoFile = null;
+  const posterHash = crypto.createHash("sha256").update(fs.readFileSync(posterPath)).digest("hex");
+  const midHash = crypto.createHash("sha256").update(fs.readFileSync(midPath)).digest("hex");
+  const hasMotion = posterHash !== midHash;
+  if (!posterOnly && !hasMotion) {
+    throw new Error(`zero frame-to-frame motion detected in ${template} (${format}); refusing to render static filler MP4`);
+  }
   if (!posterOnly) {
     const mp4Path = path.join(absOut, `${slug}-${format}.mp4`);
     await renderMedia({
@@ -189,6 +210,8 @@ for (const format of formats) {
       outputLocation: mp4Path,
       inputProps,
       logLevel: "error",
+      concurrency: 2,
+      timeoutInMilliseconds: 60000,
       ...browserOpts,
     });
     videoFile = path.basename(mp4Path);
