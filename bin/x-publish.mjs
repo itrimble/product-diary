@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import readline from 'node:readline';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
@@ -1102,12 +1103,125 @@ export async function publishDraft(draft, options = {}) {
   return { ok: true, dryRun: false, ...record, validation };
 }
 
+function promptInput(label, { silent = true, defaultValue = '' } = {}) {
+  return new Promise((resolve) => {
+    const suffix = defaultValue ? ` [${defaultValue}]` : '';
+    process.stdout.write(`${label}${suffix}: `);
+
+    if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') {
+      let buf = '';
+      process.stdin.setRawMode(true);
+      process.stdin.resume();
+
+      const finish = (value) => {
+        process.stdin.setRawMode(false);
+        process.stdin.pause();
+        process.stdin.removeListener('data', onData);
+        process.stdout.write('\n');
+        resolve(value.trim() || defaultValue);
+      };
+
+      const onData = (chunk) => {
+        const text = chunk.toString('utf8');
+        for (const ch of text) {
+          const code = ch.charCodeAt(0);
+          if (ch === '\u0003') {
+            process.stdin.setRawMode(false);
+            process.stdin.pause();
+            process.stdin.removeListener('data', onData);
+            process.stdout.write('\nAborted.\n');
+            process.exit(130);
+          }
+          if (ch === '\r' || ch === '\n') {
+            finish(buf);
+            return;
+          }
+          if (ch === '\x7f' || ch === '\b') {
+            if (buf.length > 0) {
+              buf = buf.slice(0, -1);
+              if (!silent) process.stdout.write('\b \b');
+            }
+            continue;
+          }
+          if (code >= 0x20) {
+            buf += ch;
+            if (!silent) process.stdout.write(ch);
+          }
+        }
+      };
+
+      process.stdin.on('data', onData);
+      return;
+    }
+
+    const rl = readline.createInterface({ input: process.stdin, terminal: false });
+    rl.once('line', (line) => {
+      rl.close();
+      if (silent) process.stdout.write('\n');
+      resolve(String(line || '').trim() || defaultValue);
+    });
+  });
+}
+
+async function runSetupAuth() {
+  let existing = null;
+  try {
+    existing = loadXEnv(DEFAULT_X_ENV_PATH);
+  } catch {
+    // Allow --setup-auth to repair an incomplete or loose-mode env file.
+  }
+  const defaultHandle = existing?.handle || 'itrimble';
+  const defaultClientId = existing?.clientId || '';
+
+  console.log(`Setting up OAuth 2.0 credentials in ${DEFAULT_X_ENV_PATH} (mode 600).`);
+  const handle = (await promptInput('X handle (without @)', { silent: false, defaultValue: defaultHandle })).replace(
+    /^@/,
+    '',
+  );
+  const clientId = await promptInput('X_CLIENT_ID', { silent: false, defaultValue: defaultClientId });
+  const clientSecret = await promptInput('X_CLIENT_SECRET (hidden)', { silent: true });
+  const accessToken = await promptInput('X_OAUTH2_ACCESS_TOKEN (hidden)', { silent: true });
+  const refreshToken = await promptInput('X_OAUTH2_REFRESH_TOKEN (hidden)', { silent: true });
+
+  if (!clientId || !accessToken) {
+    console.error('X_CLIENT_ID and X_OAUTH2_ACCESS_TOKEN are required.');
+    process.exit(1);
+  }
+
+  saveXEnvUpdates(DEFAULT_X_ENV_PATH, {
+    X_HANDLE: handle,
+    X_CLIENT_ID: clientId,
+    X_CLIENT_SECRET: clientSecret,
+    X_OAUTH2_ACCESS_TOKEN: accessToken,
+    X_OAUTH2_REFRESH_TOKEN: refreshToken,
+    X_OAUTH2_EXPIRES_AT: null,
+    X_API_KEY: null,
+    X_API_SECRET: null,
+    X_ACCESS_TOKEN: null,
+    X_ACCESS_TOKEN_SECRET: null,
+  });
+
+  const mode = (fs.statSync(DEFAULT_X_ENV_PATH).mode & 0o777).toString(8);
+  console.log(
+    `Saved ${DEFAULT_X_ENV_PATH} (mode ${mode}) [clientId=${clientId.length}c, clientSecret=${clientSecret.length}c, accessToken=${accessToken.length}c, refreshToken=${refreshToken.length}c]`,
+  );
+
+  const check = await verifyAuth();
+  if (!check.ok) {
+    console.error(`AUTH FAIL (${check.authType || 'oauth2'}): ${check.error}`);
+    process.exit(1);
+  }
+  const u = check.user || {};
+  console.log(`AUTH OK (${check.authType}) @${u.username || 'unknown'} (id=${u.id || 'unknown'})`);
+}
+
 function parseCliArgs(argv) {
   const args = { _: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const tok = argv[i];
     if (tok === '--dry-run') args.dryRun = true;
     else if (tok === '--verify-auth') args.verifyAuth = true;
+    else if (tok === '--setup-auth') args.setupAuth = true;
     else if (tok === '--skip-url-check') args.skipUrlCheck = true;
     else if (tok === '--allow-duplicate') args.allowDuplicate = true;
     else if (tok === '--pack') args.pack = argv[++i];
@@ -1121,6 +1235,10 @@ function parseCliArgs(argv) {
 
 async function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
+  if (args.setupAuth) {
+    await runSetupAuth();
+    process.exit(0);
+  }
   if (args.verifyAuth) {
     const check = await verifyAuth();
     if (!check.ok) {
@@ -1133,7 +1251,7 @@ async function runCli() {
   }
   if (args.help || (args._.length === 0 && !args.pack)) {
     console.log(
-      'Usage: node bin/x-publish.mjs [--verify-auth] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
+      'Usage: node bin/x-publish.mjs [--setup-auth] [--verify-auth] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
     );
     process.exit(0);
   }
