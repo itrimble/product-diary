@@ -247,7 +247,7 @@ test("build-evolution & visual-pack emit PNG grid, HTML embeds, SVG chart, and v
 
   assert.equal(res.status, "ok");
   assert.ok(fs.existsSync(res.svg));
-  assert.ok(fs.existsSync(res.chartPng));
+  if (res.chartPng) assert.ok(fs.existsSync(res.chartPng));
   assert.ok(fs.existsSync(res.evoGrid));
   assert.ok(fs.existsSync(res.embedsPath));
   assert.ok(fs.existsSync(res.xDraftPath));

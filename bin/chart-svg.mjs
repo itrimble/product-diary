@@ -7,6 +7,7 @@
  *   node bin/chart-svg.mjs --spec facts.json --out chart.svg [--png chart.png] [--width 960]
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 
@@ -340,8 +341,10 @@ export function generateChartSvg(spec, width = 960) {
 export function findBrowserExecutable() {
   const candidates = [
     process.env.REMOTION_BROWSER_EXECUTABLE,
-    "/Users/ian/projects/product-diary/remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    path.join(process.cwd(), "remotion/node_modules/.remotion/chrome-headless-shell/mac-arm64/chrome-headless-shell-mac-arm64/chrome-headless-shell"),
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/google-chrome",
   ].filter(Boolean);
   for (const p of candidates) {
     if (fs.existsSync(p)) return p;
@@ -349,9 +352,26 @@ export function findBrowserExecutable() {
   return "";
 }
 
-export async function renderSvgToPng(svgContent, pngPath, width = 1200) {
+function loadPlaywrightChromium() {
   const req = createRequire(import.meta.url);
-  const { chromium } = req("/Users/ian/.npm-global/lib/node_modules/playwright");
+  const candidates = [
+    "playwright",
+    "playwright-core",
+    path.join(os.homedir(), ".npm-global/lib/node_modules/playwright"),
+  ];
+  for (const mod of candidates) {
+    try {
+      const pw = req(mod);
+      if (pw?.chromium) return pw.chromium;
+    } catch {
+      // Try next candidate
+    }
+  }
+  throw new Error("Playwright not installed; cannot rasterize SVG to PNG");
+}
+
+export async function renderSvgToPng(svgContent, pngPath, width = 1200) {
+  const chromium = loadPlaywrightChromium();
   const execPath = findBrowserExecutable();
   const browser = await chromium.launch(execPath ? { executablePath: execPath } : {});
   try {

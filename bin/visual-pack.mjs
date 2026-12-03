@@ -89,8 +89,15 @@ export async function runVisualPack(opts) {
 
       const pngName = `${slug}-card.png`;
       const xPngPath = path.join(xOutDir, pngName);
-      await renderSvgToPng(svg, xPngPath, 1200);
-      artifacts.chartPng = xPngPath;
+      if (!opts.skipSvgPng) {
+        try {
+          await renderSvgToPng(svg, xPngPath, 1200);
+          artifacts.chartPng = xPngPath;
+        } catch (err) {
+          if (!/Playwright not installed|Executable doesn't exist/i.test(err?.message || "")) throw err;
+          artifacts.chartPng = null;
+        }
+      }
 
       embeds.push(`![${facts.title || `${project} visual chart`}](${svgName})\n*${facts.title || "Measured data"} captured and charted on ${date}.*`);
     }
