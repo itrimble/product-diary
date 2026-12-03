@@ -40,6 +40,10 @@ In the lab, I put a common Strix Halo recommendation to the test: turn off the I
 | llama.cpp on ROCm | -1.1% to +0.7% | +0.1% |
 | llama.cpp on Vulkan | +1.7% to +3.4% | +3.5% to +5.9% |
 
+![Grouped bar chart contrasting published Strix Halo IOMMU claims up to +37.5% against measured strix2 peaks of +3.4% to +5.9% on Vulkan and under +1% on Halogen and ROCm](strix-halo-iommu-claims-vs-measured-2026-11-30.svg)
+
+*Published Strix Halo IOMMU claims vs. strix2 paired warm measurements captured 30 November 2026.*
+
 Anything inside a percent is run-to-run noise on these boxes, and Vulkan's modest 3.5 to 5.9 percent bump isn't worth the collateral damage. Disabling the IOMMU broke the USB4 links between my two Bosgame boxes until I turned it back on — I didn't test whether a kernel-only boot flag avoids that — and made the encrypted disk hang on reboot without opening automatically, which looks just like a dead headless server.
 
 ![A Terminal window listing llama.cpp and Halogen speeds with the IOMMU on and off, and the percentage difference for each test](iommu-ab-results-terminal.png)

@@ -9,7 +9,13 @@
       "link_reply": "Benchmarks, vocab pruning steps, and setup notes: https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/",
       "posts": [
         {
-          "text": "I shrank a local AI coding model's draft vocabulary from 201k tokens down to 32k using 17.7M tokens of my own code and notes (99.74% coverage).\n\nAcross 8 parallel coding sessions on two AMD mini-PCs, throughput jumped from 92 to 164 tok/s while holding 19/20 tool accuracy."
+          "text": "I shrank a local AI coding model's draft vocabulary from 201k tokens down to 32k using 17.7M tokens of my own code and notes (99.74% coverage).\n\nAcross 8 parallel coding sessions on two AMD mini-PCs, throughput jumped from 92 to 164 tok/s while holding 19/20 tool accuracy.",
+          "media": [
+            {
+              "path": "posts/2026-11-29/assets/inkling-2-mini-blog-square.mp4",
+              "alt": "Animated comparison of Inkling 2 Mini single and 8-chat throughput under libstrix"
+            }
+          ]
         }
       ]
     },
@@ -40,12 +46,8 @@
           "text": "Keep seeing tips claiming turning off IOMMU in BIOS gives AMD Strix Halo +37% faster local LLM speeds.\n\nI ran paired A/B tests on a 128 GB mini-PC: real gain was -1.1% to +0.9% on two inference engines (+1.7% to +5.9% Vulkan). Worse, USB4 dropped and encrypted boot stalled.",
           "media": [
             {
-              "path": "posts/2026-11-30/assets/iommu-ab-results-terminal.png",
-              "alt": "Terminal table comparing Halogen ROCm and Vulkan tokens per second with IOMMU on and off"
-            },
-            {
-              "path": "posts/2026-11-30/assets/strix2-bios-iommu-setting.jpg",
-              "alt": "Bosgame M5 BIOS screen showing the IOMMU toggle on strix2"
+              "path": "posts/2026-11-30/assets/strix-halo-iommu-blog-square.mp4",
+              "alt": "Animated comparison of published IOMMU speed claims vs strix2 A/B results across Vulkan Halogen and ROCm"
             }
           ]
         }
@@ -86,7 +88,13 @@
       "link_reply": "Cold vs warm speech timings before and after the SSD move: https://blog.remnantsecurity.com/coding-voiceby-default/2026-11-30/",
       "posts": [
         {
-          "text": "My local voice dictation kept freezing 25 to 38 seconds on the very first sentence.\n\nThe AI model wasn't slow—it was cold-loading 2.2 GB of weights off USB at 115 MB/s whenever macOS evicted page cache. Moving weights to internal SSD cut load to 0.45 s (warm: 0.37 s)."
+          "text": "My local voice dictation kept freezing 25 to 38 seconds on the very first sentence.\n\nThe AI model wasn't slow—it was cold-loading 2.2 GB of weights off USB at 115 MB/s whenever macOS evicted page cache. Moving weights to internal SSD cut load to 0.45 s (warm: 0.37 s).",
+          "media": [
+            {
+              "path": "posts/2026-11-30/assets/voice-dictation-blog-square.mp4",
+              "alt": "Animated bar chart showing local voice dictation cold-start dropping from 25-38 s on USB to 0.45-1.2 s on internal SSD"
+            }
+          ]
         }
       ]
     },

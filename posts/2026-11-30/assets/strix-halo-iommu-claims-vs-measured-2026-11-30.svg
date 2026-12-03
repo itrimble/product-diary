@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 472" width="960" height="472" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Disabling IOMMU vs published +37.5% Strix Halo claims</title>
+<desc id="chart-desc">Warm paired passes (3 runs each, 135–139 W) · firmware off broke USB4 links</desc>
+<rect width="960" height="472" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">LOCAL AI LAB · STRIX2 IOMMU A/B</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Disabling IOMMU vs published +37.5% Strix Halo claims</text>
+<text x="28" y="82" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="14">Warm paired passes (3 runs each, 135–139 W) · firmware off broke USB4 links</text>
+<rect x="28" y="110" width="14" height="14" rx="3" fill="#8fd3ff"/>
+<text x="50" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Published claims</text>
+<rect x="213" y="110" width="14" height="14" rx="3" fill="#f29a7e"/>
+<text x="235" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Measured strix2 max</text>
+<line x1="28" y1="136" x2="932" y2="136" stroke="#2a2f37" stroke-width="1"/>
+<text x="28" y="170" fill="#eceef2" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Upper-bound percentage change (IOMMU off vs on)</text>
+<text x="932" y="170" text-anchor="end" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="12">% gain</text>
+<rect x="28" y="184" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="207" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Vulkan prefill</text>
+<text x="40" y="224" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Frontier +37.5% vs +3.4%</text>
+<rect x="223" y="194" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="194" width="454" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="204" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">CLM 37.5</text>
+<rect x="223" y="213" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="213" width="41" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="223" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MAX 3.4</text>
+<rect x="866" y="198" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="213" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+3.4%</text>
+<rect x="28" y="242" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="265" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Vulkan generation</text>
+<text x="40" y="282" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Toolboxes +12% vs +5.9%</text>
+<rect x="223" y="252" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="252" width="145" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="262" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">CLM 12.0</text>
+<rect x="223" y="271" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="271" width="71" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="281" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MAX 5.9</text>
+<rect x="866" y="256" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="271" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+5.9%</text>
+<rect x="28" y="300" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="323" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Halogen generation</text>
+<text x="40" y="340" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">main engine (-0.2 to +0.9)</text>
+<rect x="223" y="310" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="310" width="218" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="320" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">CLM 18.0</text>
+<rect x="223" y="329" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="329" width="11" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="339" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MAX 0.9</text>
+<rect x="866" y="314" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="329" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+0.9%</text>
+<rect x="28" y="358" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="381" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ROCm prefill</text>
+<text x="40" y="398" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">llama.cpp (-1.1 to +0.7)</text>
+<rect x="223" y="368" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="368" width="145" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="378" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">CLM 12.0</text>
+<rect x="223" y="387" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="387" width="8" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="397" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MAX 0.7</text>
+<rect x="866" y="372" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="387" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+0.7%</text>
+<line x1="28" y1="434" x2="932" y2="434" stroke="#2a2f37"/>
+<text x="28" y="457" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Measured 30 Nov 2026 on strix2 (ROCm 10.2, llama.cpp b12779, Halogen 0.21) · IOMMU left ON</text>
+</svg>
