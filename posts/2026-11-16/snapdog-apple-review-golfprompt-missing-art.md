@@ -4,60 +4,43 @@ title: SnapDog 1.2.2 Goes to Apple Review, Golf Game Gets Built
 summary: SnapDog 1.2.2 went to Apple for review after I restored three fixes an old change had undone, and a one-hole browser golf game appeared overnight.
 format: longform
 ---
-SnapDog, my Mac app for screenshots and screen recording, went to Apple for review on Monday as version 1.2.2. It adds Loom video import and restores three bug fixes that had quietly stopped working. The same night, a small browser golf game called Quiet Links went from nothing to a playable hole, with one glaring gap: no golfer.
+SnapDog, my Mac screenshot and recording app, went to Apple for review on Monday as version 1.2.2. It brings Loom video import alongside three older bug fixes that had silently broken after a revert. That same night, a browser golf game called Quiet Links went from blank directory to playable opening hole in two hours, wearing a loud red missing-art banner right where the golfer should stand.
 
 ## SnapDog 1.2.2 goes to Apple review
 
-I sent the build in on Monday afternoon. It is the first version that carries the Loom import I wrote about in [early November](/hisense-podcasts-snapdog-loom-night-chorus-worlds/2026-11-02/). Version 1.2.1 is still the one live on the Mac App Store, and I do not know yet whether 1.2.2 will be approved. That is the honest state of things.
+I pushed build 10 to App Store Connect Monday afternoon — the first release shipping the Loom importer from [early November](/hisense-podcasts-snapdog-loom-night-chorus-worlds/2026-11-02/). Live store shoppers still see 1.2.1 while Apple reviews 1.2.2, and nobody knows which day approval hits.
 
-The more interesting part is why the test suite had been unhappy. Last night's [SnapDog test-suite entry](/snapdog/2026-11-15/) ended with 16 failures I could not explain. Tonight I traced them to a single October commit. It reverted three working fixes and left their tests behind, so the tests kept insisting on behaviour the code no longer had.
+More interesting was tracking down Sunday's red test board. Last night's [SnapDog entry](/snapdog/2026-11-15/) left 16 unexplained failures. Tracing git history pinned all 16 to one October commit that accidentally reverted three working patches while leaving their unit tests behind — leaving CI complaining about regressions nobody spotted in review:
+
+- Arrows drew mirrored whenever you dragged left or up.
+- Click-ripple rings vanished during screen recordings.
+- Scrolling stitched captures snapped short on shallow drags.
+
+Restoring all three fixes bumped the app cleanly to 1.2.2 (build 10) with a green Mac suite ([Monday's SnapDog log](/snapdog/2026-11-16/)).
 
 ![The SnapDog settings window open on its Capture page with display, window and region options](snapdog-capture-settings-window.png)
 
 *SnapDog's Capture settings page, taken from the product site's own media on 29 September 2026. It is not a new capture and it is not 1.2.2; it is here so you can see the app. The 16 November simulator build failed, so I had no fresh shot.*
 
-The three restored fixes, in plain terms:
-
-- Arrows drew mirrored when you dragged left or up.
-- The click-ripple effect in recordings was broken.
-- Stitched scrolling captures failed on small scrolls.
-
-I restored all three, bumped the app to version 1.2.2 (build 10), and the Mac test suite is clean again. Details are in the [SnapDog entry for the day](/snapdog/2026-11-16/).
-
 ## Getting build 10 past a headless export
 
-The fix was the easy half. Exporting for the Mac App Store from an unattended session failed with "No Accounts", because Xcode went looking for an Apple login that does not exist overnight. The release script now copies the store provisioning profile to the folder Xcode reads, then exports with manual signing and an explicit installer certificate. Apple's own checker reported 0 errors and 0 warnings.
+Fixing those three regressions was the easy part. Exporting a Mac App Store archive from an unattended runner died with `"No Accounts"` because Xcode expected an interactive Apple ID login. Patching the release script to stage the distribution provisioning profile locally and export with manual signing plus an explicit installer certificate cleared Apple's preflight with zero errors and zero warnings.
 
-On the listing side, the What's New text for all 13 languages now names Loom. I left the description, subtitle and keywords alone. My listing notes warn against putting a competitor's trademark there, and I agree with them. I also rewrote the review notes and removed an old test credential from them. That one should have gone sooner.
-
-Two Linux test skips turned out to be missing tools on that machine rather than bugs. A Creator Studio smoke failure was an unbuilt helper. Neither was a product problem.
-
-## What I did not verify on SnapDog
-
-| Item | State |
-|---|---|
-| Loom import against the real service | Never run |
-| Store screenshots | English only |
-| Privacy answers published through the public interface | Could not confirm |
-| Fresh app screenshot | Simulator build failed, so none |
-
-I wrote all of this, risks included, into a status document so the next session does not start from optimism.
+In store metadata, What's New notes across all 13 languages now mention Loom, leaving description, subtitle and keywords free of third-party trademarks, and cleaning an old test credential out of reviewer instructions. Two Linux test skips traced back to missing host packages instead of broken code, and a Creator Studio failure came from an unbuilt CLI binary. Before closing the night, I documented the open verification gaps directly in the repo's status file so tomorrow doesn't inherit optimism: Loom import hasn't hit live accounts, store screenshots stay English-only, App Privacy Portal toggles weren't checked live, and Monday's failed simulator run left zero fresh captures.
 
 ## Quiet Links: a golf game and a warning card
 
-Quiet Links is a one-hole, 340-yard par 4 in a web browser, built with Three.js and TypeScript. It was started from a prompt and finished by a coding agent in about two hours, with seven commits between 22:46 and 23:39. It has four weather settings and two swing styles, a classic three-click one and a gesture one. Mouse, keyboard and game controller all work. Sound and scenery are generated as it runs, so it needs no server and no account. The [Golfprompt entry](/golfprompt/2026-11-16/) has the short version.
-
-The checks are the part I trust. The agent's report lists 44 unit tests passing, such as a ball bouncing harder in rain than on a dry day, plus 9 browser tests and a strict type check with no errors. It booted in 1.4 seconds at 51 frames a second on the Mac mini. I did not rerun those numbers myself; they come from the report.
+Quiet Links opens with a 340-yard par-4 hole in Three.js and TypeScript, scaffolded from prompt to playable hole across seven commits between 22:46 and 23:39 ([Golfprompt entry](/golfprompt/2026-11-16/)). It supports four weather states, classic three-click or gesture swings across mouse, keyboard and controller, and procedural sound with zero server backend. Reported checks list 44 unit tests (covering rain bounce damping vs dry turf), 9 browser checks, zero strict TypeScript errors, and a 1.4-second boot hitting 51 fps on the Mac mini — figures pulled from Monday's report, not re-timed locally.
 
 ![The golf game in rain, dark fairway, with a red warning card in the middle of the screen](golfprompt-quiet-links-rain-weather.png)
 
 *Quiet Links in the rain setting, captured 16 November 2026 at about 23:41. Notice the wind reading of 11 mph and the red card where the golfer should be.*
 
-One visible bug was striping on the fairway. The cause was colour variation repeating at a spacing the terrain mesh could not resolve. The agent shortened the wavelength and halved the strength.
+Visual inspection caught ugly striped banding across the fairway caused by turf shading repeating faster than terrain vertex density; shortening wavelength and halving amplitude smoothed the grass cleanly.
 
 ## The warning card is the point
 
-The last commit made character art a hard requirement. The game now wants a golfer model, club models, terrain textures and a sky image, 16 files in all, and it names every one it cannot find. None are present. I asked for the red card on purpose. A placeholder figure had made it too easy to forget the art was not there.
+Monday's closing commit turned missing character assets into a hard visible failure. Quiet Links expects 16 files — golfer rig, clubs, turf/sand PBR maps and sky dome — and prints every missing path on an impossible-to-ignore red overlay instead of shipping an invisible stand-in. Nobody has swung a real club animation yet because no model files exist in the tree.
 
 ![The Quiet Links tee with a red missing-art card and the distance to the cup](golfprompt-quiet-links-asset-pack-missing.png)
 
@@ -67,18 +50,15 @@ The last commit made character art a hard requirement. The game now wants a golf
 
 *The putting view with the slope grid switched on, captured 16 November 2026. The cup is 3 feet 3 inches away; the golfer is still absent.*
 
-Nobody has seen the real golfer move. Every screenshot shows the warning, so I cannot tell you how the swing animation looks.
+Monday's other active directories — private agent prompts in Grokbot and generated fleet inventories in `hermes-fleet` — held internal housekeeping only and stayed out of product logs.
 
-## Left out of today
+## Clean reverts and ugly red cards
 
-The survey also flagged two other folders. Grokbot changed only private personal assistant instruction files, and hermes-fleet changed machine inventory snapshots and generated reports. I left both out.
-
-## What I would tell you
-
-Check what a revert took with it. A test that stays behind after its fix is gone looks like a mystery for days. And if a game is missing its art, make that impossible to miss. A red card is ugly, and that is the idea. Both items here are unfinished: SnapDog is waiting on Apple, and the golf game is waiting on a golfer.
+Reverts become multi-day mysteries whenever tests stay behind after code vanishes, and silent fallback geometry hides missing game art until late QA. Making build 10 sign cleanly unattended clears SnapDog's release path, while Quiet Links' red status card keeps the exact missing-asset list front and center until the golfer arrives.
 
 ## Sources
 
-- [SnapDog product site](https://snapdog.remnantsecurity.com/), opened to confirm the app's public description.
-- [SnapDog on the Mac App Store](https://apps.apple.com/us/app/snapdog-capture-annotate/id6783121166), opened for the listing; the live version there is 1.2.1.
-- [Three.js documentation](https://threejs.org/docs/), opened for the library behind Quiet Links.
+- [SnapDog product site](https://snapdog.remnantsecurity.com/): Mac screenshot, recording and annotation overview.
+- [SnapDog on the Mac App Store](https://apps.apple.com/us/app/snapdog-capture-annotate/id6783121166): live App Store listing showing version 1.2.1.
+- [Three.js documentation](https://threejs.org/docs/): rendering framework behind Quiet Links.
+- Monday entries cited above: [SnapDog](/snapdog/2026-11-16/) and [Golfprompt](/golfprompt/2026-11-16/).

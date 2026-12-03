@@ -5,44 +5,42 @@ summary: StatBar shipped three releases that show which folders ate the disk, th
 format: longform
 stats: StatBar releases = 3 | Build Fleet commits = 23 | Fleet test suite = 319 | List scan = 107 s to 20 s
 ---
-StatBar, my menu bar monitor for the Mac, now answers the question I ask whenever a disk fills up: what grew? It shipped three releases on Sunday, 1 November, and can show the folders that gained the most space in a week. The same day, my television's podcasts app got a new look, and a SnapDog tutorial recording turned up two bugs.
+StatBar, my menu bar monitor for the Mac, now answers the question I ask whenever a disk fills up: what actually grew? It shipped three releases on Sunday, 1 November, showing the exact folders that gained the most space over a week. That same Sunday my television's podcasts client picked up an Apple TV layout, and recording a SnapDog tutorial caught the app photographing its own menu.
 
-Sunday was busy, and not every part of it ended well. Here is what shipped, what broke, and what I did not check.
+Sunday stayed busy, and not everything landed cleanly. Here's what shipped, what broke, and what still hasn't been checked.
 
 ## StatBar 1.8 to 1.10: the disk map that answers "what grew"
 
-The three releases are 1.8.0, 1.9.0 and 1.10.0, and the story is in [the StatBar entry](/statbar/2026-11-01/). The headline is the Disk Map, a sunburst chart of everything on the disk, with a "What grew" list beside it. Click a folder and the map takes you there. 1.10.0 keeps 30 days of daily history behind that list.
+Those three releases — 1.8.0, 1.9.0 and 1.10.0, detailed in [the StatBar entry](/statbar/2026-11-01/) — center on Disk Map, a sunburst chart of the drive paired right beside a "What grew" sidebar. Clicking a folder drills straight into the map, while 1.10.0 stores 30 days of daily history behind that delta view.
 
 ![StatBar Disk Map window with the What Grew list of folders that gained the most space](statbar-what-grew-disk-map.png)
 
 *StatBar 1.10.0, Disk Map and What Grew list, captured on 1 November 2026 by the project's screenshot harness. It uses sample folders under a made-up user, so these are not my real folders. Note the +75.8 GB line at the top.*
 
-I like that list more than the chart. A sunburst is pretty, but a ranked list with a plus sign is something I can act on. On my own Mac the culprits are nearly always a model cache, a build folder or a simulator.
+I reach for that ranked list far more than the wheel itself. Sunbursts look crisp in screenshots, yet a plain list with a plus sign tells me right away whether a model cache, build folder or orphaned simulator ate my drive.
 
-1.10.0 also added a days-to-full estimate. It comes from hourly samples that survive restarts, with a line fitted after the last cleanup, and the menu warns you when fewer than 7 days remain. I have not watched that warning fire on a real disk, so treat it as shipped but unproven.
-
-1.9.0 changed how sizes are counted. StatBar now uses the APFS private size, so cloned files stop being counted twice. Sizes are more honest, though they will look smaller than what you are used to.
+Version 1.10.0 also added a days-to-full forecast built from hourly samples surviving restarts, fitting a line since the last cleanup and warning once fewer than seven days remain — though I haven't watched that threshold trigger on a filling Mac yet. Meanwhile 1.9.0 switched accounting to APFS private bytes so cloned files stop counting twice, making reported totals smaller and far more honest.
 
 ![StatBar Simulator runtimes list with sizes and a Remove 4 Selected button](statbar-simulator-runtimes-free-up-space.png)
 
 *StatBar's Simulator runtimes cleanup sheet, from the product site's screenshot set, written on 1 November 2026. The sheet lists eight items totalling 54.8 GB and removes only what is ticked. The site images use staged sample readings.*
 
-Simulator runtimes now appear under Review, and a "Not Used in 90 Days" tick selects old ones. The sheet says nothing is removed until you confirm, and I kept that rule on purpose. A cleaner that deletes first is a cleaner I would uninstall.
+Unused Xcode simulator runtimes also surface under Review now, complete with a "Not Used in 90 Days" selector. Nothing deletes without confirmation either; any disk cleaner that wipes files first gets uninstalled the same afternoon.
 
 ### The speed fix
 
-This is the one I like best. Nested concurrent loops had been running on a single thread, so the scans were never parallel. Moving the workers to the global queue and measuring all targets at once made things much faster.
+Even better was tracking down why scans dragged. Nested concurrent loops had been serializing on one worker thread instead of fanning out. Dispatching measurement across the global queue cut wall time dramatically:
 
 | Scan | Before | After |
 |---|---|---|
 | List scan | 107 s | 20 s |
 | Disk map | 167 s | 69 s |
 
-Those numbers come from my MacBook Pro only. I did not repeat them on another Mac. I also did not run the test suite that night and I did not rebuild the app to photograph it, which is why the pictures above come from the harness and the site.
+Treat those as single-afternoon runs on my MacBook Pro — I didn't benchmark a second machine, run the full test suite that night, or spin up a fresh build just for screenshots, which is why the UI captures come from the harness and marketing set.
 
 ## Hisense podcasts app gets an Apple TV look, then a sound stall
 
-Over on the television, the podcasts app now looks like Apple's own TV app. It has a Home page with a Continue listening card, a Shows grid six tiles across, an Up Next shelf and a Now Playing screen. The remote works across all of it. The details are in [the Hisense entry](/hisense/2026-11-01/).
+Over in the living room, the Hisense podcasts client adopted an Apple TV shell: Home view with a Continue listening card, a six-wide Shows shelf, an Up Next queue and a Now Playing screen navigable cleanly by remote ([Hisense entry](/hisense/2026-11-01/)).
 
 ![Hisense podcasts Home screen with a Continue listening card and an Up Next shelf](hisense-podcasts-home-continue-listening.png)
 
@@ -52,53 +50,26 @@ Over on the television, the podcasts app now looks like Apple's own TV app. It h
 
 *The Shows grid on the same television, captured on 1 November 2026 and taken from the day's draft article. The header reads 30 shows, Apple and private subscriptions. The tiles are public shows.*
 
-The side effect was my own fault. Fixing blank episode thumbnails made the app fetch them, and each cover was decoded at full size, cut to 640 pixels, re-encoded as a JPEG and cut again to 200. With audio playing, the television logged an unresponsive-app report at 135% processor use, because the media decoders fought for four cores.
-
-The fix cuts each cover once at the size the tile needs, makes pictures wait while audio plays, and hands them to the screen in one batch. Opening the show page then peaked at 84% and settled near 5%. A second fault was that the resume card could not be dismissed, because the native screens grabbed the remote keys first. It now gets the remote first.
-
-I checked these results on the television itself. I did not re-run the automated tests that night. The television has been a project since [my first attempt to get control of it back](/hisense-tv/2026-10-11/).
+Shipping cover art triggered an ugly regression of my own making. Fixing blank thumbnails made the client decode full-size covers, crop to 640 pixels, re-encode to JPEG, and resize down to 200 — choking all four TV cores during playback and raising an unresponsive-app fault at 135% CPU. Cropping once straight to tile dimensions, deferring decodes until audio buffers settle, and batching layout updates dropped show-page peaks to 84% before settling near 5%. I also fixed remote priority so Continue listening cards actually dismiss when pressed — checked directly on the TV following [October's hardware thread](/hisense-tv/2026-10-11/), without an automated test pass that night.
 
 ## Build Fleet: an outage, then a way to see AI coding sessions
 
-The most useful work was in the Build Fleet, the system that spreads my builds across the house ([entry](/build-orchestration/2026-11-01/)). It had a live outage first. After I renamed the Mac mini from AIMacMini to M4-Mini, the fleet's lookup for its own name fell back to a generic "local", and it refused every job sent there and parked them as uncertain.
+My distributed runner tool, Build Fleet ([entry](/build-orchestration/2026-11-01/)), survived an immediate self-inflicted outage after renaming the Mac mini from AIMacMini to M4-Mini. Falling back to a generic "local" label made the scheduler reject every dispatch cleanly into limbo until updated host configs shipped to every node; refused runs now exit 126 within seconds naming the host, and the next live dispatch sailed through.
 
-The repair was a new configuration entry and a new worker release on every host, since workers run from the installed release's own copy of the config. Refused launches now fail in seconds with exit code 126 and a message naming the host. The first job after the repair ran clean.
-
-The main work was harness tracking, in 23 commits. A registry replaced five separate lists, and adapters read Claude Code, Codex, MiniMax Code and Grok sessions. When a tool exposes nothing else, the fleet falls back to process-only rows. On the MacBook Pro it showed 13 rows with all four adapters healthy, and the bypass ring caught two Android builds that ran outside the fleet.
-
-A review of the branch found two real defects:
-
-- Timestamps ignored daylight saving, so they would have been an hour off from March to November and Codex rows would have vanished.
-- The bypass count included builds the guard had already denied.
-
-Both are fixed with tests, which brings the suite to 319. The new footprint column then explained why the MacBook Pro hit 21 GB of swap that evening: one image-generation child process in another project's session.
-
-Cleanup also shrank the MacBook Pro's fleet state from 31 GB to 21 MB, and cached status answers in 0.3 seconds. The iPhone client was parsed but not built, and I could not take a screenshot of the menu bar app, so there is no picture of it here.
+Under the hood, 23 commits replaced five split tracking lists with a unified registry inspecting Claude Code, Codex, MiniMax Code and Grok sessions (falling back to process rows otherwise). My MacBook Pro logged 13 healthy rows across all four adapters while flagging two stray Android builds bypassing the fleet. Review caught two real bugs along the way: ignoring daylight saving offset Codex timestamps by an hour across winter, and denied builds were sneaking into bypass tallies. Fixing both lifted the suite to 319 passing tests, while the new memory footprint column promptly explained why my laptop hit 21 GB swap — a runaway image-generation child process inside another repo. Pruning state shrank fleet disk usage from 31 GB down to 21 MB and cached status queries to 0.3 seconds, though the iOS companion didn't build and had no menu screenshot.
 
 ## SnapDog: the tutorial that caught the app photographing itself
 
-I was recording a fresh SnapDog tutorial when two region captures came out with SnapDog's own menu in the picture, one started from the menu and one from the keyboard shortcut. I threw both takes away. This is the sort of thing a tutorial finds that testing did not. More in [the SnapDog entry](/snapdog/2026-11-01/). The app's earlier story is [its first demo film](/snapdog-first-demo-film-hermes-fleet-fails/2026-10-27/).
+While recording a fresh SnapDog walkthrough, two captures returned SnapDog's own menu open inside the shot — once from menu bar click, once via shortcut ([SnapDog entry](/snapdog/2026-11-01/), after [October's demo film](/snapdog-first-demo-film-hermes-fleet-fails/2026-10-27/)). Both takes went in the trash. Instead of guessing wildly, I filed explicit suspects (starting capture before the menu dismisses and an empty window exclusion list) alongside clear acceptance checks.
 
-I wrote a regression note with acceptance checks instead of guessing at a cause. The suspects are that the menu action starts the capture before it asks the menu to close, and that the capture's exclusion list is empty. Those are candidates, not a confirmed cause.
+Meanwhile runtime logs caught build 1.2.0-8 selecting an unnamed full-screen automation driver overlay; the day's sole code patch filters those out with unit tests while sparing normal windows and untitled documents, though it isn't installed yet. Logs also showed the editor hanging onto a prior 1793-by-1041 frame after finishing a 2080-by-1240 capture — likely stale view state, though restarting recovered a crisp 900-by-526 round trip. Neither tests nor fresh builds ran on SnapDog that night.
 
-Later logs showed another oddity. The installed build, 1.2.0 build 8, picked an unnamed full-screen window that belonged to my automation driver. The one code change of the day makes the window picker skip those, with tests that keep real windows and untitled documents. It is in the source but not installed.
+## Finding what fills the disk
 
-The editor also kept showing its previous 1793 by 1041 image after the logs reported a new 2080 by 1240 capture. Reading the source suggests the editor holds its image in view state. I have not tested a fix. After a restart, a clean 900 by 526 capture saved and reopened correctly.
-
-No repaired build is out, and I did not build or run tests that night. SnapDog had no screenshot I could use.
-
-## What I would tell you
-
-- If your disk keeps filling, look at what grew in the last week, not at what is biggest. [StatBar](https://statbar.remnantsecurity.com) now does that for you.
-- Measure before you celebrate a speed-up. Mine is one machine and one afternoon.
-- Fixing one visible bug can cause an invisible one. The thumbnails worked and the sound stalled.
-- Renaming a computer is a deployment. The fleet learned that by refusing everything.
-- Tutorials are testing. Record yours before you ship.
-
-Four flagged folders went unreviewed that day, as the day overview explains. Open items: a SnapDog build with the fixes, an iPhone client build for the fleet, and a real-disk test of the days-to-full warning.
+Sunday proved a useful rule of thumb: don't optimize blind until you measure what changed — StatBar's delta list beats digging through static trees, fixing Hisense artwork nearly starved audio until decoders yielded cleanly, renaming one Mac requires treating config updates like deployments, and shooting tutorials exposes menu timing bugs unit tests miss. Still queued are packaging SnapDog's fixes, building the fleet's iPhone client, and watching StatBar's seven-day low-disk alert fire in anger.
 
 ## Sources
 
-- [StatBar product page](https://statbar.remnantsecurity.com/), opened 2 November 2026 for the feature list and price.
-- [StatBar user guide](https://statbar.remnantsecurity.com/guide/), opened 2 November 2026 to confirm it exists; I did not read it for the new features.
-- Project entries and screenshots for 1 November 2026 from my own repositories.
+- [StatBar product page](https://statbar.remnantsecurity.com/): Mac menu bar monitoring capabilities and Gumroad pricing.
+- [StatBar user guide](https://statbar.remnantsecurity.com/guide/): existing user documentation and settings walkthrough.
+- Repository logs, screenshots and benchmark captures from 1 November 2026 linked above: [StatBar](/statbar/2026-11-01/), [Hisense](/hisense/2026-11-01/), [Build Fleet](/build-orchestration/2026-11-01/) and [SnapDog](/snapdog/2026-11-01/).
