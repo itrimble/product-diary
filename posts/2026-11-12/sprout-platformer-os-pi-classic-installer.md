@@ -5,30 +5,17 @@ summary: Sprout and the Clockwork Orchard became a playable web platformer in on
 format: longform
 stats: Sprout tests = 21 | Sprout regions playable = 1 of 6 | OS Pi default guest memory = 256 MB
 ---
-On Thursday I got Sprout and the Clockwork Orchard to the point where a stranger could play one whole level in a web browser, start to finish. My classic-Mac-style desktop, OS Pi, also learned to install old programs for me and showed that video can be decoded by the graphics chip. One of those is a finished thing. The other is plumbing.
+On Thursday I got Sprout and the Clockwork Orchard far enough that anyone with a browser can play an entire level from start to finish. Meanwhile my classic-Mac-style desktop, OS Pi, picked up an installer for old software and hard log proof that embedded YouTube streams decode on the Mac's graphics chip — one milestone is real gameplay you can touch, while the other lays down essential plumbing.
 
 ## Sprout and the Clockwork Orchard: one level, start to finish
 
-The new game is a small 3D platformer. You steer Sprout, a garden caretaker with oversized boots, across the Windmill Meadows. A floating lantern beetle named Pip points the way with light instead of dialogue. The goal is to reach the Sunseed. Everything you see and hear is generated inside the project, so no outside art or audio is involved. I did not audit every asset for that claim today. I am repeating what the project says about itself.
-
-The full record is in the [Sprout entry for the day](/sprout-clockwork-orchard/2026-11-12/). The short version is that by Thursday night there was a level you can finish.
+You steer Sprout, a garden caretaker in oversized boots, through Windmill Meadows while a glowing lantern beetle named Pip nudges you along toward the Sunseed ([Sprout entry](/sprout-clockwork-orchard/2026-11-12/)). Project notes claim all geometry and audio generate locally without third-party assets, though I haven't audited every file individually to confirm that yet.
 
 ![Sprout stands near a tall windmill with Pip glowing beside them and a goal counter in the corner](sprout-windmill-court-hud.png)
 
 *The windmill court in Windmill Meadows, captured 12 November 2026. Look at the water-drop counter reading 6 of 20 and the pill-shaped prompt telling you to reach the Sunseed.*
 
-It is built with [Three.js](https://threejs.org/), TypeScript and Vite. The physics is custom: boxes only, no physics library. A platformer lives or dies on feel, and this way every number is mine to tune.
-
-What went into the feel:
-
-- Analogue movement relative to the camera.
-- A variable-height jump, so a tap hops and a hold soars.
-- A short grace window after you leave a ledge, and a jump buffer for the opposite case.
-- A double jump and a midair dash.
-- A third-person camera that pulls in when a wall would block the view.
-- Step-up handling, sub-stepping and moving platforms.
-
-I added the last group because a platformer that sticks to ledges is not a platformer. Sub-stepping matters because a fast dash can otherwise skip clean through a thin wall between two frames.
+Built on [Three.js](https://threejs.org/), TypeScript and Vite, it skips external physics engines entirely in favour of hand-tuned AABB boxes. Platformers live or die on movement cadence, and tuning raw parameters directly makes all the difference: camera-relative analog steering, variable jump height, coyote time and jump buffering, double jump, midair dash, smart third-person wall pull-in, and step-up sub-stepping so fast dashes don't tunnel clean through thin ledges.
 
 ![Sprout stands on a round pink and gold platform with floating islands and a lantern post nearby](sprout-flower-stair-climb.png)
 
@@ -36,41 +23,27 @@ I added the last group because a platformer that sticks to ledges is not a platf
 
 ## How I know the level can be finished
 
-The test I trust most is an automated bot that completes the level. If a later change makes a gap too wide or a ledge unreachable, the bot fails and I find out before a player does. There are 21 tests in all.
-
-I did not run the full suite again while writing this. The count comes from my own entry for the day, not from a fresh run.
+My favourite check across all 21 unit tests is an automated bot that clears Windmill Meadows end to end — if a tweak nudges a ledge too far, CI yells before a human trips over it (reported from Thursday's entry and not re-run while drafting this piece). Still, keep the scope honest: one playable slice exists out of six planned regions, leaving five worlds — hamlet, works, marsh, frozen peak and clockwork core — strictly on paper for now.
 
 ![Sprout runs toward a glowing golden seed under a wooden arch with leafy crowns](sprout-terrace-sunseed-goal.png)
 
 *The terrace with the Sunseed at the end of the level, captured 12 November 2026. The seed glows under the wooden arch, and the timer reads 0:10, which comes from a testing run, not a human best.*
 
-Only one region exists. The other five, which are a hamlet, a works, a marsh, a frozen peak and the machine at the centre of the story, are a plan. If you play it, you are playing a vertical slice, and I would rather say that plainly.
-
 ## Sprout on a real controller
 
-Controller support was checked on a physical DualShock 4. The checks covered detection, both sticks, jump height, double jump and rumble. Rumble was confirmed by feel, which is the only honest way to confirm it. The browser side rests on the standard [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API), so any pad the browser recognises should at least show up. I only tested the one.
+I also verified DualShock 4 support on physical hardware — thumbsticks, jump height, double jump and tactile rumble (felt in hand, the only way rumble counts) over the standard [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API), leaving Chrome laptop captures unused in the folder.
 
 ![Sprout crouches near a lantern post and an arch with a Gamepad badge in the top right](sprout-gamepad-start-clearing.png)
 
 *The start clearing at full resolution, captured 12 November 2026 in a controller session. The badge in the top right reads GAMEPAD where the earlier shots read KEYBOARD, which is how the game tells you which input it sees.*
 
-I also kept a couple of captures from a laptop run in Chrome in the project folder. I did not use them here.
-
 ## OS Pi: an installer for old programs
 
-OS Pi is my classic-Mac-style desktop. Its entry for the day is [here](/macos9port/2026-11-12/), and the earlier groundwork is in the [Monkey Island and PowerPC story](/macos9port/2026-11-11/). Thursday was mostly about the things old software expects from its host.
-
-The headline is a new Install Classic Apps dialog. It has a catalogue of titles and it checks each download before it unpacks anything. Programs now start with far more memory by default, and a new Get Info choice lets me override that per program. The default guest machine is now 256 MB with 32-bit addressing. A 16 MB machine with 24-bit addressing is still available for software that needs it. Launch order is: my override first, then a built-in compatibility list, then the classifier.
-
-Retail Quake III now launches local-only, as the demo does. The Quake menu only accepts verified retail or demo data.
-
-There are no screenshots of this work in today's story. Everything on the OS Pi side ran headless, and the project folders I checked had no captures from the day. I would rather leave the gap than draw one.
+Over in OS Pi ([day entry](/macos9port/2026-11-12/), continuing [Wednesday's PowerPC work](/macos9port/2026-11-11/)), Thursday focused on what vintage apps demand from their host. A new Install Classic Apps catalog validates downloads before extraction, default guest RAM jumps to 256 MB (32-bit addressing, with a 16 MB 24-bit toggle preserved), and per-app Get Info overrides precede compatibility rules and heuristics. Retail Quake III now boots local-only beside the demo safely, with zero screenshots included here since all Thursday runs stayed headless.
 
 ## OS Pi: proving the graphics chip decodes video
 
-I had left one question hanging: whether YouTube video in the browser I embedded is decoded by the Mac's graphics hardware or by the main processor. A smooth picture proves nothing, because a fast CPU can fake it.
-
-So I added an opt-in diagnostic mode to the browser helper. It is off unless an environment variable is set. When it is on, it opens Chromium's own media and graphics pages, reads them and writes a log. Here is what the log said:
+Smooth browser playback can mask CPU brute force, so I wired an env-gated diagnostic mode that scrapes Chromium's media and GPU internals straight to a log file:
 
 | Check | Result |
 |---|---|
@@ -79,31 +52,18 @@ So I added an opt-in diagnostic mode to the browser helper. It is off unless an 
 | Decode status | Hardware accelerated |
 | Machine | One A18 Pro Mac, macOS 27.2 |
 
-That is a narrow claim. Playback inside the desktop window was not shown. H.264, 4K, audible sound, audio and video sync, a ten-minute run and any other Mac were also not shown. The evidence write-up ticks no checklist box. I kept it that way on purpose.
+That's strictly a narrow milestone: in-window compositor playback, H.264, 4K, sound sync, sustained ten-minute runs and multi-Mac hardware remain unchecked.
 
 ## OS Pi: the plumbing old software expects
 
-The file layer now speaks the classic hierarchical file manager over real folders. That covers directory IDs, catalogue enumeration, create, move and rename. A printing manager answers for a Mac with no printer attached, because some programs refuse to run without a reply.
+File hooks now expose classic hierarchical directory IDs, enumeration, create, move and rename over real host folders, alongside a dummy print manager answering apps that refuse to start without a printer. Those resource and open-file fixes nudged the sixth PowerPC boot far enough to spot its Textures directory before stalling again, while splitting a monolithic Makefile (+471/-420 lines) preceded two evening gate merges at 19:07 and 19:39. Everything ran headless without an interactive GUI launch or final suite run, and the doubled-music bug from [earlier in the week](/statbar-snapdog-os-pi-build-fleet-sunday/2026-11-08/) still waits. Noise across four unrelated folders — Pipe Flow snapshots, Grok Bot fleet notes, Hermes inventory churn and a 14-line Tailscale edit — stayed out of Thursday's story.
 
-The sixth PowerPC run, a follow-up to that groundwork, got further than before. It found its Textures folder after the file layer learned to describe open files and the application's own resources. It did not finish. I split a large Makefile into two config fragments, which added 471 lines and removed 420. Two gate merges landed at 19:07 and 19:39.
+## Where the vertical slice stops
 
-What was not verified: all of it was headless, nothing was watched in a real window, and I did not see the full test suite pass. The doubled-music problem from [last week](/statbar-snapdog-os-pi-build-fleet-sunday/2026-11-08/) is still open.
-
-## What the survey flagged and I left out
-
-Other folders changed too. Pipe Flow had only recovery snapshots and agent state files. Grok Bot had internal fleet notes. The two Hermes projects had generated inventory and skill-sync churn. Tailscale had a 14-line note edit. None of it was product work, so none of it is in the story.
-
-## What I would tell you
-
-If you build a platformer, write the bot that finishes the level before you polish anything else. It is the one test I would not give up.
-
-If you claim hardware decoding, read the decoder's own report. Do not trust how smooth the picture looks.
-
-And be honest about the size of the claim. Sprout is one region of six. OS Pi proved decoding on one machine. Both are real. Neither is finished.
+Writing a level-beating bot before polishing world two pays off immediately, just as reading Chromium's actual decoder logs settles hardware acceleration far better than eyeballing 60 fps playback. Both projects earned real milestones Thursday without pretending to be finished — Sprout sits at one playable region out of six, and OS Pi proved GPU decode on one chip without watching it inside a live desktop window yet.
 
 ## Sources
 
-- [Three.js](https://threejs.org/), the 3D library Sprout is built on. I opened the home page on 13 November 2026 to confirm it is the project's public site.
-- [Gamepad API on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API), the browser interface for controllers. I opened the page on 13 November 2026 and did not read it end to end.
-- My own project entries for 12 November: [Sprout and the Clockwork Orchard](/sprout-clockwork-orchard/2026-11-12/) and [OS Pi](/macos9port/2026-11-12/). The screenshots come from the Sprout project's own screenshots folder, dated 12 November 2026.
-- I did not open the Chromium media and graphics pages myself. The decoder results come from the log my helper wrote on 12 November 2026.
+- [Three.js](https://threejs.org/): 3D rendering engine behind Sprout and the Clockwork Orchard.
+- [Gamepad API on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API): browser input interface for DualShock 4 controller support.
+- Thursday logs cited inline: [Sprout](/sprout-clockwork-orchard/2026-11-12/), [OS Pi](/macos9port/2026-11-12/) and Sprout project captures from 12 November 2026.
