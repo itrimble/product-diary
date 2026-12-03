@@ -8,20 +8,23 @@ This playbook implements our X growth workflow around two primary technical lane
 
 ## 1. Credentials & Local Setup
 
-### Option A: Official X API v2 (OAuth 1.0a — recommended for automated posting)
-Create `~/.config/product-diary/x-env` with strict permissions (`chmod 600`):
+### Option A: Official X API v2 (OAuth 2.0 User Context — required for Dec 1, 2026+ apps)
+For apps created on or after December 1, 2026, X Developer Console uses **OAuth 2.0 keys** (Client ID, Client Secret, Access Token, Refresh Token). Create `~/.config/product-diary/x-env` with strict permissions (`chmod 600`):
 
 ```sh
 mkdir -p ~/.config/product-diary && chmod 700 ~/.config/product-diary
 cat <<'EOF' > ~/.config/product-diary/x-env
-X_API_KEY=your_consumer_key
-X_API_SECRET=your_consumer_secret
-X_ACCESS_TOKEN=your_access_token
-X_ACCESS_TOKEN_SECRET=your_access_token_secret
+X_CLIENT_ID=your_oauth2_client_id
+X_CLIENT_SECRET=your_oauth2_client_secret
+X_OAUTH2_ACCESS_TOKEN=your_user_access_token
+X_OAUTH2_REFRESH_TOKEN=your_refresh_token
 X_HANDLE=your_x_handle
 EOF
 chmod 600 ~/.config/product-diary/x-env
+node bin/x-publish.mjs --verify-auth
 ```
+
+Because X rotates refresh tokens whenever an OAuth 2.0 access token is refreshed, `bin/x-publish.mjs` atomically writes the updated `X_OAUTH2_ACCESS_TOKEN`, `X_OAUTH2_REFRESH_TOKEN`, and `X_OAUTH2_EXPIRES_AT` back into `x-env` at mode `600`. *(Legacy apps created before December 1, 2026 can still use OAuth 1.0a keys `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`.)*
 
 `bin/x-publish.mjs` refuses to read `x-env` if its file mode is looser than `600`.
 

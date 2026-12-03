@@ -134,6 +134,43 @@ export function buildOAuth1Header({ method, url, params = {}, creds }) {
   return `OAuth ${headerBody}`;
 }
 
+/** Persist updated key/value pairs into a mode-600 env file atomically, preserving untouched keys. */
+export function saveXEnvUpdates(envPath = DEFAULT_X_ENV_PATH, updates = {}) {
+  const dir = path.dirname(envPath);
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const existingLines = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8').split(/\r?\n/) : [];
+  const remaining = { ...updates };
+  const output = [];
+
+  for (const line of existingLines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) {
+      if (line !== '') output.push(line);
+      continue;
+    }
+    const key = trimmed.slice(0, trimmed.indexOf('=')).trim();
+    if (Object.prototype.hasOwnProperty.call(remaining, key)) {
+      if (remaining[key] !== undefined && remaining[key] !== null) {
+        output.push(`${key}=${remaining[key]}`);
+      }
+      delete remaining[key];
+    } else {
+      output.push(line);
+    }
+  }
+
+  for (const [key, val] of Object.entries(remaining)) {
+    if (val !== undefined && val !== null) {
+      output.push(`${key}=${val}`);
+    }
+  }
+
+  const tmpPath = `${envPath}.tmp-${process.pid}`;
+  fs.writeFileSync(tmpPath, `${output.join('\n')}\n`, { mode: 0o600 });
+  fs.chmodSync(tmpPath, 0o600);
+  fs.renameSync(tmpPath, envPath);
+}
+
 /** Load X API credentials from a mode-600 env file, refusing looser permissions. */
 export function loadXEnv(envPath = DEFAULT_X_ENV_PATH) {
   if (!fs.existsSync(envPath)) {
@@ -158,17 +195,119 @@ export function loadXEnv(envPath = DEFAULT_X_ENV_PATH) {
     }
     values[key] = val;
   }
+
+  const hasOAuth2 =
+    Boolean(values.X_OAUTH2_ACCESS_TOKEN) || Boolean(values.X_OAUTH2_REFRESH_TOKEN && values.X_CLIENT_ID);
+  if (hasOAuth2) {
+    if (values.X_OAUTH2_REFRESH_TOKEN && !values.X_CLIENT_ID) {
+      throw new Error(`${envPath} has X_OAUTH2_REFRESH_TOKEN without X_CLIENT_ID`);
+    }
+    return {
+      authType: 'oauth2',
+      clientId: values.X_CLIENT_ID || '',
+      clientSecret: values.X_CLIENT_SECRET || '',
+      oauth2AccessToken: values.X_OAUTH2_ACCESS_TOKEN || '',
+      oauth2RefreshToken: values.X_OAUTH2_REFRESH_TOKEN || '',
+      oauth2ExpiresAt: values.X_OAUTH2_EXPIRES_AT || '',
+      handle: values.X_HANDLE || '',
+      envPath,
+    };
+  }
+
   const creds = {
+    authType: 'oauth1',
     apiKey: values.X_API_KEY || '',
     apiSecret: values.X_API_SECRET || '',
     accessToken: values.X_ACCESS_TOKEN || '',
     accessTokenSecret: values.X_ACCESS_TOKEN_SECRET || '',
     handle: values.X_HANDLE || '',
+    envPath,
   };
   if (!creds.apiKey || !creds.apiSecret || !creds.accessToken || !creds.accessTokenSecret) {
-    throw new Error(`${envPath} is missing one or more X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_TOKEN_SECRET values`);
+    throw new Error(
+      `${envPath} is missing complete OAuth 2.0 (X_CLIENT_ID, X_CLIENT_SECRET, X_OAUTH2_ACCESS_TOKEN, X_OAUTH2_REFRESH_TOKEN) or legacy OAuth 1.0a (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET) credentials`,
+    );
   }
   return creds;
+}
+
+/** Refresh an OAuth 2.0 User Context token and persist rotated tokens immediately. */
+export async function refreshOAuth2Token(creds, options = {}) {
+  const fetchFn = options.fetchFn || globalThis.fetch;
+  if (!creds?.oauth2RefreshToken) {
+    throw new Error('Cannot refresh OAuth 2.0 token without X_OAUTH2_REFRESH_TOKEN');
+  }
+  if (!creds?.clientId) {
+    throw new Error('Cannot refresh OAuth 2.0 token without X_CLIENT_ID');
+  }
+
+  const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+  const body = new URLSearchParams({
+    grant_type: 'refresh_token',
+    refresh_token: creds.oauth2RefreshToken,
+  });
+  if (creds.clientSecret) {
+    const basic = Buffer.from(`${creds.clientId}:${creds.clientSecret}`).toString('base64');
+    headers.Authorization = `Basic ${basic}`;
+  } else {
+    body.set('client_id', creds.clientId);
+  }
+
+  const res = await fetchFn('https://api.x.com/2/oauth2/token', {
+    method: 'POST',
+    headers,
+    body,
+  });
+  if (!res.ok) {
+    throw new Error(`X OAuth 2.0 token refresh failed (${res.status}): ${await res.text()}`);
+  }
+  const data = await res.json();
+  if (!data?.access_token) {
+    throw new Error('X OAuth 2.0 token refresh response did not include access_token');
+  }
+
+  const expiresInSec = Number(data.expires_in) || 7200;
+  const oauth2ExpiresAt = new Date(Date.now() + Math.max(60, expiresInSec - 60) * 1000).toISOString();
+  creds.oauth2AccessToken = data.access_token;
+  if (data.refresh_token) {
+    creds.oauth2RefreshToken = data.refresh_token;
+  }
+  creds.oauth2ExpiresAt = oauth2ExpiresAt;
+
+  const targetEnvPath = options.envPath || creds.envPath;
+  if (targetEnvPath) {
+    saveXEnvUpdates(targetEnvPath, {
+      X_OAUTH2_ACCESS_TOKEN: creds.oauth2AccessToken,
+      ...(data.refresh_token ? { X_OAUTH2_REFRESH_TOKEN: data.refresh_token } : {}),
+      X_OAUTH2_EXPIRES_AT: oauth2ExpiresAt,
+    });
+  }
+
+  return creds;
+}
+
+async function oauth2Fetch(url, init = {}, creds, options = {}) {
+  const fetchFn = options.fetchFn || globalThis.fetch;
+  const expiresMs = creds.oauth2ExpiresAt ? Date.parse(creds.oauth2ExpiresAt) : NaN;
+  const isExpired = Number.isFinite(expiresMs) && Date.now() >= expiresMs;
+  if ((!creds.oauth2AccessToken || isExpired) && creds.oauth2RefreshToken) {
+    await refreshOAuth2Token(creds, options);
+  }
+
+  const withBearer = () => ({
+    ...init,
+    headers: {
+      ...(init.headers || {}),
+      Authorization: `Bearer ${creds.oauth2AccessToken}`,
+    },
+  });
+
+  let res = await fetchFn(url, withBearer());
+  if (res.status === 401 && creds.oauth2RefreshToken) {
+    await refreshOAuth2Token(creds, options);
+    res = await fetchFn(url, withBearer());
+  }
+  return res;
 }
 
 /** Compute deterministic SHA-256 content hash for duplicate prevention. */
@@ -665,7 +804,105 @@ async function uploadMediaToXApi(absPath, altText, creds, fetchFn = globalThis.f
   return mediaId;
 }
 
-async function postSingleTweetApi(text, mediaIds, replyToId, creds, fetchFn = globalThis.fetch) {
+async function uploadMediaToXApiV2(absPath, altText, creds, options = {}) {
+  const bytes = fs.readFileSync(absPath);
+  const ext = path.extname(absPath).toLowerCase();
+  const mime = resolveMimeType(absPath);
+  const mediaCategory = ext === '.mp4' ? 'tweet_video' : ext === '.gif' ? 'tweet_gif' : 'tweet_image';
+
+  const initRes = await oauth2Fetch(
+    'https://api.x.com/2/media/upload/initialize',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        media_type: mime,
+        total_bytes: bytes.length,
+        media_category: mediaCategory,
+      }),
+    },
+    creds,
+    options,
+  );
+  if (!initRes.ok) {
+    throw new Error(`X v2 media initialize failed (${initRes.status}): ${await initRes.text()}`);
+  }
+  const initData = await initRes.json();
+  const mediaId = initData?.data?.id || initData?.media_id_string || initData?.id;
+  if (!mediaId) {
+    throw new Error(`X v2 media initialize returned no media ID: ${JSON.stringify(initData)}`);
+  }
+
+  const chunkSize = 2 * 1024 * 1024;
+  let segmentIndex = 0;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    const chunk = bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
+    const form = new FormData();
+    form.append('segment_index', String(segmentIndex));
+    form.append('media', new Blob([chunk], { type: mime }), path.basename(absPath));
+    const appendRes = await oauth2Fetch(
+      `https://api.x.com/2/media/upload/${encodeURIComponent(mediaId)}/append`,
+      { method: 'POST', body: form },
+      creds,
+      options,
+    );
+    if (!appendRes.ok) {
+      throw new Error(`X v2 media append failed on segment ${segmentIndex} (${appendRes.status}): ${await appendRes.text()}`);
+    }
+    segmentIndex += 1;
+  }
+
+  const finRes = await oauth2Fetch(
+    `https://api.x.com/2/media/upload/${encodeURIComponent(mediaId)}/finalize`,
+    { method: 'POST' },
+    creds,
+    options,
+  );
+  if (!finRes.ok) {
+    throw new Error(`X v2 media finalize failed (${finRes.status}): ${await finRes.text()}`);
+  }
+  let finData = await finRes.json();
+  let procInfo = finData?.data?.processing_info || finData?.processing_info;
+  while (procInfo && ['pending', 'in_progress'].includes(procInfo.state)) {
+    const waitSec = Math.min(procInfo.check_after_secs || 2, 10);
+    await new Promise((r) => setTimeout(r, waitSec * 1000));
+    const statusRes = await oauth2Fetch(
+      `https://api.x.com/2/media/upload?command=STATUS&media_id=${encodeURIComponent(mediaId)}`,
+      { method: 'GET' },
+      creds,
+      options,
+    );
+    if (!statusRes.ok) {
+      throw new Error(`X v2 media status check failed (${statusRes.status})`);
+    }
+    finData = await statusRes.json();
+    procInfo = finData?.data?.processing_info || finData?.processing_info;
+    if (procInfo?.state === 'failed') {
+      throw new Error(`X v2 media processing failed: ${JSON.stringify(procInfo.error)}`);
+    }
+  }
+
+  if (altText) {
+    const metaRes = await oauth2Fetch(
+      'https://api.x.com/2/media/metadata',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ media_id: String(mediaId), alt_text: { text: altText } }),
+      },
+      creds,
+      options,
+    );
+    if (!metaRes.ok) {
+      throw new Error(`X v2 media metadata failed (${metaRes.status}): ${await metaRes.text()}`);
+    }
+  }
+
+  return String(mediaId);
+}
+
+async function postSingleTweetApi(text, mediaIds, replyToId, creds, options = {}) {
+  const fetchFn = options.fetchFn || globalThis.fetch;
   const url = 'https://api.x.com/2/tweets';
   const payload = { text };
   if (mediaIds && mediaIds.length > 0) {
@@ -674,14 +911,27 @@ async function postSingleTweetApi(text, mediaIds, replyToId, creds, fetchFn = gl
   if (replyToId) {
     payload.reply = { in_reply_to_tweet_id: replyToId };
   }
-  const res = await fetchFn(url, {
-    method: 'POST',
-    headers: {
-      Authorization: buildOAuth1Header({ method: 'POST', url, params: {}, creds }),
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
+  const authType = creds.authType || 'oauth1';
+  const res =
+    authType === 'oauth2'
+      ? await oauth2Fetch(
+          url,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          },
+          creds,
+          options,
+        )
+      : await fetchFn(url, {
+          method: 'POST',
+          headers: {
+            Authorization: buildOAuth1Header({ method: 'POST', url, params: {}, creds }),
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
   if (!res.ok) {
     throw new Error(`X POST /2/tweets failed (${res.status}): ${await res.text()}`);
   }
@@ -691,6 +941,35 @@ async function postSingleTweetApi(text, mediaIds, replyToId, creds, fetchFn = gl
     throw new Error(`X POST /2/tweets returned unexpected payload: ${JSON.stringify(data)}`);
   }
   return id;
+}
+
+/** Verify API credentials read-only via GET /2/users/me without posting. */
+export async function verifyAuth(options = {}) {
+  const envPath = options.envPath || DEFAULT_X_ENV_PATH;
+  const creds = options.creds || loadXEnv(envPath);
+  if (!creds) {
+    return { ok: false, error: `No credentials file found at ${envPath}` };
+  }
+  const authType = creds.authType || 'oauth1';
+  const fetchFn = options.fetchFn || globalThis.fetch;
+  const url = 'https://api.x.com/2/users/me';
+  const res =
+    authType === 'oauth2'
+      ? await oauth2Fetch(url, { method: 'GET' }, creds, { ...options, envPath, fetchFn })
+      : await fetchFn(url, {
+          method: 'GET',
+          headers: { Authorization: buildOAuth1Header({ method: 'GET', url, params: {}, creds }) },
+        });
+  if (!res.ok) {
+    return {
+      ok: false,
+      authType,
+      status: res.status,
+      error: `X GET /2/users/me failed (${res.status}): ${await res.text()}`,
+    };
+  }
+  const data = await res.json();
+  return { ok: true, authType, user: data?.data || data };
 }
 
 function parseBirdTweetId(output) {
@@ -780,21 +1059,27 @@ export async function publishDraft(draft, options = {}) {
   let result;
   if (selectedTransport === 'api') {
     const fetchFn = options.fetchFn || globalThis.fetch;
+    const authType = creds.authType || 'oauth1';
+    const apiOpts = { ...options, fetchFn };
     const tweetIds = [];
     let prevId = null;
     for (const post of draft.posts) {
       const mediaIds = [];
       for (const m of post.media || []) {
         const absPath = path.isAbsolute(m.path) ? m.path : path.resolve(baseDir, m.path);
-        mediaIds.push(await uploadMediaToXApi(absPath, m.alt, creds, fetchFn));
+        const mediaId =
+          authType === 'oauth2'
+            ? await uploadMediaToXApiV2(absPath, m.alt, creds, apiOpts)
+            : await uploadMediaToXApi(absPath, m.alt, creds, fetchFn);
+        mediaIds.push(mediaId);
       }
-      const id = await postSingleTweetApi(post.text, mediaIds, prevId, creds, fetchFn);
+      const id = await postSingleTweetApi(post.text, mediaIds, prevId, creds, apiOpts);
       tweetIds.push(id);
       prevId = id;
     }
     let linkReplyTweetId = null;
     if (linkReplyText && prevId) {
-      linkReplyTweetId = await postSingleTweetApi(linkReplyText, [], prevId, creds, fetchFn);
+      linkReplyTweetId = await postSingleTweetApi(linkReplyText, [], prevId, creds, apiOpts);
     }
     result = { transport: 'api', tweetIds, linkReplyTweetId };
   } else {
@@ -822,6 +1107,7 @@ function parseCliArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const tok = argv[i];
     if (tok === '--dry-run') args.dryRun = true;
+    else if (tok === '--verify-auth') args.verifyAuth = true;
     else if (tok === '--skip-url-check') args.skipUrlCheck = true;
     else if (tok === '--allow-duplicate') args.allowDuplicate = true;
     else if (tok === '--pack') args.pack = argv[++i];
@@ -835,9 +1121,19 @@ function parseCliArgs(argv) {
 
 async function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
+  if (args.verifyAuth) {
+    const check = await verifyAuth();
+    if (!check.ok) {
+      console.error(`AUTH FAIL (${check.authType || 'unknown'}): ${check.error}`);
+      process.exit(1);
+    }
+    const u = check.user || {};
+    console.log(`AUTH OK (${check.authType}) @${u.username || 'unknown'} (id=${u.id || 'unknown'})`);
+    process.exit(0);
+  }
   if (args.help || (args._.length === 0 && !args.pack)) {
     console.log(
-      'Usage: node bin/x-publish.mjs [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
+      'Usage: node bin/x-publish.mjs [--verify-auth] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
     );
     process.exit(0);
   }

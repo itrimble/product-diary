@@ -9,7 +9,10 @@ import {
   loadXEnv,
   publishDraft,
   recordPublished,
+  refreshOAuth2Token,
+  saveXEnvUpdates,
   validateXDraft,
+  verifyAuth,
 } from '../bin/x-publish.mjs';
 import { addToQueue, listQueue, runQueue, setQueueItemStatus } from '../bin/x-queue.mjs';
 import { dedupeNewReplies, loadBlogSnippets, scoreTweet } from '../bin/x-radar.mjs';
@@ -367,4 +370,184 @@ test('docs/x-week1-pack.json passes all offline validation gates', async () => {
     assert.ok(!seenHashes.has(res.hash), `Duplicate hash inside Week 1 pack for ${item.id}`);
     seenHashes.add(res.hash);
   }
+});
+
+test('loadXEnv and refreshOAuth2Token enforce mode-600 and atomically rotate tokens', async () => {
+  const dir = makeTempDir();
+  const envPath = path.join(dir, 'x-env');
+  fs.writeFileSync(
+    envPath,
+    [
+      'X_HANDLE=itrimble',
+      'X_CLIENT_ID=cid123',
+      'X_CLIENT_SECRET=csec456',
+      'X_OAUTH2_ACCESS_TOKEN=acc_old',
+      'X_OAUTH2_REFRESH_TOKEN=ref_old',
+      '',
+    ].join('\n'),
+    { mode: 0o644 },
+  );
+  fs.chmodSync(envPath, 0o644);
+  assert.throws(() => loadXEnv(envPath), /expected 600/);
+
+  fs.chmodSync(envPath, 0o600);
+  const creds = loadXEnv(envPath);
+  assert.equal(creds.authType, 'oauth2');
+  assert.equal(creds.clientId, 'cid123');
+  assert.equal(creds.oauth2AccessToken, 'acc_old');
+  assert.equal(creds.oauth2RefreshToken, 'ref_old');
+
+  let tokenRequest = null;
+  await refreshOAuth2Token(creds, {
+    fetchFn: async (url, init) => {
+      tokenRequest = { url, init };
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          access_token: 'acc_new',
+          refresh_token: 'ref_new',
+          expires_in: 7200,
+        }),
+      };
+    },
+  });
+
+  assert.equal(tokenRequest.url, 'https://api.x.com/2/oauth2/token');
+  assert.match(tokenRequest.init.headers.Authorization, /^Basic /);
+  assert.equal(fs.statSync(envPath).mode & 0o777, 0o600);
+
+  const reloaded = loadXEnv(envPath);
+  assert.equal(reloaded.handle, 'itrimble');
+  assert.equal(reloaded.clientId, 'cid123');
+  assert.equal(reloaded.clientSecret, 'csec456');
+  assert.equal(reloaded.oauth2AccessToken, 'acc_new');
+  assert.equal(reloaded.oauth2RefreshToken, 'ref_new');
+  assert.ok(reloaded.oauth2ExpiresAt);
+
+  saveXEnvUpdates(envPath, { X_OAUTH2_ACCESS_TOKEN: 'acc_manual' });
+  assert.equal(loadXEnv(envPath).oauth2AccessToken, 'acc_manual');
+  assert.equal(loadXEnv(envPath).handle, 'itrimble');
+});
+
+test('publishDraft OAuth 2.0 flow runs v2 chunked media upload, retries once on 401 refresh, and chains tweets', async () => {
+  const dir = makeTempDir();
+  const envPath = path.join(dir, 'x-env');
+  const ledgerPath = path.join(dir, 'x-ledger.json');
+  fs.writeFileSync(
+    envPath,
+    [
+      'X_HANDLE=itrimble',
+      'X_CLIENT_ID=cid123',
+      'X_CLIENT_SECRET=csec456',
+      'X_OAUTH2_ACCESS_TOKEN=expired_token',
+      'X_OAUTH2_REFRESH_TOKEN=ref_1',
+      '',
+    ].join('\n'),
+    { mode: 0o600 },
+  );
+  const creds = loadXEnv(envPath);
+
+  const calls = [];
+  let refreshedOnce = false;
+  const mockFetch = async (url, init = {}) => {
+    calls.push({ url, method: init.method || 'GET', auth: init.headers?.Authorization, body: init.body });
+    if (init.method === 'HEAD') return { status: 200, ok: true };
+    if (url === 'https://api.x.com/2/oauth2/token') {
+      refreshedOnce = true;
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          access_token: 'fresh_token',
+          refresh_token: 'ref_2',
+          expires_in: 7200,
+        }),
+      };
+    }
+    if (url === 'https://api.x.com/2/media/upload/initialize') {
+      if (!refreshedOnce) {
+        return { ok: false, status: 401, text: async () => 'Unauthorized' };
+      }
+      return { ok: true, status: 200, json: async () => ({ data: { id: 'media_v2_1' } }) };
+    }
+    if (url === 'https://api.x.com/2/media/upload/media_v2_1/append') {
+      return { ok: true, status: 204, json: async () => ({}) };
+    }
+    if (url === 'https://api.x.com/2/media/upload/media_v2_1/finalize') {
+      return { ok: true, status: 200, json: async () => ({ data: { id: 'media_v2_1' } }) };
+    }
+    if (url === 'https://api.x.com/2/media/metadata') {
+      return { ok: true, status: 200, json: async () => ({}) };
+    }
+    if (url === 'https://api.x.com/2/tweets') {
+      const tweetIdx = calls.filter((c) => c.url === 'https://api.x.com/2/tweets').length;
+      return { ok: true, status: 201, json: async () => ({ data: { id: `2000${tweetIdx}` } }) };
+    }
+    throw new Error(`Unexpected URL in mockFetch: ${url}`);
+  };
+
+  const result = await publishDraft(
+    {
+      id: 'oauth2-v2-media-test',
+      lane: 'local-ai',
+      blog_url: 'https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
+      link_reply: 'Measurements: https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
+      posts: [
+        {
+          text: 'Pruned vocab boosted 8-session throughput to 164 tok/s on Bosgame.',
+          media: [
+            {
+              path: 'posts/2026-11-30/assets/iommu-ab-results-terminal.png',
+              alt: 'Terminal output showing Strix Halo throughput comparison',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      baseDir: REPO_ROOT,
+      ledgerPath,
+      envPath,
+      transport: 'api',
+      creds,
+      fetchFn: mockFetch,
+    },
+  );
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.tweetIds, ['20001']);
+  assert.equal(result.linkReplyTweetId, '20002');
+  assert.equal(refreshedOnce, true);
+  assert.equal(loadXEnv(envPath).oauth2AccessToken, 'fresh_token');
+  assert.equal(loadXEnv(envPath).oauth2RefreshToken, 'ref_2');
+  const tweetCalls = calls.filter((c) => c.url === 'https://api.x.com/2/tweets');
+  assert.equal(tweetCalls[0].auth, 'Bearer fresh_token');
+  assert.deepEqual(JSON.parse(tweetCalls[0].body).media.media_ids, ['media_v2_1']);
+  assert.equal(JSON.parse(tweetCalls[1].body).reply.in_reply_to_tweet_id, '20001');
+});
+
+test('verifyAuth calls GET /2/users/me with OAuth 2.0 credentials', async () => {
+  const calls = [];
+  const res = await verifyAuth({
+    creds: {
+      authType: 'oauth2',
+      clientId: 'cid123',
+      oauth2AccessToken: 'tok_verify',
+    },
+    fetchFn: async (url, init) => {
+      calls.push({ url, auth: init.headers?.Authorization });
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ data: { id: '42', username: 'itrimble' } }),
+      };
+    },
+  });
+
+  assert.equal(res.ok, true);
+  assert.equal(res.authType, 'oauth2');
+  assert.equal(res.user.username, 'itrimble');
+  assert.equal(calls[0].url, 'https://api.x.com/2/users/me');
+  assert.equal(calls[0].auth, 'Bearer tok_verify');
 });
