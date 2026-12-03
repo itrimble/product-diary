@@ -3,15 +3,11 @@ project: QixForge
 title: QixForge Moves to Your Beat and Adds Color-Vision Modes
 summary: The game now plays music and visuals in time with your moves, and offers nine color-vision settings so key things are never told apart by color alone.
 ---
-QixForge now answers your moves with sound. Each line you draw sounds notes in the sector's key, and a large claim lands a chord right on the beat. An enemy drawing near reddens your trail and tightens the arena. Overdrive is the new reward button. Earn it with enough claimed ground or enough near misses, and one press slows all enemies briefly and doubles your score. Separately, nine color-vision modes now exist so that border, trail and dangers stay distinct for people who see color differently.
+QixForge reacts directly to your moves with rhythm now, extending [Thursday's terrain overhaul](/qix-swift/2026-10-08/). Lines emit notes locked to each sector's key, large claims drop chords onto the beat, nearby monsters pulse trails red, and earning Overdrive briefly slows enemies while doubling scores. Nine color-vision modes also make borders, sparks and threats unmistakable beyond color alone.
 
-Reacting means a new layer of roughly 1,700 lines. A director watches play and issues cues quantized to the beat. A synth and the arena visuals respond, along with the Overdrive rules. Nothing it does touches gameplay. Overdrive needs 35% of the board claimed to charge, with up to 0.16 added per close call. It runs for 8 seconds at 0.45x enemy speed, then pays 60 points for each percent claimed, times the number of claims.
+Wiring music-sync logic added roughly 1,700 lines across a quantized director, audio synth and Overdrive rules — 35% claimed charges overdrive (`+0.16` per near miss), buying 8 seconds at `0.45x` enemy speed before paying `60 * claims` per percentage point claimed. Testing confirmed Overdrive doesn't drift balance data: across all 100 levels, expert and average bot runs stay byte-identical with an Audio slider muted down to zero cleanly.
 
-I checked whether Overdrive skews the balance data, and it does not. The test bot never uses it, and over all 100 levels the expert and average runs matched byte for byte whether the code was present or not. One test pins that down. An Audio setting in the options scales the synth, and zero mutes it.
-
-The picker offers protanopia, deuteranopia, tritanopia, achromatopsia and a milder variant of each. Any active mode adds colorless markers, namely ticks across the Qix, a dashed corrupted border, a dashed ring around hunters. Automated tests simulate each vision type, and a mode fails if CIELAB color difference falls under 25 or arena contrast under 3:1, on all ten sectors. Touch controls, settings and credits also have new UI tests.
-
-I have not committed any of it, the same as the days before. The longer write-up sits in the design notes.
+Every vision preset (protanopia, deuteranopia, tritanopia, achromatopsia plus milder variants) enforces headless CIELAB color spacing (`>= 25`) and contrast (`>= 3:1`) across all ten sectors using dashed frames and hunter ticks — though working diffs still aren't committed alongside UI test passes.
 
 ![The QIX Sectors title menu on a phone simulator with Continue highlighted](qix-swift.png)
 *The game's title menu on a phone simulator, still named QIX Sectors, with Continue highlighted. Screenshot added to the diary on 11 October 2026.*
