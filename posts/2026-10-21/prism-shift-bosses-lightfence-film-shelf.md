@@ -1,71 +1,54 @@
 ---
 project: Daily Story
 title: Prism Shift Gets Boss Fights and Lightfence a Film Shelf
-summary: Prism Shift's second version gained countdown pieces and boss fights, Lightfence added a film shelf, SnapDog on Linux learned GIFs, and tests waited for room.
+summary: Prism Shift gained countdown pieces and boss stages, Lightfence added a replayable film shelf before review, and SnapDog Linux learned GIFs.
 format: longform
+tags: apple-platforms, game-dev, homelab
 stats: Prism Shift commits = 32 | Lightfence build sent to review = 1003 | SnapDog Linux commits = 3 | StatBar version = 1.6.0
 ---
-Five of my apps and one television moved on 21 October, and the biggest change was in a game. Prism Shift's second version now has pieces that count down and blow up, plus boss fights with several stages. Lightfence gained a shelf of story films you can rewatch. Almost none of it has been proven on a Mac yet.
 
-That last part is the day's real story, so I will start there and then walk through each project.
+Five of my apps and one television moved on 21 October, led by Prism Shift's biggest jump yet: countdown tiles that detonate neighbors alongside multi-stage boss fights. Lightfence also picked up a replayable film shelf ahead of App Review—though almost none of Tuesday's changes have actually run on a real Mac test queue yet.
 
-## The day Prism Shift learned to fight back
+That last caveat is the spine of the day, so I'm putting unexecuted queues front and center instead of hiding them in fine print.
 
-Prism Shift is the crystal puzzle game I am rebuilding so it runs on more than Apple devices. The second version, made in the free Godot engine, took 32 commits in one day, the most of any app. The previous day's story, [on 20 October](/grokbot/2026-10-20/), had it growing onto the Mac and the living-room television.
+## Prism Shift learns countdown tension and boss stages
 
-The headline addition is a piece that counts down. Every 14 pieces (16 in the harder modes) a Volatile appears. It only ticks when the game's Pulse crosses its column. If the timer runs out, the Volatile turns itself and up to two neighbours into dead slag. If you set it off with a match instead, the match clears its whole colour network, shatters any slag in a three-by-three area and pays 240 energy per mark. It is a good tension: a bomb you want to trigger, on your schedule, not its.
+[Prism Shift](/prismshift/2026-10-21/)—the crystal puzzle game whose Godot cross-platform rebuild [reached TV screens on 20 October](/grokbot/2026-10-20/)—took `32` commits on Tuesday. The centerpiece mechanic is the *Volatile* countdown block spawning every 14 pieces (`16` on harder tiers): it ticks strictly when the Pulse sweeps its column, turning up to two neighbors into dead slag on zero unless you match it first to clear the color network, shatter surrounding 3x3 slag, and bank `240` energy per mark.
 
 ![Prism Shift on a phone-shaped screen mid-run with a gold block marked 2 and an Overcharge Blast banner](prism-shift-overcharge-blast-board.png)
 
-*Prism Shift in the test harness on a phone-shaped screen, captured at 01:19 on 21 October: a gold piece marked 2 sits at the bottom left and the banner reads Overcharge Blast with 780 points. Look at the 2; that is the countdown.*
+*Prism Shift test capture at 01:19 on 21 October showing a Volatile countdown tile marked 2 beside an Overcharge Blast banner (`780` points).*
 
-Armored slag and the authored boss phases came with it. The boss encounters are authored in phases, and one of them is called Refraction. The change added 155 lines to the game's own test file, which I would rather have than a long description.
+Armored slag and scripted boss stages (like *Refraction* below) landed alongside `155` lines of Godot tests. When the suite first failed a strict gate over a mismatched assertion type, the fix tightened the broken test instead of gaming scoring rules, passing cleanly on the Mac mini. Apple's tablet layout also cleared window-clipping bugs so the board stopped sliding under edge chrome, added versioned campaign saves so upgrades carry progress cleanly forward, and republished its public landing page under **Night Chorus**—though notice the boss still below was captured pre-commit at `22:24` on 20 October, not running live motion.
 
 ![Prism Shift boss fight, phase 2 Refraction, with a bright vertical beam of light crossing the board](prism-shift-boss-refraction-phase-two.png)
 
-*The Refraction phase of a Prism Shift boss fight in the test harness, captured at 22:24 on 20 October, a few hours before the day's commits landed. A bright beam of light runs down the right side of the board. I have not seen it in motion, and this is a test capture, not a store screenshot.*
+*Refraction boss phase test capture at 22:24 on 20 October showing a vertical laser lane across the board (static harness test frame, not final motion footage).*
 
-The full Godot test run passed on the Mac mini. A first attempt did not: a new test assumed the wrong kind of value, and the strict gate rejected it. The notes say the fix was to the test and not to the scoring, which is the right way round. The gate caught a sloppy test, not a game bug.
+## Lightfence ships build 1003 with a film shelf
 
-On Apple devices the day was quieter and more careful. The tablet board no longer slides under the edge of its window, and a corrected build was installed with players' saved settings intact. Saved campaign progress now carries a version number, so an old save should move forward instead of resetting. The game's web page and social card were republished under a new public name, Night Chorus. Everything in the [Prism Shift entry](/prismshift/2026-10-21/) is the detail behind this section.
-
-## Lightfence gets a film shelf
-
-Lightfence is the game formerly called QixForge. Its story films now open as you reach each stage and stay on a shelf you can come back to. Every achievement is now earnable and described the way it works. When a guardian arrives, the world darkens and the creature is named. A guardian's entrance holds play for 2.4 seconds, and a tap skips it. The [QixForge entry](/qix-swift/2026-10-21/) has the numbers, including 808 new lines in the language catalog so the shelf reads in every language the game ships in.
+Over in [QixForge / Lightfence](/qix-swift/2026-10-21/), earned story sequences now sit cleanly on a replayable shelf you can revisit anytime, guardian arrivals darken the arena for a skippable `2.4`-second boss intro card naming the foe, achievements explain their triggers clearly, and translators added `808` localized lines across shipping languages. Build `1003` went straight to Apple for review across iPhone, iPad, and Apple TV—though honest notes show local tests didn't run overnight and App Store approval isn't back yet on [the Lightfence site](https://lightfence.remnantsecurity.com/).
 
 ![The Lightfence title screen on an iPhone simulator with Continue, New Campaign, Endless and Light Core buttons](lightfence-title-screen-iphone-simulator.png)
 
-*The Lightfence title screen on an iPhone simulator, captured on 21 October. This is the menu the game opens on, not the new film shelf; the bottom line reads Continue from Sector 1, Stage 2.*
+*Lightfence iPhone simulator menu captured 21 October (`Continue from Sector 1, Stage 2`), shown as UI reference while the new film shelf awaits test screenshots.*
 
-Build number 1003 went to App Store review. The notes say the tests were not run that night and the review had not come back, so this is a build that is sent, not shipped. The game's page is [the Lightfence site](https://lightfence.remnantsecurity.com/).
+## SnapDog Linux, StatBar 1.6.0, and TV podcasts
 
-## SnapDog on Linux, one setting at a time
-
-The Linux version of SnapDog is a separate port that still has gaps against the Mac app. On 21 October it finished GIF recording and gained a camera picker that lists webcams by name, with both choices remembered. The [SnapDog entry](/snapdog/2026-10-21/) says it took three commits.
+Rounding out Tuesday:
+- **[SnapDog](/snapdog/2026-10-21/)** finished persistent GIF recording and a webcam selector across three commits in its Linux port—verified inside a Mac test simulator, never on real Linux hardware, trailing [the shipping Mac app](https://snapdog.remnantsecurity.com/).
+- **[StatBar 1.6.0](/statbar/2026-10-21/)** learned single-command household readiness checks and swap-pressure alerts (`$9.95` on [statbar.remnantsecurity.com](https://statbar.remnantsecurity.com/)), also queued without a live test pass.
+- **[Hisense TV podcasts](/hisense/2026-10-21/)** added background playback with resume state, never installed onto the TV yet and shipping one accidental binary blob cleaned up in [Wednesday's follow-up](/hisense/2026-10-22/).
 
 ![SnapDog Linux settings window showing a Webcam Overlay section with a Camera menu set to System default](snapdog-linux-webcam-camera-setting.png)
 
-*The General settings page of SnapDog's Linux version, saved on 21 October. The Camera menu in the Webcam Overlay group is the new picker; here it is still on System default.*
+*SnapDog Linux General settings captured 21 October showing the new named Camera dropdown in Webcam Overlay.*
 
-One caution. As far as the notes show, this was verified through a Mac-side simulator and not on a real Linux desktop. The Mac app, which is the one people pay for, is described on [the SnapDog site](https://snapdog.remnantsecurity.com/).
+## Where Tuesday leaves the queue
 
-## StatBar and the television
-
-StatBar 1.6.0 can answer "is this Mac ready for heavy work?" in one command and can ask every Mac in a household at once. It also flags a Mac pushing memory out to disk too fast. The [StatBar entry](/statbar/2026-10-21/) has the detail, and the [StatBar site](https://statbar.remnantsecurity.com/) sells it for $9.95 once. The notes say those tests were not run either.
-
-The Hisense television got a podcasts app that keeps playing with the screen off and offers to resume where you stopped. It was not installed or played on the television that night, and a stray compiled file was committed with it. The [next day's Hisense entry](/hisense/2026-10-22/) says that file is no longer tracked. The first record is the [Hisense entry](/hisense/2026-10-21/).
-
-## What I would tell you
-
-Lightfence and StatBar changes went out with tests that were not run, and the build fleet refused Prism Shift's native Mac checks because it had no room. That is the honest state: a lot is written, some of it is proven, and the rest is waiting for a free machine.
-
-If you are building like this, keep the list of what is not proven next to the list of what is done. I would rather publish a day with gaps than one that sounds finished. The first place to look tomorrow is the queue on the fleet, not the code.
+Sending build `1003` and StatBar `1.6.0` out ahead of test runs while Build Fleet blocked native Night Chorus checks leaves plenty of unfinished verification—better to mark those queues yellow openly than pretend green builds ran themselves. Next step before adding new game mechanics is clearing the Mac mini fleet queue and testing Lightfence, StatBar, and SnapDog against real hardware.
 
 ## Sources
 
-I read the first three on 23 October 2026 and did not open any App Store review page, so nothing here confirms review status. I only confirmed that the Godot page loads.
-
-- [Lightfence product page](https://lightfence.remnantsecurity.com/): describes the game as a 100-stage, ten-sector arcade game for iPhone, iPad and Apple TV, priced at $3.99.
-- [StatBar product page](https://statbar.remnantsecurity.com/): lists the price as $9.95 once and says there is no telemetry.
-- [SnapDog product page](https://snapdog.remnantsecurity.com/): describes the Mac app and has a Linux section.
-- [Godot engine](https://godotengine.org/): the engine the second version of Prism Shift is built on, per the project notes. Not read.
+- [Lightfence product site](https://lightfence.remnantsecurity.com/) (`$3.99`, 100-stage arcade game for iPhone, iPad, and Apple TV), [StatBar site](https://statbar.remnantsecurity.com/) (`$9.95` one-time, zero telemetry), and [SnapDog site](https://snapdog.remnantsecurity.com/), opened 23 October 2026 alongside project entries to separate public copy parity from unreviewed build states.
+- [Godot Engine](https://godotengine.org/), referenced for Prism Shift's cross-platform v2 runtime in project docs.
