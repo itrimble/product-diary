@@ -525,6 +525,11 @@ test('publishDraft OAuth 2.0 flow runs v2 chunked media upload, retries once on 
   assert.equal(refreshedOnce, true);
   assert.equal(loadXEnv(envPath).oauth2AccessToken, 'fresh_token');
   assert.equal(loadXEnv(envPath).oauth2RefreshToken, 'ref_2');
+  const metaCall = calls.find((c) => c.url === 'https://api.x.com/2/media/metadata');
+  assert.deepEqual(JSON.parse(metaCall.body), {
+    id: 'media_v2_1',
+    metadata: { alt_text: { text: 'Terminal output showing Strix Halo throughput comparison' } },
+  });
   const tweetCalls = calls.filter((c) => c.url === 'https://api.x.com/2/tweets');
   assert.equal(tweetCalls[0].auth, 'Bearer fresh_token');
   assert.deepEqual(JSON.parse(tweetCalls[0].body).media.media_ids, ['media_v2_1']);
