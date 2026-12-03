@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Sync the Product Diary editorial sidecar instructions into every installed coding CLI."""
 import argparse
+import os
 from pathlib import Path
+import shutil
 import sys
 
 START = "<!-- product-diary-sidecar:start -->"
@@ -17,6 +19,20 @@ TARGETS = {
     "grok": (".grok", ".grok/rules/product-diary.md"),
     "qwen": (".qwen", ".qwen/QWEN.md"),
 }
+
+SKILL_TARGETS = {
+    "claude": (".claude", ".claude/skills"),
+    "codex": (".codex", ".codex/skills"),
+    "gemini": (".gemini", ".gemini/skills"),
+    "opencode": (".config/opencode", ".config/opencode/skills"),
+    "pi": (".pi/agent", ".pi/agent/skills"),
+    "hermes": (".hermes", ".hermes/skills"),
+    "grok": (".grok", ".grok/skills"),
+    "qwen": (".qwen", ".qwen/skills"),
+    "cursor": (".cursor", ".cursor/skills"),
+}
+
+MANAGED_SKILLS = ("product-diary-blog", "lab-remotion-clips")
 
 BLOCK = f"""{START}
 ## Product Diary Editorial Sidecar (auto-managed by ~/projects/product-diary/bin/sync-editor-rules.py)
@@ -79,6 +95,40 @@ def sync_home(home: Path, dry_run: bool = False) -> list[tuple[str, Path, str]]:
     return results
 
 
+def sync_skills(home: Path, dry_run: bool = False) -> list[tuple[str, Path, str]]:
+    """Symlink canonical ~/.agents/skills entries into every installed coding CLI."""
+    results = []
+    canonical_root = home / ".agents" / "skills"
+    for skill in MANAGED_SKILLS:
+        canonical = canonical_root / skill
+        if not canonical.exists():
+            continue
+        for name, (marker_rel, skills_rel) in SKILL_TARGETS.items():
+            marker = home / marker_rel
+            if not marker.exists():
+                continue
+            dest = home / skills_rel / skill
+            if dest.is_symlink() and dest.exists() and dest.resolve() == canonical.resolve():
+                results.append((f"{name}:{skill}", dest, "unchanged"))
+                continue
+            had_existing = dest.exists() or dest.is_symlink()
+            status = (
+                "would link"
+                if (dry_run and not had_existing)
+                else ("would relink" if dry_run else ("relinked" if had_existing else "linked"))
+            )
+            if not dry_run:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if dest.is_symlink() or dest.is_file():
+                    dest.unlink()
+                elif dest.exists():
+                    shutil.rmtree(dest)
+                rel_target = os.path.relpath(canonical, dest.parent)
+                dest.symlink_to(rel_target)
+            results.append((f"{name}:{skill}", dest, status))
+    return results
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--home", default=str(Path.home()), help="Target home directory")
@@ -87,6 +137,8 @@ def main() -> int:
     home = Path(args.home).expanduser().resolve()
     for name, target, status in sync_home(home, dry_run=args.dry_run):
         print(f"{name:10} {status:24} {target}")
+    for name, target, status in sync_skills(home, dry_run=args.dry_run):
+        print(f"{name:28} {status:16} {target}")
     return 0
 
 
