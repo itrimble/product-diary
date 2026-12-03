@@ -3,8 +3,8 @@ project: StatBar
 title: StatBar's Release Build Stops Hanging on Apple's Check
 summary: Building a release of the app no longer hangs forever waiting on Apple's security check.
 ---
-A release of StatBar can no longer sit silently for days. The last attempt did exactly that: two days of nothing, no message and no error, because the Mac fell asleep partway through the upload to Apple. The release process now gives up after thirty minutes and says so, which means a stuck release shows up the same morning.
+A release build of StatBar can't sit silently wedged for days anymore. The last run did just that — two full days with zero progress or error logs because the Mac slept mid-upload to Apple. Now the release script fails cleanly after thirty minutes if notarization stalls, turning a multi-day mystery into an immediate flag.
 
-Two lines in the release script did it. Apple's notarisation step is where a build is sent off for approval, and the script calls it twice, once for the app zip and once for the disk image. Both calls told the script to wait for Apple's answer, and that wait had no ceiling: the script held until the upload finished or somebody killed it. Both calls now carry a 30-minute timeout next to the wait. It was the disk image upload that stalled.
+Two lines inside the shipping script cured it. Sending a release to Apple runs notarization twice: once for the app archive, once for the disk image. Both waits lacked any ceiling, so a stalled disk-image upload could hang forever until killed manually. Adding explicit 30-minute timeouts puts hard bounds on both steps.
 
-The app itself is untouched. This is the release route for the Gumroad build that arrived on 24 September, and it is the first problem found by actually trying to ship through it, which I take as a decent argument for trying early. The fix was committed just after nine on 28 September.
+StatBar's app code itself didn't change on Monday. This fix protects the Gumroad distribution pipeline shipped on September 24 — the first snag surfaced by running an actual release early, which beats discovering timeouts right before launch day.

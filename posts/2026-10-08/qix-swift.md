@@ -3,13 +3,11 @@ project: QixForge
 title: QixForge Levels Get Hand-Built Obstacles and a Pace Choice
 summary: Every level got hand-built obstacles to claim around, and a slower or faster game pace can now be chosen in the options.
 ---
-QixForge boards are no longer empty. Each stage now has hand-placed solid blocks and walls, and every one of them can still be cleared. The blocks are excluded from your percentage target, so playing around them costs nothing. A new Game Pace option goes with it. Standard is the original speed and Fast makes the game 1.5 times quicker, leaving menus and music at normal speed. Restore Defaults sets it back to Standard and leaves progress alone.
+QixForge stages aren't flat empty rectangles anymore. Following [yesterday's balance tuning](/qix-swift/2026-10-07/), every stage packs hand-placed solid walls and blocks excluded cleanly from your claim target so navigating around them doesn't tax completion math. Options also add a pace setting letting you choose Standard or 1.5x Fast play while keeping menus and music crisp, alongside a button to restore defaults.
 
-To judge the redesign I let a bot play whole campaigns on three seeds. The average-skill bot cleared 282 of 300 on the new terrain, where the old one gave 289. The expert bot moved from 298 to 299. Stages one to ten were perfect at 120 of 120. Eight levels still beat the average bot, 58, 70, 78, 79, 83, 88, 89 and 99, so they are my tuning list. Level 88 got worse in one sample, but its mirror image fared no better, so that sample was thin grounds for flipping it and I left it alone. Four stages, 28, 30, 34 and 39, were reoriented after the numbers said to.
+Sweeping three campaign seeds tested the geometry directly: the average-skill bot cleared 282 of 300 runs (down slightly from 289 on open arenas), while experts crept from 298 to 299 and early stages swept 120 of 120. Eight stubborn boards (`58, 70, 78, 79, 83, 88, 89, 99`) form the tuning queue, four boards (`28, 30, 34, 39`) rotated after weak runs, and level 88 stayed unflipped because thin mirror gains didn't justify changing it.
 
-Fast pace costs clears, as it ought to: 265 of 300 for the average bot, down from 282. On Standard, results line up with the previous build stage by stage. Runs average 44.6 seconds there and 31.4 on Fast.
-
-Underneath, the balance simulator learned about pace by cutting each frame into slices of 1/60 second or less. It also picked up a search for the level 99 hunter count and a command to export music. The territory rules now ignore solid area, and a fixture proves it: claiming a 14 by 12 rectangle around a 4 by 4 block on a 20 by 20 board must give 152 of 384. Menus, achievements, a campaign save and a render budget arrived alongside. I have committed none of it; 129 files are changed, with a pile of new ones besides.
+Switching to `Fast` trims average runs from 44.6 to 31.4 seconds while dropping average clears to 265 of 300, powered by 1/60s simulator slicing and solid-excluding area math pinned down by unit fixtures — though 129 changed files still aren't committed yet.
 
 ![The QIX Sectors title menu on a phone simulator showing Continue, New Campaign, Endless and Scores](qix-swift.png)
 *The game's title menu on a phone simulator, still named QIX Sectors, with Continue, New Campaign and Endless. Screenshot added to the diary on 9 October 2026.*
