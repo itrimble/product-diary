@@ -1,117 +1,86 @@
 ---
 project: Weekly roundup
 title: "Week of November 13: Silent Tests, a Golfer, a Frozen Splash"
-summary: A week of green lights that meant less than they seemed. SnapDog's tests had stopped running, a golf game got its golfer, a PS3 conversion froze on a splash screen, and nothing sold.
+summary: A week of green lights that meant less than they seemed—SnapDog's tests had stopped running, Quiet Links got its golfer, Dante played, and nothing sold.
 stats: Diary entries = 21 | Diary words = 14,798 | Site page views Nov 13-19 = 103 | Paid units Nov 9-15 = 0 | SnapDog tests silenced by one error = 165
 format: longform
 ---
-This was a week of work that looked finished before it was. SnapDog, my Mac app for screenshots and screen recording, had a whole test suite that had stopped running without telling me. A one-hole golf game went from a red warning card to a golfer who can swing, on a phone too. A PlayStation 3 conversion reached real gameplay on my Mac while a second one froze on its splash screen. Nobody bought anything.
 
-This roundup covers Friday 13 November to Thursday 19 November. Last Friday's roundup, [the week of 6 November](/weekly-roundup/2026-11-13/), was about numbers that had to be made honest. This week the same problem showed up in a different form: a test run that reports nothing, a build that links but never launches, and a splash screen that runs at a lovely frame rate and then stops.
+This was a week of work that looked done right up until I checked the test logs. SnapDog, my Mac screenshot and recording app, had 165 unit tests silenced behind an unbuilt helper for two weeks. A one-hole browser golf game went from an orange missing-art warning to a rigged golfer swinging on throttled phones, while Dante's Inferno reached combat on macOS and God of War III froze dead after its Sony splash card. Nobody bought anything.
+
+Running from Friday 13 November through Thursday 19 November, this week picks up straight from [the November 6 roundup](/weekly-roundup/2026-11-13/)—where bad accounting needed fixing—and hits the next layer down: silent test failures, stale handover notes, and splash screens that look healthy until the frame counter stops moving.
 
 ## The week in numbers
 
-Every figure here comes from this week's diary entries, my growth assistant's weekly ledger, the daily assistant audits or a read-only look at the site analytics. Where a number is quoted from my own notes and was not rerun, the entry says so, and so do I.
+Every figure below comes straight from the week's project entries, my growth assistant's ledger, daily audits, or read-only PostHog analytics (never rerun independently when quoted from an earlier day's notes):
 
 | What | Before | After | Source |
 |---|---|---|---|
-| SnapDog Mac tests that actually ran | 0 of 165 (one compile error, found 15 Nov) | all compile; the 7 new Loom tests pass; 16 older failures, then a clean suite after 16 Nov | [15 Nov story](/snapdog-tests-revived-app-store-status-corrected/2026-11-15/), [16 Nov story](/snapdog-apple-review-golfprompt-missing-art/2026-11-16/) |
-| SnapDog on the Mac App Store | 1.2.1 live (16 Nov) | 1.2.2 live (shown on 20 Nov) | Apple's public lookup, read 20 Nov |
-| Quiet Links art files found | 0 of 16 (16 Nov) | 16 of 16, pack cut from 70 MB to 9.6 MB (17 Nov) | [17 Nov story](/golfprompt-quiet-links-golfer-phone-controls/2026-11-17/) |
-| Quiet Links, triangles drawn per frame on a phone | 655,628 | 157,460 | 17 Nov story |
-| Quiet Links, phone frame rate | about 1 a second | 76 a second in a throttled browser test | 17 Nov story |
-| Small local coding models in the Hermes test | none tried | 2 of 5 routes passed the warm-up; 0 scored runs | [13 Nov story](/hermes-local-model-benchmark-statbar-weather-retry/2026-11-13/) |
-| Dante conversion on my Mac | built, 0 programs launched (18 Nov) | played from logos to first gameplay (19 Nov); 0 of 10 robot runs saved a game | [18 Nov story](/dante-recomp-host-links-build-fleet-gitignore-note/2026-11-18/), [19 Nov story](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/) |
-| God of War III conversion | nothing on screen | splash screen at 59.68 frames a second for 12.7 seconds, then a freeze | 19 Nov story |
-| Assistant profiles in the daily audit | 29 (13 Nov) | 30 (18 Nov, Game Guru added) | daily audits |
-| Site page views, a week | 35 (2 to 8 Nov) | 86 (9 to 15 Nov), 74 of them on 15 Nov | weekly ledger, PostHog |
-| Paid app units | 0 (2 to 8 Nov) | 0 (9 to 15 Nov) | weekly ledger |
-| Diary published | 24 entries, 15,468 words (6 to 12 Nov) | 21 entries, 14,798 words (13 to 19 Nov) | this repo, counted 20 Nov |
+| SnapDog Mac tests that actually ran | 0 of 165 (one compile error, found 15 Nov) | all compile; 7 new Loom tests pass; 16 older failures traced & fixed after 16 Nov | [15 Nov story](/snapdog-tests-revived-app-store-status-corrected/2026-11-15/), [16 Nov story](/snapdog-apple-review-golfprompt-missing-art/2026-11-16/) |
+| SnapDog on the Mac App Store | 1.2.1 live (16 Nov) | 1.2.2 live (`04:56 UTC` 20 Nov) | Apple public lookup, 20 Nov |
+| Quiet Links art pack & size | 0 of 16 art files (16 Nov) | 16 of 16, shrunk from 70 MB to 9.6 MB (17 Nov) | [17 Nov story](/golfprompt-quiet-links-golfer-phone-controls/2026-11-17/) |
+| Quiet Links, phone triangles / fps | 655,628 / ~1 fps | 157,460 / 76 fps (4x throttled desktop browser) | 17 Nov story |
+| Small local models in Hermes warm-up | none tried | 2 of 5 routes passed warm-up; 0 scored runs | [13 Nov story](/hermes-local-model-benchmark-statbar-weather-retry/2026-11-13/) |
+| Dante conversion on my Mac | compiled, 0 launched (18 Nov) | played to Acre combat (19 Nov); 0 of 10 bot saves | [18 Nov story](/dante-recomp-host-links-build-fleet-gitignore-note/2026-11-18/), [19 Nov story](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/) |
+| God of War III conversion | nothing on screen | 59.68 fps splash for 12.7 s, then deadlocked | 19 Nov story |
+| Site views / paid units (weekly window) | 35 views / 0 paid (2–8 Nov) | 86 views (`9–15 Nov`, `103` `13–19 Nov`) / 0 paid | Weekly ledger & PostHog |
+| Diary published | 24 entries, 15,468 words | 21 entries, 14,798 words | Repo count, 20 Nov |
 
 ## SnapDog's tests had gone quiet
 
-On Sunday I found out SnapDog's automated checks had been dead for two weeks. The Loom video import, which landed on 2 November, came with a small fake network helper so its tests would not touch the internet. The helper returned its two answers in one order. The real code expected the other. Swift will not build a test target like that, and a test target that does not build runs nothing. None of the 7 new Loom tests ran. None of the existing 165 Mac tests ran either. There was no red light, no email, nothing.
+On Sunday I discovered SnapDog's Mac test suite hadn't actually run in two weeks. A fake network stub written for November 2's Loom import returned tuple values in reversed order, breaking test compilation—which meant neither the 7 Loom tests nor the 165 existing Mac tests ran at all, silently failing without raising a red badge.
 
-Fixing the order made the Loom tests pass. Then the full run showed 16 failures in three older areas: 9 in annotation direction, 4 in click ripples and 3 in stitched scrolling captures. I made a separate copy of the project from just before the Loom work and ran the same suite there. Same 16. They had been failing the whole time, hidden behind the compile error.
+Fixing that signature immediately lit up 16 real failures across three older regressions (mirrored annotation drag arrows, missing click ripples, and short stitched scrolling captures) caused by an October revert that hadn't been caught without tests. Restoring all three brought version `1.2.2 (build 10)` through clean tests and App Store validation on Monday, and Apple's public lookup showed `1.2.2` live by late Thursday evening Chicago time (`04:56 UTC` 20 Nov)—though I still haven't tested Loom import end-to-end against a real Loom account or updated those stale `v1.0.0` handover files.
 
-On Monday I traced them to one October commit that had reverted three working fixes and left their tests behind. Arrows drew mirrored when you dragged left or up, the click ripple in recordings was broken, and stitched captures failed on small scrolls. I restored all three, bumped the app to 1.2.2 (build 10) and the Mac suite came back clean. Apple's own checker reported 0 errors and 0 warnings on the build, and I sent it to review that afternoon.
+## Quiet Links gets a rigged golfer and throttled speed
 
-SnapDog's handover notes were wrong too. They said version 1.0.0 was waiting for review, a state months out of date, so I checked App Store Connect instead of trusting my own file. As of Sunday 1.2.1 was live and 1.2.2 existed only as an empty shell.
-
-When I looked on Friday, Apple's public lookup showed version 1.2.2 as the current version, with a release time of 04:56 UTC on 20 November. That is 10:56 pm on Thursday 19 November in Chicago. The diary has not written about it yet, and I have not downloaded the update or watched Loom import work against the real service. The 16 November story lists that as never run.
-
-## Quiet Links gets a golfer
-
-Quiet Links is a one-hole golf game for the web browser, built under the project name Golfprompt. It was started from a prompt on Monday night and finished by a coding agent in about two hours. On Monday the game wanted 16 art files, a golfer, clubs, textures and a sky, and had none of them. I had asked for a red warning card on purpose, so that a placeholder figure could not make me forget the art was missing.
+Started Monday night from a prompt, Quiet Links (built under `Golfprompt`) intentionally threw up an orange warning panel when 16 required meshes and textures were missing instead of letting placeholder cubes sneak into screenshots.
 
 ![Quiet Links at the tee with a red card reading ASSET PACK MISSING and no golfer in view](weekly-roundup-quiet-links-missing-art-card.png)
-*Quiet Links on Monday 16 November 2026, same hole and same driver as the picture below. The orange panel at top left names the 16 missing files.*
 
-On Tuesday the art arrived. The page then looked frozen while it loaded, because the pack was 70 MB. Cutting the textures got it down to 9.6 MB, which broke something else: the shrinking script reshuffled the model files, every part of the golfer's body read the wrong bytes, and he went invisible while his club stayed visible. I fixed the script and added tests that fail if it happens again.
+*Quiet Links on Monday 16 November 2026 showing the asset warning panel listing all 16 missing art files.*
+
+Once the art arrived Tuesday, shrinking a bloated 70 MB bundle down to 9.6 MB shuffled binary asset buffers and turned the golfer invisible—holding a floating driver until index mapping got fixed and locked behind regression tests. Even then, swings pulled the golfer 1.8 meters underground because club tips and shafts used mismatched units before tuning a 249-yard driver arc (`236` shown in earlier stills; final value waits on a live UI check and real iPhone play). Trimming terrain triangles from 655,628 down to 157,460 lifted a four-times-throttled mobile viewport from 1 fps to 76 fps.
 
 ![Quiet Links at the tee on a desktop browser with a golfer in a white shirt standing behind the ball](weekly-roundup-quiet-links-golfer-at-tee.png)
-*The same hole on Tuesday 17 November 2026, captured from the project's screenshot folder. The panel at top left now reads PBR pack OK. The driver estimate at top right still says about 236 yards.*
 
-Then came the swing. At impact the golfer was yanked 1.8 metres into the turf, and the club swept past the ball. I found five causes, two of which I can name: the club head was identified by the wrong end, and the shaft was measured in the wrong units. The driver is now tuned to carry 249 yards from the tee. The screenshot above shows the older 236 estimate, and I did not check the on-screen number after the final change.
-
-The phone was the harder problem. The game ran at about one frame a second there. The terrain alone was 320,000 triangles.
+*Tuesday 17 November 2026 at the tee with PBR art active and an early 236-yard driver readout.*
 
 ![Two bar charts: triangles drawn per frame fell from 655,628 to 157,460 and frames per second rose from about 1 to 76](weekly-roundup-quiet-links-phone-frame-rate.png)
-*Quiet Links on a phone, before and after Tuesday's changes, from the 17 November entry. The after figure comes from a browser test with the processor slowed fourfold. Chart made on 20 November 2026.*
 
-Phones now get a coarser course, and a quality controller backs off when frames get slow. Under the throttled test the scene measured 157,460 triangles at 76 frames a second, and a touch swing still launched the ball. The entry says 62 unit tests and 20 browser tests passed after the last change, going by the commit messages. I reran none of them. I have also not played a full hole on a real iPhone.
+*Before-and-after triangle counts and throttled mobile browser frame rates plotted on 20 November 2026.*
 
-## The Hermes warm-up that three routes failed
+## Hermes warm-ups, Dante combat, and GoW3's freeze
 
-On Friday I wrote a repeatable test for small coding models that run on my Mac mini. A run counts only if the evidence on disk matches the claim, each candidate gets three runs, and the report prints a confidence interval, not a ranking I cannot defend. Before any model is scored, a warm-up asks it to write one small file.
+Elsewhere in the lab, an automated local-coding benchmark gate required models to write one warm-up file before earning a score—and three of five routes choked immediately (`claude` cloud burned 88,734 tokens wandering parent folders, both TensorFold builds stalled, leaving only explicitly scoped Qwen runs passing with zero scored rounds yet).
 
-Three of the five routes failed that. The paid cloud baseline failed all five attempts and burned 88,734 tokens poking around in parent folders. The two TensorFold models failed, one by describing the command instead of running it and one by refusing to start. Two Qwen models passed, but only after I told the agent exactly which folder to work in. No model has been scored. Anyone who tells you which one won this week is guessing.
-
-## Two PlayStation 3 conversions, one working and one frozen
-
-On Wednesday my Dante conversion experiment, which turns a PlayStation 3 game into code a Mac can build, compiled to the end and made two programs. I had not launched either. On Thursday it ran: publisher logos by lunchtime, then the menu, then the opening cutscene and a first stretch of play. I took 11 screenshots along the way. Two of them are below, and the [Thursday story](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/) has the full set.
+Meanwhile, our two PS3 translations split sharply: Dante's Inferno booted cleanly from logos into combat in Acre (`11` frames captured, though all `10` automated bot runs failed to write a real save), while God of War III drew a 59.68 fps Sony splash screen for 12.7 seconds and wedged waiting on an un-decremented 16-bit memory flag (`0x030A`). Extending an early buffer wait from 50 ms to 1,000 ms pushed boot from flip 750 to 770—enough to move forward, nowhere near gameplay.
 
 ![The Dante's Inferno title screen with Press START under the logo](dante-recomp-host-title-screen.png)
 
-*The title screen at 13:02 on 19 November 2026, with Press START under the logo.*
+*Dante's Inferno title screen on macOS at 13:02 on 19 November 2026.*
 
 ![Gameplay in Acre with a combat tutorial over the opening fight](dante-recomp-host-gameplay-acre.png)
 
-*The first stretch of gameplay in Acre, captured at 16:40 on 19 November 2026, with the combat tutorial on screen.*
-
-A robot player I wrote did less well. It reads the rendered frames, presses virtual buttons and counts a run as a success only if the game writes a real save file. Ten checkpoint runs ended with no saved game. Seven times the game was still alive when the time ran out. Three times it died. I have not traced those three, and a robot that cannot finish a level is as likely to be bad at the game as the port is to be bad.
-
-The second conversion, God of War III, starts on my Apple silicon Mac, draws its opening splash screen at about 60 frames a second for nearly 13 seconds and then freezes for good. The first cause was mine: the code gave up after 50 milliseconds on a graphics step the game patches about 77 milliseconds later. Raising the wait to 1,000 milliseconds moved the boot from flip 750 to flip 770. Twenty flips. The second cause is open. The main thread sits in a tiny sleep loop waiting for a counter to reach zero, and I have not found what is meant to count it down.
+*Opening combat in Acre on macOS at 16:40 on 19 November 2026.*
 
 ![The Sony Computer Entertainment presents splash from the God of War III conversion](gow3-recomp-sony-splash-presents.png)
 
-*The Sony Computer Entertainment presents splash, captured at 19:04 on 19 November 2026, which is as far as the run got before it froze.*
+*God of War III splash screen at 19:04 on 19 November 2026 right before deadlocking.*
 
 ![A terminal log with a short sleep call repeating while the flip counter creeps from 54 to 55](weekly-roundup-gow3-terminal-deadlock-log.png)
-*A terminal log from the God of War III freeze, saved the evening of 19 November 2026. It shows terminal text only, no game footage. One unresolved system function is flagged in red.*
 
-## Fleet notes: a new assistant and a steadier link
+*Terminal deadlock log saved 19 November 2026 showing unresolved imports and sleep spinning.*
 
-The daily audit counted 29 assistant profiles on 13 November. On 18 November it counted 30, because a new assistant, Game Guru, was created on the 17th with a name and nothing else: no description, no approval rules, no schedule. That is the second assistant in a week, after AI Budget Builder on 12 November, to exist only as a name. I wrote Game Guru's purpose down as unverified.
+Underneath, the assistant fleet reached 30 profiles (adding unconfigured stubs for `Game Guru` and `AI Budget Builder` needing explicit rules) and retired a flaky SSH proxy for the native connector across Nov 19–20, while Build Fleet warned that `.gitignore` skips untracked dependencies on remote worker builds.
 
-On 18 November the shared assistant computer moved to the connector built into the assistant platform, retiring the hand-built workaround that kept dropping its link to my Mac mini. The notes record two daily checks since, on 19 and 20 November, where the Mac mini and my laptop answered on the first try. Two days is not a long record, so I will call it promising and no more. A Build Fleet note also gained a useful warning: a build sent to another computer leaves behind any file that git ignores, so a build that works at home can fail there for no obvious reason.
+## Sales, traffic, and publishing cadence
 
-## The sales
-
-Nothing sold. The ledger for 9 to 15 November reports $0 in revenue, $0 spent and no units of any kind. Apple returned "no sales" for every day in that window and for the week ending 15 November, so there were no paid units, no free downloads and no updates on any app. It is the eighth straight week with no sale the ledger can trace to anything I did. Last week I wrote that Apple counted 25 free update downloads for 2 to 8 November. Apple's weekly summary for that week, now published, says 24 update units plus one free Lectern download, so treat 25 as the daily-file total and 24 as Apple's.
-
-The page views need care. PostHog shows 103 for 13 to 19 November across the Remnant sites: 64 on SnapDog, 26 on Lectern, 8 on the company front page and 5 on Pipe Flow. CyberSim, Lightfence and the books hub had none.
+Revenue stayed dead zero (`$0`, eighth straight week), with zero new App Store downloads recorded for 9–15 November (updating the week-prior count from 25 down to 24 updates plus one free Lectern install once Apple's final weekly report landed). PostHog logged 103 page views from 13–19 November (`64` SnapDog, `26` Lectern, `8` company home, `5` Pipe Flow), though 74 landed in a single Sunday spike dominated (`59/74`) by Ashburn, Council Bluffs, Boardman, and Covington data centers—leaving just 29 plausible human views, two Android Store clicks on a Mac app, and zero conversions from two tagged X posts (`16–19 Nov` dropped to `13, 4, 1, 0`).
 
 ![Bar chart of daily site page views from 9 to 19 November, with 74 on Sunday 15 November and single digits on most other days](weekly-roundup-page-views-by-day.png)
-*Page views across the Remnant Security sites by day, read from PostHog on 20 November 2026 with local test traffic excluded and days counted in Chicago time. Our own checks may be counted, and this blog has no analytics.*
 
-Of those 103, 74 landed on Sunday 15 November, 55 on SnapDog and 19 on Lectern, each from a different visitor with one page view. 59 of the 74 came from four cities known for data centers: Ashburn, Council Bluffs, Boardman and Covington. The weekly ledger says this looks automated and not like buyers, and I agree, though I cannot prove it. Without that day, the week had 29 page views. None of the 103 carried a campaign tag, so I cannot credit any of them to a post.
-
-Five clicks went to the App Store from the landing pages: three on Lectern and two on SnapDog. The ledger judged at most two of them human, both Android phones on the Lectern page, which cannot install a Mac app. No sale followed any of them. Two link posts went out on X in the ledger's 9 to 15 November window, on 11 and 13 November, both tagged, and neither produced a tagged visit. Page views for 16 to 19 November were 13, 4, 1 and 0. Apple's numbers for those days come in Monday's ledger, so I have no sales figure for them. As of about 3:50 pm on Friday there were three page views today, one each on the books hub, the company front page and SnapDog.
-
-Last week's chart showed 5 page views for 9 to 13 November, read on Friday afternoon. The full count for those days turned out to be 9, because more arrived after I looked.
-
-## The shop behind the diary
+*Daily PostHog site page views from 9 to 19 November 2026 (Chicago time, test traffic filtered).*
 
 | Day of work | Entries | Words | Nightly writer |
 |---|---|---|---|
@@ -124,37 +93,16 @@ Last week's chart showed 5 page views for 9 to 13 November, read on Friday after
 | Thu Nov 19 | 4 | 3,299 | Claude |
 
 ![Bar chart of diary words by day, from 382 words on Saturday 14 November to 3,299 on Thursday 19 November](weekly-roundup-diary-words-nov-13-to-19.png)
-*Diary words published by the day the work happened, 13 to 19 November 2026, counted from the repository on 20 November 2026. Saturday is short because the only flagged folder was a routine notes refresh.*
 
-Every night published, all written by Claude, with no fallback needed. Saturday was a genuinely quiet day and the diary said so in one short entry. Wednesday and Thursday were the longest, which fits the two days the Dante work was on screen.
+*Published diary word count per day across 13 to 19 November 2026.*
 
-## Coming up
+## Where next week's ledger starts
 
-From the shop's open-work list, the ledger and this week's entries:
-
-- See what Apple's numbers say for 16 to 22 November in Monday's ledger, the first week SnapDog 1.2.2 is live.
-- Run SnapDog's Loom import against the real service, which no one has done yet, and check the Mac-note test on phone clicks, due to be read on 29 November.
-- Decide on the tagged Loom replies for SnapDog. The experiment window closes 21 November and, as of the 16 November ledger, no reply had gone out.
-- Decide whether to put one tagged post behind CyberSim's $9.99 Full Access purchase, which has been purchasable since 4 November.
-- Play a full Quiet Links hole on a real iPhone, and check the 249-yard driver number on screen.
-- Find what counts down the counter that holds the God of War III boot, and get the Dante robot to finish one level and save.
-- Score the first small local models on the Hermes test, and run StatBar 1.11.0 as a signed build on screen.
-- Give Game Guru and AI Budget Builder a description and approval rules before they do any work.
-- Settle the six missing security headers on the nine public sites, waiting on me since 18 October.
+Traffic and unit sales here rely on the 9–15 November ledger and read-only PostHog queries from 20 November (so 16–19 November Apple reports arrive Monday), and none of the individual test timings above were re-executed fresh just for this summary. Priority next week: watch SnapDog 1.2.2's first full store week, test Loom import live, play Quiet Links on a real iPhone, score actual local models past Hermes warm-up, track down GoW3's stalled lock flag, and fix the six security headers sitting open on public sites since October.
 
 ## Sources
 
-Opened on 20 November 2026:
-
-- [SnapDog on the Mac App Store](https://apps.apple.com/us/app/snapdog-capture-annotate/id6783121166), which returned a normal page; Apple's public lookup for the same listing showed 1.2.2 at $14.99.
-- [SnapDog's website](https://snapdog.remnantsecurity.com/), which loaded. I did not re-read it for claims.
-- [CyberSim on the App Store](https://apps.apple.com/us/app/cybersim-cert-exam-practice/id6762009652), which lists version 1.1.2, released 4 November, free with a $9.99 Full Access purchase.
-- [StatBar's website](https://statbar.remnantsecurity.com/), which loaded.
-- [The three.js documentation](https://threejs.org/docs/), the 3D library Quiet Links is built on. I opened the front page only.
-
-Earlier on this blog:
-
-- [Last week's roundup, the week of 6 November](/weekly-roundup/2026-11-13/).
-- This week's stories: [the Hermes warm-up and StatBar's weather retry](/hermes-local-model-benchmark-statbar-weather-retry/2026-11-13/), [SnapDog's silent tests](/snapdog-tests-revived-app-store-status-corrected/2026-11-15/), [SnapDog 1.2.2 and the missing golfer](/snapdog-apple-review-golfprompt-missing-art/2026-11-16/), [Quiet Links gets its golfer](/golfprompt-quiet-links-golfer-phone-controls/2026-11-17/), [Dante's build and a Build Fleet warning](/dante-recomp-host-links-build-fleet-gitignore-note/2026-11-18/) and [Dante plays while God of War III freezes](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/).
-
-What I did not verify: the sales and traffic figures come from my growth assistant's report for 9 to 15 November and my own read-only PostHog queries on 20 November, not a fresh App Store pull, so 16 to 19 November sales are missing. The 74 page views on 15 November are judged automated by the ledger, and I have no proof. Test counts, timings, frame rates and the Dante and God of War III figures come from the diary entries, and I reran none of the checks behind them. SnapDog 1.2.2's release time is one read of Apple's public lookup.
+- [SnapDog on the Mac App Store](https://apps.apple.com/us/app/snapdog-capture-annotate/id6783121166) and [SnapDog website](https://snapdog.remnantsecurity.com/), opened 20 November 2026 confirming `1.2.2` at `$14.99`.
+- [CyberSim on the App Store](https://apps.apple.com/us/app/cybersim-cert-exam-practice/id6762009652), opened 20 November 2026 confirming `1.1.2` (`$9.99` IAP).
+- [StatBar website](https://statbar.remnantsecurity.com/) and [three.js documentation](https://threejs.org/docs/), opened 20 November 2026.
+- Earlier week coverage: [November 6 roundup](/weekly-roundup/2026-11-13/) and daily stories from [13 Nov](/hermes-local-model-benchmark-statbar-weather-retry/2026-11-13/), [15 Nov](/snapdog-tests-revived-app-store-status-corrected/2026-11-15/), [16 Nov](/snapdog-apple-review-golfprompt-missing-art/2026-11-16/), [17 Nov](/golfprompt-quiet-links-golfer-phone-controls/2026-11-17/), [18 Nov](/dante-recomp-host-links-build-fleet-gitignore-note/2026-11-18/), and [19 Nov](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/).

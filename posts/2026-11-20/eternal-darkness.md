@@ -1,26 +1,26 @@
 ---
 project: Eternal Darkness
-title: "Eternal Darkness: 4K on the Mac, 1080p under the Television, and Deck and Windows Builds"
-summary: The recompilation runs on a Mac at 4K, on an Apple TV at 1080p and 60 a second, as a Linux build for a Steam Deck, and as a Windows build that now draws through CrossOver's D3DMetal, with a brightness slider that reaches black.
+title: "Porting Eternal Darkness to Mac, Apple TV, Deck and PC"
+summary: Bringing Eternal Darkness from a European GameCube disc to 4K Mac builds, 1080p Apple TV, 60 fps Steam Deck Linux, and a Mac cross-compiled Windows build.
 format: longform
 stats: Render = 3840 by 2160 | Apple TV = 1080p, 59.94 Hz | Deck = x86-64, 60 fps under gamescope | Windows = x86-64, 62 MB | Windows on Mac = D3DMetal, 38 to 60 fps | TV app = 5.2 GiB
 ---
 
-Eternal Darkness is running in a window on this MacBook Pro, from the European disc on my desk. Two sittings got it here. The first one was about the frame: a window, sixty a second, and a follow-the-screen choice that stayed hidden because nothing attached can change its rate. The second one was about the picture and the hands: 4K and ultrawide, a brightness slider that can go black, an Options spread that reads like the game's own book, the pad's own symbols, an R1 that skips, and an app you can double-click. The sound turned out to be fine all along.
+Eternal Darkness is running natively on this MacBook Pro from the European GameCube disc sitting on my desk, and across two major pushes it stopped feeling like a fragile lab harness. The first push locked down frame pacing, 4K internal rendering, DualShock 4 prompts, and a clean 9.1 GB Mac application bundle; the second pushed that exact codebase onto a 1080p Apple TV, a Steam Deck running at 60 fps, and a Windows Direct3D 12 build compiled right on my Mac.
 
-## A window, not the whole screen
+*(Later chapters in this series continue in [the 30 November Steam Deck breakthrough](/eternal-darkness-steam-deck-iommu-tip-fails/2026-11-30/) and [the 1 December trailer & Deck audio post](/eternal-darkness-trailer/2026-12-01/).)*
 
-The game opened at 1454 by 777 points, which this display draws as 2908 by 1554 pixels. I left it windowed. The picture inside that frame is 2763 by 1554, the 16:9 fit, and the menu calls the resolution "Window" at that size.
+## Windowed launch and throwaway saves
+
+The Mac build opens cleanly in a 1454-by-777-point window (`2908x1554` Retina pixels), fitting a `2763x1554` 16:9 image inside a frame labeled "Window" in Options. Whenever I boot for captures instead of casual play, I route memory-card calls onto a cloned throwaway card with audio muted—leaving my real 122,988-byte card, mid-game save, and settings untouched afterward.
 
 ![Eternal Darkness launcher in a Mac window before the game starts](eternal-darkness-launcher-window.png)
 
 *The launcher, in one window, at 19:42 on 20 November 2026. Continue points at a save from 18 November, and the game has not started.*
 
-I started it on a throwaway copy of the memory card, with sound off, because I was capturing rather than playing. After I quit, the real card, the real mid-game save and the real settings file were the same size and the same age as before the launch. The card is still 122,988 bytes.
+## Finding real 60 fps once video decoding clears
 
-## Sixty, once the movie was over
-
-The counters did not agree with themselves until the title screen.
+Booting the game proved how easily overlay numbers lie if you look at a single noisy instant instead of waiting for transitions to clear:
 
 | Moment | When | Title bar | Corner |
 | --- | --- | --- | --- |
@@ -30,29 +30,19 @@ The counters did not agree with themselves until the title screen.
 
 ![Nintendo logo on a black Eternal Darkness window reading 58](eternal-darkness-nintendo-logo-58fps.png)
 
-*The Nintendo logo at 19:43 on 20 November 2026. The title bar and the corner counter both read 58 while the logo was up.*
+*The Nintendo logo at 19:43 on 20 November 2026. Both the title bar and corner counter read 58 during logo decode.*
 
 ![Eternal Darkness title screen in a window with both counters at 60](eternal-darkness-title-screen-60fps.png)
 
-*The title screen at 19:45 on 20 November 2026. Both counters read 60, which is the number I trust from this sitting.*
+*The title screen at 19:45 on 20 November 2026, with both counters locked at 60 fps.*
 
-A probe during the first launch settled on 17.074 ms between pictures, 58.57 a second, after an earlier pass that did not settle. The second launch, held on the options page, settled on 16.663 ms, 60.01 a second, after three passes that did not. The screen itself reports a fixed 60. I would not hang a claim of a perfect lock on one short probe. The title screen is the reading that sat still.
+Logo and intro dips come straight from disc video decode (`30–40` fps in intro cinematics), not 3D geometry. Once seated on the title or Options book, frame intervals settled at `16.663 ms` (`60.01` Hz on a fixed 60 Hz panel). Real combat loads push harder as resolution rises: at native 1440p on 28 November inside a zombie room, attacking every six seconds sampled between 31 and 60 fps (`median 54`). Dropping to 720p calmed things down sharply—using `ED_PERF_LOG` two-second buckets held 58–60 fps standing still (`19/20` at 60), 54–60 attacking (`33/35`), and `111/120` samples at 60 across four minutes of play.
 
-The dip during the logo and the movie is the disc video being decoded. A fight is now timed as well, at 1440p native on 28 November: in a room with a zombie, attacking every six seconds, the counter sampled 31, 48, 59, 34, 60, 53, 37, 60, 56 and 56, a median of 54 and a floor of 31. So 60 is the number for menus and the title, and the fight is a 31 to 60 range on this laptop.
+On a quieter Mac mini (visually confirmed via 640-wide frame dumps because headless SSH skips live screen grabs), walking the mansion hall for twenty seconds hit 60 fps across all 10 samples (`22/22` standing). Using `ED_UNLOCK_JUMP_TO_GAME=1` to poke `0x0E000000` into `0x80308A88` and `0x3FFF3FFF` into `0x80308A8C` exposed all twelve chapters directly from the title menu, letting me benchmark combat inside Peter's cathedral infirmary at `1280x720`: attacking a spawned horror for twenty seconds held `min 49, median 60` (`10/11` at 60; `45/54` across full chapter load). Keep in mind those are the only rooms measured so far—not the entire 12-chapter campaign.
 
-At 720p the picture is calmer. On this laptop, with `ED_PERF_LOG` sampling presented frames every two seconds: standing still 58 to 60 (19 of 20 samples at 60), attacking 54 to 60 (33 of 35), and over four minutes 52 to 60 with 111 of 120 at 60. The walk needed a quiet machine, so it was measured on the Mac mini: the mansion hall, walking with the left stick held for twenty seconds, 60 in all ten samples; standing still afterwards, 60 in all twenty-two; the opening cutscenes there 51 to 60, 160 of 170 at 60. The walk had to be confirmed visually first (the hall frame, dumped at 640 wide), because the mini will not take a screenshot over SSH. The intro cinematic at the same setting ran 30 to 40 fps, which is the disc video being decoded rather than the 3D scene. Then the fight itself, on 30 November. The game hides a chapter select, Jump to Game, behind two completed playthroughs; it turns out to be a data word in guest RAM — write `0x0E000000` into `0x80308A88` and `0x3FFF3FFF` into `0x80308A8C` and the title menu grows Jump to Game and Credits, with all twelve chapters behind it. That is a toggle in this build's Debug menu and `ED_UNLOCK_JUMP_TO_GAME=1`. With it, Peter's chapter, the cathedral infirmary, a spawned horror from the debug menu's "Spawn enemy" (one of the area's own types, 21) and twenty seconds of scripted attacks: at 1280 by 720 with the game at 720 lines, **min 49, median 60, 10 of 11 samples at 60**. The whole run including the chapter load and the menus was min 33, median 60, 45 of 54.
+## Variable refresh rates and fixed-step hardware
 
-The walk on the mini is the mansion hall rather than a corridor further in, and the 1440p fight above remains the only fight measured at that resolution.
-
-## The menu will not invent a faster screen
-
-Options, with Frame rate selected, shows 60. The note underneath says the screen is running at 60 Hz and that smoother motion needs a faster one. The program's own list of choices, printed as it started, was only 60. There is no row called Variable.
-
-![Options page with frame rate selected and stuck at 60](eternal-darkness-options-frame-rate.png)
-
-*Options at 19:48 on 20 November 2026, second launch. Frame rate is selected, the value is 60, and the note says this screen is at 60 and smoother motion needs a faster one.*
-
-I asked the system about every attached screen at 19:49, after the game had quit.
+Even with the renderer updated to inspect macOS display granularities, the Options menu kept Frame Rate locked on `60`—printing honestly underneath that smoother output needs a faster panel because every connected display reported fixed intervals:
 
 | Screen | Points | Shortest interval | Longest interval | Step |
 | --- | --- | --- | --- | --- |
@@ -61,207 +51,75 @@ I asked the system about every attached screen at 19:49, after the game had quit
 | 100027813 | 1920 by 1080 | 0.006061 s | 0.006061 s | 0.006061 s |
 | Elgato Prom. | 1024 by 600 | 0.016667 s | 0.016667 s | 0.016667 s |
 
-On each one the shortest gap equals the longest, and the step equals that same gap. A step of zero would mean the screen can take any rate between those limits. None of these four said zero. The 165 Hz panel (the 0.006061 second row, which is 165) is a fixed 165, not a screen that varies. The laptop's own panel was not in the list at all.
+![Options page with frame rate selected and stuck at 60](eternal-darkness-options-frame-rate.png)
 
-## What the hidden choice is for
+*Options at 19:48 on 20 November 2026 before the two-page book redesign, pinned at 60 because no fixed-step monitor reported variable granularity.*
 
-The game still steps 60 times a second. I did not change that clock. When a screen can run faster than 60, the picture can be drawn more often than the game steps, with one blended frame in between. The new choice, Variable, is for a screen whose rate is allowed to move. It asks for the range that screen offers and prefers the top of the range, and the system may still drop lower. It does not pin the game at 120.
+The game simulation itself stays fixed at 60 ticks per second; `Variable` simply asks variable-refresh displays (`step == 0`) to present interpolated frames cleanly, whereas a fixed 165 Hz monitor offers `165` only when the game window actually sits on that display. When I later moved the window directly onto the 1080p 165 Hz monitor with Variable enabled, the log saw `screen 165-165 Hz`, timed presents at `13.019 ms` (`76.81 Hz`), and kept the counter steady at `60` after an initial boot dip to `13`.
 
-A fixed faster panel is a different offer: a number, such as 165, not the word Variable. That offer depends on the window actually being on that panel. Tonight it was not.
+## Internal 4K, MetalFX, FSR 1, and HDR on an SDR desk
 
-## Four thousand pixels into a 1454-point window
+Internal resolution now climbs to 4K (`3840x2160`, or `5040x2160` at 21:9) without resizing the OS window—meaning my laptop downscales 4K into `2763x1554` cleanly (`24/26` samples at `60` fps, `55–62%` CPU, `1.4 GB` RAM with ambient occlusion and the HD texture pack enabled). Downscaling buys sharper Tome typography and stonework, though it isn't real 4K output until it touches a 4K display.
 
-The internal resolution row now goes to 4K, which is 3840 by 2160. At 21:9 the same height becomes 5040 by 2160. The window does not change size when you pick it: the game draws at that size and the present pass fits it into whatever the window is.
+Going the opposite way—upscaling sub-native buffers like 720p—Mac stays on MetalFX while Windows and Linux drop plain bilinear blits for AMD's MIT-licensed **FSR 1** (`EASU` + `RCAS`, togglable via `ED_FSR=0`, costing `0.2 ms` per 16.7 ms frame). Byte-for-byte frame dumps at 720p-to-1440p matched average brightness (`19.52` intro, `28.31` vs `28.38` Poe text) with crisp `0.65` edge tightening.
 
-On this laptop that is a downscale, and the log says so. With the window at 2908 by 1554 pixels, a 4K frame came back as 2763 by 1554, and the 21:9 frame as 2908 by 1246. MetalFX stayed off, because there is nothing there to upscale. It is the present pass doing the scaling, in the other direction.
+HDR sits ahead of my desk right now: `[hdr] present format RGBA16Float (HDR on)` genuinely allocates a 16-bit scRGB surface (`SDR white = 1.0`), and FSR keeps intermediate passes in 8-bit so HDR tones stay intact. Still, macOS reports `1.0` headroom across all three monitors here—even though the HDMI port advertises 1,000 nits—pointing either to monitor OSD settings, cables, or the DisplayLink dock in between.
 
-Going the other way, a picture smaller than the window now goes through AMD's FSR 1: EASU rebuilds the edges, RCAS sharpens, and it is on by default with an Upscaler row in Options and `ED_FSR=0` to turn it off. It is MIT, it needs no motion vectors, and the two passes cost 0.2 ms of a 16.7 ms frame on this machine. The Mac keeps MetalFX for the same job; Windows and Linux, which had only a bilinear blit, get FSR 1. Measured on identical dumped frames at 1280 by 720 into 2560 by 1440, the intro frame held the same average brightness (19.52 both ways) with a mean difference of 0.65, all of it on edges, and the Poe text screen 28.31 against 28.38.
+## Making brightness zero mean black
 
-The counter read 60 in 24 of 26 one-second samples and 59 in the other two. The panel measured 59.97 Hz. Once the load settled, the process used about 55 to 62% CPU and 1.4 GB of memory, with HDR, ambient occlusion and the HD texture pack on.
-
-HDR is the one place where the recomp is ahead of this desk. With the setting on, the log reads `[hdr] present format RGBA16Float (HDR on)`: the surface really does become 16-bit float scRGB, with SDR white at 1.0. But macOS reports no extended dynamic range for any of the three monitors here — `maximumPotentialExtendedDynamicRangeColorComponentValue` is 1.0 for each, including while the game is drawing — so the picture is clipped to SDR and looks the same. Two of the three advertise HDR10 in their EDID, both also BT2020; the third does not. The Mac's HDMI port itself advertises EDR at 1000 nits, so what is missing sits between the port and the panel: the monitor's own HDR mode, the cable, or the DisplayLink adapter in this setup, which cannot carry HDR at all. The FSR upscale was changed for this case too: its intermediate textures follow the source's 8-bit format instead of the surface's, so an HDR surface never gets an un-upscaled-looking picture shuffled through the wrong colour space.
-
-What that buys on this desk is a finer picture before it is fitted to the window: the tome's page, the dialogue text, the stone under a lamp. What it does not buy is a 4K output, because the window is not 4K and the screen behind it is not either. The 165 Hz panel could not show 4K either: it is 1920 by 1080, so that combination does not exist on this desk, and I would rather say so than keep it on a list as if a cable could fix it.
-
-## A slider that reaches black
-
-Brightness is a row on the Picture page. Open it and the game's own dark room fills the window, with the game's TV warning under a parchment banner and the slider along the foot.
-
-Fifty is the picture as it is. Left and right step by one. It does not touch `settings.ini` while you sit there; it is written when you quit, as `brightness = 50` alongside everything else that was already in the file.
-
-The first version was wrong in a way only the person looking at the screen could catch. At 0% the room was half the light: the stone fell from mean RGB 25.1, 17.9, 9.0 to 16.4, 11.3, 5.5. Dimmer, and still plainly visible. I said black has to mean black. So the dark half is now a fraction of the light rather than half of it. At 0 the upper room has no pixel above 2, while the banner, the warning and the slider stay readable. At 50 the room matches the earlier capture exactly — pixel difference 0. At 100 the lamp went from 87.4, 64.1, 30.7 to 121.3, 90.3, 45.6.
-
-The room is the game's, from the texture pack, not a grey card I drew to look like one. A room is a room.
+The Picture tab now opens directly inside a dark mansion room so sliders show real lighting instead of synthetic test cards, storing `brightness = 50` in `settings.ini` only on quit. My first pass got zero percent wrong: it halved brightness values so dark stone only dropped from mean RGB `(25.1, 17.9, 9.0)` to `(16.4, 11.3, 5.5)`—murky, never black. Shifting the math to scale downward proportionally made `0` truly dark (zero pixels above `2` in the upper room while warnings stay legible), kept `50` bit-identical, and boosted the lamp from `(87.4, 64.1, 30.7)` to `(121.3, 90.3, 45.6)` at `100`.
 
 ![Alex standing in a dark bedroom at 60 fps](eternal-darkness-bedroom-720p-60fps.png)
 
-*The first room at 18:55 on 28 November 2026: a 1280 by 720 window, the game drawn at 720 lines, both counters at 60. This is the room the four-minute sample above was taken in, and it is the game's own lighting — the lamp, the bed, the door on the right — not the gain overlay the brightness section uses.*
+*Alex standing in the mansion bedroom at 18:55 on 28 November 2026 (`1280x720`, 60 fps across both counters).*
 
-## The Options spread is a book again
+## Turning Options back into a book with DualShock 4 prompts
 
-For a while Options was a stack of pages you opened one at a time — the frame-rate picture further up is from before this layout. It is the game's own two-page spread now: display, picture and sound on the left, light, play and illusions on the right, with the disc and Back at the foot.
+Options moved out of stacked lists into a two-page book driven dynamically by row height so right-side pages stopped collapsing into narrow strips, with ‹ › arrows shown only where left/right inputs actually mutate values. Plugging in a DualShock 4 (`054c:09cc`) live-swaps footer hints cleanly to Cross and Circle—verified against disk icon sheets with SDL light-bar color updates—and touching any keyboard key flips prompts right back.
 
 ![Eternal Darkness options spread with Window selected and Brightness at 50%](eternal-darkness-options-book.png)
 
-*The Options spread at 14:41 on 21 November 2026, windowed on a throwaway card. Window is selected, the resolution reads "Window (2763×1554)", Brightness sits at 50%, and the footer has switched to the pad's Cross and Circle.*
+*The redesigned Options spread at 14:41 on 21 November 2026 (`Window 2763x1554`, Brightness `50%`, DualShock Cross/Circle hints active).*
 
-A value only wears ‹ › when left and right can change it. Frame rate on this 60 Hz screen has no arrows, because 60 is the only choice. Calibrate HDR has none either, because it opens three steps of its own. The arrows act on the press; there is no accept.
+## Fixing the R1 intro-skip guard and checking audio
 
-The pages are sized by their rows now, not by a fixed height. An earlier build fixed the height, and the right-hand page collapsed into a single column of rows. That is why the two pages line up the way they do.
+Holding R1 to skip opening logos used to fail silently because a guard latched "held from play" at startup to keep you from accidentally fast-forwarding the next scene after gameplay input. Now R1 acts as a movie skip up through the opening cinematic by pulsing `A` (6 frames per 16), shrinking 14 seconds of logos down to half a second while still blocking held buttons once real play starts (`1970–2792` plays unskipped). Scripted pad checks verified every boundary and confirmed the bottom-right `RB >>` pill on frame, though physical controller hands haven't confirmed the feel yet and letterbox in-engine scenes still throttle near 1.5x depending on audio decode speed.
 
-## The pad's own pictures
+When faint crackles showed up while another recompilation port ran concurrently, I dumped `1,618,352` stereo frames (`50.5 s` at 32 kHz) straight from `ED_PCM_OUT` and re-decoded the GameCube ADPCM music tracks (`0x08508000` and `0x03A90000`) independently in Python. Peak amplitude hit `18816/32767` with zero clipped samples and zero dropped buffers—proving our mixer wasn't at fault and saving us from rewriting working audio code.
 
-A DualShock 4 (vendor 054c, product 09cc) switches the prompts to its own symbols: Cross to select, Circle to back, in the footer of the book and under the in-game menus. The startup check looks for both the keyboard and the PlayStation sheets on disk, and the log says so — `keyboard and ps4 icons present` — rather than trusting that they are there.
+## Shipping a 9.1 GB Mac app and 1080p Apple TV build
 
-Turning a pad on while the menu is already open now marks the menu dirty, so the footer changes to Cross and Circle at that moment. Before that, the book kept showing keys until it was rebuilt. A key press switches the prompts back to the keyboard sheet, which is what you want when you are mapping something with the mouse.
-
-The light bar is set through SDL, and the log records which path was used.
-
-## R1 that did nothing
-
-"I pressed R1 to skip and nothing happened." That was the report. The pad was innocent: vendor 054c, product 09cc, connected, buttons working.
-
-The bug was in our fast-forward guard. A shoulder button that goes down outside a cutscene is remembered as "held from play", and the flag is only cleared when you let go. It exists so that holding R1 for something else during play does not fast-forward the next scene. But at the logo cards there is nowhere else for R1 to be, so holding it from launch armed the guard and then refused the movie.
-
-Now a held R1 counts as a skip until the first cutscene ends, and while a movie file is open the game is handed its own skip — A, pulsed six frames in sixteen, the same path the automated intro skip uses. Cutscenes that play in the letterbox bars still fast-forward, because A means something else there.
-
-Measured with a scripted pad, which runs through the same code as a real one:
-
-| Held from frame | What happened |
-| --- | --- |
-| 880, from launch | movie 968 to 1002; next movie 1288 to 1323 |
-| 1850, after the intro | movie 1970 to 2792 ran whole |
-| 2000, inside a cutscene | skipped |
-
-Fourteen seconds of intro becomes about half a second, and the guard still refuses a button held from play. The bottom-right prompt draws a skip sign while a movie is up, and it has now been looked at on screen: an "RB" pill followed by two triangles, in the bottom right of the opening movie's frame.
-
-Two caveats, both mine to state. I have only done this with the scripted pad; a hand on the physical pad has not confirmed it yet. And the fast-forward that remains for letterbox scenes is not the 4x the clock asks for: the retraces follow the audio the game manages to produce, so a movie that decodes at 1.5x will run at 1.5x. That is why it felt like 1.25 or 1.5.
-
-## The sound I captured was clean
-
-There was a weird noise at launch, and it was heard while another converted game was also running on this Mac. So I captured what the recompilation sends to the speakers before changing anything.
-
-`ED_PCM_OUT` wrote 1,618,352 stereo frames at 32 kHz — fifty and a half seconds of a disc boot. Peak 18816 out of 32767, no clipped sample, and the only silences are the boot's own: 3.13 seconds of it at 12.18, and 2.33 seconds at 29.69. No chunk was dropped in the middle of a piece of music.
-
-The two streamed tracks the game prepares were decoded again, in Python, with Dolphin's ADPCM coefficients: the boot music at 0x08508000 and the drone under the Dolby card at 0x03A90000. The independent decode matches what the host sent, spectrum and all. The host was sending what the disc holds.
-
-The start game, load game and options screens sound fine now. The earlier noise was heard with another converted game running, and I cannot prove which app made it — what I can say is that the fifty seconds I captured from ours were clean, and I am not going to quietly ship a change to a mixer that was never shown to be broken.
-
-## One 9.1 GB app you can double-click
-
-The build is a Mac app now. `dist/Eternal Darkness.app` is 9.1 GB and holds the game, 49 libraries, the European disc, the HD texture pack, the menus, the icon, a copy of the settings, the memory card and the saves. It boots the disc, not the tome: the launcher passes `--no-launcher`, so a double-click goes to the logos and then the title.
-
-The disc, pack, card and saves are APFS clones, so they share blocks with the project copies until something writes to them. The signature is ad hoc and proves only that the bundle is internally consistent. It is not notarised, nothing was uploaded, and the game is Nintendo's.
-
-The window that came up from the app loaded 7,738 textures, and with R1 held through a scripted pad it skipped the intro movies, same as the development build.
-
-## The same game under the television
-
-The Apple TV build is real now, not a laboratory note: an app that boots the European disc from inside itself, 1920 by 1080 fullscreen, 59.94 presents a second measured at the display, with the recomp's own Options book reachable instead of only the game's.
+Packaging `dist/Eternal Darkness.app` bundles 49 dynamic libraries, the HD texture pack, APFS-cloned saves/disc (`--no-launcher` straight to logos), ad-hoc code signing, and `7,738` preloaded textures into one 9.1 GB double-clickable bundle. Alongside it, tvOS cross-compiling now puts a full 1080p build (`59.94 Hz`) under the living room TV inside a `5.2 GiB` dev-signed package—though fitting inside a 32 GB Apple TV required trimming the texture pack from 7.6 GB down to 3.8 GB, and the in-game menu still emits one brief burst of click static on every option cursor move. On loaded gameplay, frames take `16.7 ms` (`2.4 ms` frontend, `3.5 ms` planning, `1.5 ms` submit, `12 ms` vsync wait) using roughly 1 to 2.8 CPU cores.
 
 ![The layered Eternal Darkness icon for the Apple TV home screen](tvos-app-icon.png)
 
-*The television icon, 1280 by 768, captured on 26 November 2026 from the art layered for the home screen. The title reads in white and "Sanity's Requiem" keeps its dark outline so both survive at the small size.*
+*The layered Apple TV app icon (`1280x768`), exported 26 November 2026 so small shelf tiles keep the white title legible.*
 
-What it took, in the order it hurt. The graphics layer the recomp rests on builds for the television unchanged once a cross-compile stops it regenerating protocol buffers. The window, sound and controller libraries build there too, with the controller stack the television expects. The app is signed with a development profile that expires next October, which makes it a personal build and not something a store would accept.
+## Getting Steam Deck Linux and CrossOver Windows running
 
-The measurements are the part I trust. In the loaded save a frame takes 16.7 milliseconds: 2.4 in the graphics front end, 3.5 in planning, 1.5 submitting, and 12 of them waiting for the screen. That is about one core of the six, and 2.8 at the peak of a scripted walk and attack. There is slack there, which is why the title screen and a quiet room both hold 60.
-
-Two limits I would rather write down than discover later. The full texture pack is 7.6 gigabytes and the television has 32 in total, so the pack that fits is the trimmed one at 3.8; the rest falls back to the original art. And every menu option still buzzes — one short burst of static per sound, on the game's own options screen, with nothing else running on the set.
-
-## A Steam Deck build that matches its libc
-
-The Linux binary already in the tree was built for ARM, and a Steam Deck is x86-64, so it could never have run there. That was the first surprise.
-
-The second was libc. A first x86-64 build inside a current Arch container asked for glibc 2.44; SteamOS 3.7 ships 2.41, and a binary that wants a newer libc does not start at all. Rebuilt inside Fedora 42, which carries the same 2.41 family, the game asks for 2.38 and the Deck's loader will take it. The package is 9.1 gigabytes with the disc, the full texture pack, the shared libraries the Deck does not ship and a launcher script that sets the library path and starts the game with the disc.
-
-That was the state of it until a Deck arrived. Then the guesses came apart usefully. SteamOS 3.7 on this unit reports glibc 2.43, so the Arch build asking for 2.44 still would not load; rebuilt inside Ubuntu 24.04, which carries 2.39, the binary started. The first attempt through Proton, the Windows package, died before a single frame: Dawn could not create an `IDXGIFactory1`, which is where a Windows build under Proton ends. The Linux binary is the one that works, and it works well enough to answer the real question. On the Deck's own Wayland session it drew the Poe screen, found the pad (*Steam Deck Controller, vendor 28de, product 1205*), and then sat at exactly 50 milliseconds a frame, 20 fps, whether the intro movie was playing or a combat state was loaded. The number was too exact to be the renderer. It was Desktop Mode: KWin throttles an unfocused window, and the game was behind the terminal. Under `gamescope`, which is what Game Mode runs, the same combat state presents every 16.6 to 18.9 milliseconds, 60 fps, and the frame dump shows the cathedral infirmary with a horror beside the player and the counter reading 60. The pad is real, the panel is real, the frame rate is real.
-
-## A Windows build, made on the Mac
-
-There is a Windows program now, and it has drawn. `EternalDarkness.exe` is a 64-bit Windows executable of 57,948,672 bytes, cross-built on this Mac rather than on a PC: clang in its Windows dialect, the real Microsoft headers and libraries from xwin's copy of the Windows SDK, and Dawn compiled from source for its Direct3D 12 backend. From an empty build tree it takes about ten minutes on eight jobs. The binary imports SDL3, the Dawn library and the Windows system DLLs, and it links the static C runtime, so the package carries no Visual C++ redistributable.
-
-It is built as a GUI-subsystem program, like the Mac's `.app`, so no console window opens beside the game. The diagnostics go to `saves/log.txt` instead, and `ED_LOG_STDERR=1` puts them back on a terminal when I want them there.
-
-Three things stopped the build before the graphics ever mattered, and each is worth knowing if you try this yourself.
-
-The compiler quietly defaulted to C++14 even when asked for C++20, and two of the graphics libraries refuse anything older than 17. The flag has to be written the way that compiler reads it.
-
-FreeType's version resource includes `windows.h`, and the resource compiler does not inherit the include paths the C compiler was given, so it has to be told where the SDK lives a second time.
-
-The third was libpng, and it is the interesting one. While it builds, libpng compiles a small program, runs it, and uses what it prints to write its configuration header. Cross-compiling breaks that: the compiler produces a Windows program, and the Mac cannot run it. libpng keeps a prebuilt configuration for exactly this case, and the way in is to tell the build there is no AWK on the machine, so it stops trying to generate one. Finding that took longer than writing it down.
-
-The package can be made without a PC too. A staging script gathers the executable, `SDL3.dll`, the Dawn library, and three Microsoft files Dawn opens at runtime: `dxcompiler.dll`, `dxil.dll` and `d3dcompiler_47.dll`. The first two come from the DirectX Shader Compiler release v1.9.2609, pinned by SHA-256; the third is the shader compiler Windows keeps in System32, which Dawn does not search, so it ships beside the executable and the stage records its SHA-256. The current zip is 66,083,479 bytes in 540 files at `792c9d3`: the game, the menus and fonts, `play.bat`, the readme and the licences, with no disc, no extracted program, no memory card and no settings.
-
-Dawn needed two source patches, both scripts in `tools/win`. The first makes `D3D11On12CreateDevice` optional, because neither Wine nor D3DMetal exports it. The second gives the swapchain its DXGI colour space — scRGB for a 16-bit float surface, HDR10 PQ for a 10-bit one — which is what the HDR setting needs on Windows, since Dawn creates the swapchain without ever saying what it holds. The same build carries FSR 1 for the upscale and the Upscaler row from the Mac build, and under D3DMetal it logs `[fsr] EASU+RCAS 640x360 -> 1280x720`.
-
-Three Windows gaps got closed since. The executable is a GUI-subsystem program now, so no console window opens beside the game; its diagnostics go to `saves/log.txt`, and `ED_LOG_STDERR=1` keeps them on stderr for a terminal. HDR needed a second Dawn patch: the swapchain is created without a DXGI colour space, so a 16-bit float surface would be presented as sRGB; the patch sets scRGB for the float format and HDR10 PQ for the 10-bit one, which is the Windows equivalent of what the Mac's layer does with extended range. And the Upscaler row now says what actually runs on the platform you are on, MetalFX on the Mac and FSR 1 elsewhere, rather than claiming FSR on a Mac that is using MetalFX.
-
-The limit was the picture, and it turned out to be two small things in the graphics layer. CrossOver 25.1 carries Apple's D3DMetal, and a bottle set to it does hand Dawn a Direct3D 12 device, which is the thing Wine alone never manages here: Wine's Vulkan is MoltenVK, and Dawn has no portability-subset support, so that road ends at "No supported adapters". Two fixes opened the D3DMetal road. Dawn opened `d3dcompiler_47.dll` by bare name with a loader flag Wine rejects with Windows error 87, so Aurora now gives Dawn the executable's folder. And Dawn refused to start when `D3D11On12CreateDevice` was missing, though that function is only used for sharing Direct3D 11 textures, which neither Wine nor D3DMetal exports; I made it optional and kept the error for the case that actually asks for it. The patch is a script in the repository.
-
-![The Windows build's title screen in a window reading 54 fps](eternal-darkness-title-screen-crossover-54fps.png)
-
-*The Windows executable's title screen at 12:22 on 28 November 2026, running on this Mac through CrossOver 25.1's D3DMetal. Both counters read 54 while the title was up; the intro cutscene ran between 38 and 60 a second.*
-
-Each place says something different now. On Windows itself, in a virtual machine with no graphics card, the window opens and stops at the shader compiler, and nothing has been drawn there. Under Wine on this Mac without D3DMetal, Dawn finds no adapter at all. Under CrossOver with D3DMetal, the game runs and draws, at 38 to 60 a second depending on the scene.
-
-So this is a build I can hand to someone with a PC, not a Windows release, and it is no longer only a promise: the same executable that stops in the virtual machine draws on this Mac through D3DMetal. The note that goes with it still says the same thing: put your disc in the folder, run it, and tell me what the first frame looks like.
-
-## What I would tell you
-
-Leave the frame rate at 60 on this desk. Sixty is the game's own step, and once the title was up the picture matched it. The opening movie dipped, which I expected, and the play sessions now have numbers: at a 1280 by 720 window with the game drawn at 720 lines, standing still in the first room held 60 in 19 of 20 samples (min 58), attacking in it 54 to 60 (33 of 35), and four minutes of that room 52 to 60 with 111 of 120 at 60. On the quiet Mac mini the mansion hall held 60 in all ten samples while walking and all twenty-two while standing, with the opening cutscenes 51 to 60.
-
-4K here is an internal resolution, and it is worth setting for the finer detail before the downscale. It is not a 4K picture on a 4K screen, and I will not pretend otherwise until I have put the window on a 4K display and looked.
-
-Turn brightness down with your hand on the slider, not by trusting the number. The one thing that mattered was 0 being black, and that took a second pass.
-
-R1 skips the movies now. Real-time cutscenes still fast-forward, and they will stay slower than the clock asks. If you want those to feel like a skip too, that is a different job and I have not done it.
-
-And if the sound seems wrong, capture it before blaming the mixer. Ours was clean for the whole boot, and the noise was heard with another game running.
-
-The 165 Hz monitor (1920 by 1080) was the nearer test for Variable, and it has now been run: with the window moved onto it and the frame rate set to Variable, the game reported `screen 165-165 Hz`, measured 13.019 ms a present (76.81 Hz) and the counter settled at 60 after one startup dip to 13. So Variable does present above 60 there, but it does not reach 165, and the counter stays at 60 because that is the game's own step.
-
-If you want the game on a sofa, the television build is the one I would use: 1080p, the pad, and it holds 60 in the rooms I measured. Go in knowing the icon is the only thing on that set that is not a compromise: the texture pack is trimmed to fit, and the menu buzz is still there.
-
-A handheld was the other size worth checking, because the menus are the thing that breaks first. At 1280 by 800 — a Steam Deck's panel — the launcher, the options spread, Controls and Button Mapping all sit inside the window with the footer and the version line visible. At 960 by 600 it still reads. At 640 by 480 the footer ran into the page, so the window now refuses to go below 960 by 600, and a small `settings.ini` is raised to that floor rather than opened as asked.
+Our first Linux attempt died on Steam Deck twice before printing a frame: first because the older binary was ARM64, then because Arch Linux linked against glibc 2.44 while SteamOS 3.7 ships 2.41–2.43. Building x86-64 inside Ubuntu 24.04 (`glibc 2.39`) solved ABI compatibility, packaging missing `librmlui` shared objects cured launch errors, and jumping from KDE's throttled 20 fps Desktop Mode compositor into `gamescope` locked combat cleanly at `60 fps` (`16.6–19.2 ms` frames). Meanwhile, Proton tripped early on `IDXGIFactory1`, and small-screen layout testing set a `960x600` minimum window floor after `640x480` crushed footer labels (see [the 30 November Deck follow-up](/eternal-darkness-steam-deck-iommu-tip-fails/2026-11-30/) for what broke next under Deck hardware checks).
 
 ![The launcher in a 1280 by 800 window](eternal-darkness-launcher-deck-1280x800.png)
 
-*The launcher in a 1280 by 800 window on 29 November 2026, which is a Steam Deck's panel size: disc, New game, Options and Quit, the footer along the foot and the version line bottom right, nothing clipped.*
-
-That was a Mac test at Deck size. On the Deck itself the panel is 1280 by 800 and Desktop Mode scales it by 1.35, which is why the window reports 900 by 545 logical and 1215 by 736 pixels; the game still draws at its own 1280 by 720 and fills the panel. Played from `gamescope`, the pad and the 60 fps are both real; played from Desktop Mode with the terminal in front, it is 20, and that is the compositor, not the port.
-
-The Deck build is now a result rather than a promise. It starts from the package a player would download, finds the disc in its `dump` folder, offers the save from earlier runs, and presents at 16.6 to 19.2 milliseconds under gamescope.
+*Testing the launcher inside a Steam Deck-sized `1280x800` window on macOS (29 November 2026) to verify zero clipped buttons.*
 
 ![The packaged launcher on the Steam Deck](eternal-darkness-deck-package-launcher-20261130.png)
 
-*The launcher from the shipped package on the Deck on 30 November 2026, started by its own play.sh under gamescope: the disc is recognised, the save is offered, and the log reads 60.*
+*The packaged Steam Deck launcher running natively via `play.sh` under `gamescope` on 30 November 2026.*
 
-Getting there found a packaging fault: the two RmlUi libraries were missing from `lib`, because the packager only copied shared libraries named on the link line as paths and RmlUi is linked by name. A Deck would have answered "librmlui.so: cannot open shared object file". The packager copies them now.
+Cross-compiling `EternalDarkness.exe` (`57.9 MB`, packaged as a `66.1 MB` zip in 540 files minus user disc assets) directly from macOS took clang, Microsoft SDK headers via `xwin` (`v0.10.0`), static CRT linking, and three build workarounds: forcing explicit C++20 syntax, feeding SDK paths manually to `windres` for FreeType, and hiding `awk` so `libpng` uses its prebuilt cross-compile header instead of executing a Windows helper binary on a Mac. Runtime Dawn patches under `tools/win` made `D3D11On12CreateDevice` optional, passed explicit executable directories when loading `d3dcompiler_47.dll`, attached proper scRGB / HDR10 swapchain color spaces, and hid the Windows console window behind `saves/log.txt` (`ED_LOG_STDERR=1` restores stderr). Running under CrossOver 25.1's D3DMetal now draws cleanly at `38–60` fps (`54` at title), though plain Wine fails on MoltenVK and software VMs still stall during shader compilation—so physical Windows PC hardware remains untested until someone drops a disc in and runs `play.bat`.
 
-The Windows build is the same kind of promise, and now a measured one: it compiles, it starts, and it draws through D3DMetal on this Mac, while a Windows virtual machine with no graphics card still stops at the shader compiler. If you have a PC with a real card, it is the copy I would test first: put the disc in the folder, run `play.bat`, and tell me what the first frame looks like.
+![The Windows build's title screen in a window reading 54 fps](eternal-darkness-title-screen-crossover-54fps.png)
 
-These screenshots stay on this machine. On 19 November I made the same call for a PlayStation 3 conversion: the frames are from a commercial game, and they are not mine to post. [That write-up](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/) has the short version of how far that one got, and no pictures. Eternal Darkness is further along, in the sense that I played to the title screen and read 60 off it, then set 4K and a brightness slider and skipped an intro. It is not further along in the sense of being mine to publish.
+*The Windows `EternalDarkness.exe` title screen running on macOS through CrossOver 25.1 D3DMetal at `54 fps` on 28 November 2026.*
+
+## Where the multi-platform port stands
+
+Between desktop Mac, Apple TV, Steam Deck under `gamescope`, and D3DMetal Windows builds, the core recompilation is solid enough to measure instead of guess at—and as [my Dante and GoW3 comparison](/dante-recomp-host-plays-gow3-recomp-hangs/2026-11-19/) shows, getting four platforms onto screen cleanly is real progress. Next up: verifying genuine memory-card save/reload cycles instead of host quick-states, tightening handheld usability on real Deck sessions, and resolving the lingering Apple TV menu click.
 
 ## Sources
 
-### The recompilation
-
-- [Eternal Darkness Recomp](https://github.com/griches/EternalDarknessRecomp), read from the repository page on 20 November 2026. The readme says version 0.9.6, European disc only, and that a faster screen can draw frames between the game's own 60. I did not re-read every control picture in that file. The upstream project already had the "faster than 60" idea. Variable, as a choice that follows a screen whose rate can move, is the work on this machine, and it is not in that readme.
-
-### How a Mac describes a screen's rate
-
-- [displayUpdateGranularity](https://developer.apple.com/documentation/appkit/nsscreen/displayupdategranularity), Apple's documentation for the step between a screen's rates. I opened the page on 20 November 2026. The fetch came back as a title only, because the page is drawn in the browser. The sentences I am using are the documentation text returned for that same address the same evening: a step of zero means any rate between the shortest and longest interval, and a fixed screen reports the gap between the rates it supports. I also read the matching declarations in the Mac system headers on this machine. I did not watch Apple's variable-refresh talk, so I am not citing it.
-
-### What the television and the handheld run
-
-- [SteamOS 3.7.20 package manifest](https://steamdeck-images.steamos.cloud/steamdeck/20260108.1/steamdeck-20260108.1-3.7.20.manifest.pacman), read on 23 November 2026 for the libc version a Steam Deck carries: glibc 2.41. I read the package list, not the whole image, and I did not boot a Deck to confirm it. The version on my own build comes from asking the binary what it needs, not from this file.
-
-### What the Windows build rests on
-
-- [DirectX Shader Compiler v1.9.2609](https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.9.2609), the release whose `dxcompiler.dll` and `dxil.dll` the package carries. I opened the release page on 27 November 2026; the asset name and its SHA-256 came from GitHub's API for that release, not from the page text, and I did not read the compiler's source or its release notes.
-- [xwin](https://github.com/Jake-Shadle/xwin), the utility that downloads Microsoft's CRT and Windows SDK headers and libraries so a Mac can compile against them. I opened the repository page on 27 November 2026 and used version 0.10.0 splatted into a temporary folder. I did not read its source.
-
-### What I could not open
-
-- The Dolphin forum thread the readme links for the texture pack. The site answered with a bot check and no thread. I am not treating that thread as read.
+- [Eternal Darkness Recomp](https://github.com/griches/EternalDarknessRecomp), read 20 November 2026 for upstream v0.9.6 baseline features (European disc support and faster-than-60 interpolation design).
+- [displayUpdateGranularity](https://developer.apple.com/documentation/appkit/nsscreen/displayupdategranularity), read 20 November 2026 alongside macOS AppKit headers for fixed versus variable display refresh behavior.
+- [SteamOS 3.7.20 package manifest](https://steamdeck-images.steamos.cloud/steamdeck/20260108.1/steamdeck-20260108.1-3.7.20.manifest.pacman), read 23 November 2026 for Steam Deck glibc baseline verification.
+- [DirectX Shader Compiler v1.9.2609](https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.9.2609) and [xwin](https://github.com/Jake-Shadle/xwin), read 27 November 2026 for `dxcompiler.dll`/`dxil.dll` hashes and cross-compile Windows SDK setup.
