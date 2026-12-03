@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const POSTS = path.join(ROOT, "posts");
 const PROJECTS = path.join(ROOT, "projects");
-const DIST = path.join(ROOT, "dist");
+const DIST = process.env.DIARY_DIST_DIR ? path.resolve(process.env.DIARY_DIST_DIR) : path.join(ROOT, "dist");
 const DOMAIN = "blog.remnantsecurity.com";
 const SITE = "Product Diary";
 const TAGLINE = "What changed across the projects, day by day.";
