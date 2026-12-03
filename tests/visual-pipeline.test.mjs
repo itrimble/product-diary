@@ -258,3 +258,16 @@ test("build-evolution & visual-pack emit PNG grid, HTML embeds, SVG chart, and v
   });
   assert.equal(dry.status, 0, dry.stdout + dry.stderr);
 });
+
+test("build.mjs emits automatic visual progression timelines on multi-day project hubs", () => {
+  const res = spawnSync(process.execPath, [path.join(repo, "build.mjs")], {
+    cwd: repo,
+    encoding: "utf8",
+  });
+  assert.equal(res.status, 0, res.stdout + res.stderr);
+  for (const slug of ["golfprompt", "eternal-darkness", "escape-from-butcher-bay"]) {
+    const html = fs.readFileSync(path.join(repo, "dist", slug, "index.html"), "utf8");
+    assert.match(html, /class="hub-evolution"/, `${slug} hub missing .hub-evolution`);
+    assert.match(html, /class="evolution-strip"/, `${slug} hub missing .evolution-strip`);
+  }
+});

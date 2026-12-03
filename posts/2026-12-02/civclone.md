@@ -13,4 +13,10 @@ The second folder is a small site that shows off builds from two models, Halogen
 
 *The Halogen-built game's world view at turn 10, from the screenshots committed to the project on 2 December 2026.*
 
+<figure class="compare" data-before-label="24 Oct mesh review" data-after-label="2 Dec world view">
+  <img src="/assets/2026-10-24/epochs-of-power-mesh-review.png" alt="Contact sheet of 27 low-poly Epochs of Power cities, units, and terrain meshes from 24 October 2026">
+  <img src="/assets/2026-12-02/epochs-of-power-halogen-built-world-view.png" alt="Playable hex world map at turn 10 built during December 2 model tests on 2 December 2026">
+  <figcaption>Thirty-nine days between static mesh experiments (24 October 2026) and the Halogen-built turn-10 hex world view committed 2 December 2026.</figcaption>
+</figure>
+
 A third commit added about 76 files of image-model experiments, including baseline runs with black-image outputs, a quarantine note, and a first pilot of the Meshy 3D-model service. I haven't opened those, so I can't tell you what they showed. The vendored 3D library alone is 53,000 lines, which is why the commit looks bigger than the work.

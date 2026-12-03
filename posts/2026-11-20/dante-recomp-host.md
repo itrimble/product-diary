@@ -20,7 +20,16 @@ The graphics page is a seventh row in the original Options list. It offers 30, 4
 I looked at the screen and asked for the page to lose its brown backdrop and the title-bar readout, so the next build calls it simply Graphics. I haven't tested a physical controller, and my private 8.3 GB ad-hoc bundle isn't checked on a second Mac.
 ![The original Options list with Recomp Graphics as a new seventh row](dante-recomp-host-options-recomp-graphics-row.png)
 *The Options list around 23:11 on 20 November 2026, with Recomp Graphics as a seventh row.*
-![The Recomp Graphics page still on 2x resolution with a brown backdrop](dante-recomp-host-recomp-graphics-menu-2x.png)
-*The Recomp Graphics page at 2x on 20 November 2026, still with the brown backdrop and title-bar readout.*
-![The Recomp Graphics page after 3x 4K resolution was saved](dante-recomp-host-recomp-graphics-3x-saved.png)
-*The same page after I saved 3x (4K) on 20 November 2026; the title bar says a restart is required.*
+
+<figure class="compare" data-before-label="2x internal" data-after-label="3x (4K) saved">
+  <img src="/assets/2026-11-20/dante-recomp-host-recomp-graphics-menu-2x.png" alt="The Recomp Graphics page at 2x on 20 November 2026, still with the brown backdrop and title-bar readout">
+  <img src="/assets/2026-11-20/dante-recomp-host-recomp-graphics-3x-saved.png" alt="The Recomp Graphics page after 3x 4K resolution was saved on 20 November 2026">
+  <figcaption>Drag to compare the Recomp Graphics menu at 2x against saved 3x (4K) on 20 November 2026.</figcaption>
+</figure>
+
+<div class="evolution-strip">
+  <figure class="evo-card"><img src="/assets/2026-11-19/dante-recomp-host-visceral-games-logo.png" alt="Visceral Games intro logo rendered on Mac"><figcaption><span class="evo-date">19 Nov</span> Visceral logo</figcaption></figure>
+  <figure class="evo-card"><img src="/assets/2026-11-19/dante-recomp-host-title-screen.png" alt="Dante's Inferno title screen on Mac"><figcaption><span class="evo-date">19 Nov</span> Title screen</figcaption></figure>
+  <figure class="evo-card"><img src="/assets/2026-11-19/dante-recomp-host-gameplay-acre.png" alt="Early gameplay geometry in Acre"><figcaption><span class="evo-date">19 Nov</span> Playable Acre</figcaption></figure>
+  <figure class="evo-card"><img src="/assets/2026-11-20/dante-recomp-host-recomp-graphics-3x-saved.png" alt="Graphics menu at 3x resolution"><figcaption><span class="evo-date">20 Nov 2026</span> 3x saved</figcaption></figure>
+</div>

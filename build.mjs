@@ -621,6 +621,38 @@ for (const src of entries) {
   }
 }
 
+const SHORT_MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function projectVisualTimelineHtml(slug, items) {
+  const seen = new Set();
+  const candidates = [];
+  for (const p of [...items].reverse()) {
+    const src = firstImage(p);
+    if (!src || /\.svg(?:$|\?)/i.test(src) || seen.has(src)) continue;
+    seen.add(src);
+    const [, mo, da] = p.date.split("-");
+    const shortDate = mo && da ? `${Number(da)} ${SHORT_MONTHS[Number(mo)] || mo}` : p.date;
+    candidates.push({
+      date: p.date,
+      shortDate,
+      src,
+      alt: firstImageAlt(p) || p.title,
+      title: p.title,
+    });
+  }
+  if (candidates.length < 2) return "";
+  const picked =
+    candidates.length <= 5
+      ? candidates
+      : [...new Set([0, 1, 2, 3, 4].map((k) => Math.round((k * (candidates.length - 1)) / 4)))].map((i) => candidates[i]);
+  const cards = picked
+    .map(
+      (c) =>
+        `<figure class="evo-card"><a href="/${slug}/${c.date}/"><img src="${esc(c.src)}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></a><figcaption><span class="evo-date">${esc(c.shortDate)}</span> <a href="/${slug}/${c.date}/">${esc(c.title)}</a></figcaption></figure>`,
+    )
+    .join("");
+  return `<section class="hub-evolution" aria-label="Visual progression"><h2>Visual progression</h2><div class="evolution-strip">${cards}</div></section>`;
+}
+
 const RESERVED = new Set(["category", "tag", "tags", "assets", "fonts"]);
 for (const [slug, items] of groupBySlug(entries)) {
   if (RESERVED.has(slug)) throw new Error(`project slug "${slug}" collides with a reserved route`);
@@ -628,11 +660,14 @@ for (const [slug, items] of groupBySlug(entries)) {
   const body = fs.existsSync(pj)
     ? marked.parse(parse(pj).body)
     : `<p class="lede">Rolling diary for ${esc(items[0].project)}.</p>`;
-  if (slug !== "learning-to-sell" && items[0].project !== DAILY_STORY) write(slug, page(`${items[0].project} · ${SITE}`, `<div class="layout"><div class="col"><h1>${esc(items[0].project)}</h1><div class="intro">${body}</div>${stories(items)}</div>${sidebar({ activeCat: items[0].category })}</div>`, {
-    path: slug,
-    active: items[0].category,
-    desc: `Diary entries for ${items[0].project} — ${items.length} day${items.length === 1 ? "" : "s"}.`,
-  }));
+  if (slug !== "learning-to-sell" && items[0].project !== DAILY_STORY) {
+    const timelineHtml = projectVisualTimelineHtml(slug, items);
+    write(slug, page(`${items[0].project} · ${SITE}`, `<div class="layout"><div class="col"><h1>${esc(items[0].project)}</h1><div class="intro">${body}</div>${timelineHtml}${stories(items)}</div>${sidebar({ activeCat: items[0].category })}</div>`, {
+      path: slug,
+      active: items[0].category,
+      desc: `Diary entries for ${items[0].project} — ${items.length} day${items.length === 1 ? "" : "s"}.`,
+    }));
+  }
   for (let idx = 0; idx < items.length; idx++) {
     const p = items[idx];
     const route = `/${slug}/${p.date}/`;
