@@ -25,6 +25,12 @@ Instead of hiding paid feeds off in a side drawer, the unified shelf displays `2
 
 *Pre-contrast native tile grid captured 23 October 2026 showing working cover shelves beneath the tiny low-contrast legacy toolbar.*
 
+<figure class="compare" data-before-label="Before contrast fix" data-after-label="High-contrast focus">
+  <img src="/assets/2026-10-23/podcasts-native-library-before-contrast.png" alt="Hisense podcasts native tile grid before contrast enlargement on 23 October 2026">
+  <img src="/assets/2026-10-23/podcasts-library-high-contrast.png" alt="Hisense podcasts native library with high-contrast white focus buttons on 23 October 2026">
+  <figcaption>Drag to compare the low-contrast legacy toolbar against the sofa-scale white focus chips captured on 23 October 2026.</figcaption>
+</figure>
+
 ![The native private-feed episode list showing video labels, dates, and a clearly selected episode](podcasts-private-video-episode-list.png)
 
 *Native MacBreak Weekly private-feed episode picker captured 23 October 2026 displaying format badges and local TV progress without leaking feed keys.*

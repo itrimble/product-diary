@@ -13,6 +13,13 @@ Qix is an arcade game from 1981, and its name is still a trademark. Before this 
 ![The Lightfence title screen on Apple TV, with the menu in three centred rows of glowing buttons](lightfence-title-tv.jpg)
 *The Lightfence title screen on Apple TV, with Continue and New Campaign buttons and the line Campaign complete, all 10 sectors restored. Screenshot from 14 October 2026.*
 
+<div class="evolution-strip">
+  <figure class="evo-card"><img src="/assets/2026-10-07/qix-swift.png" alt="Early QIX Sectors title menu on phone simulator from 7 October 2026"><figcaption><span class="evo-date">7 Oct</span> QIX Sectors prototype</figcaption></figure>
+  <figure class="evo-card"><img src="/assets/2026-10-10/qix-swift.png" alt="Highlighted Continue menu in QIX Sectors on 10 October 2026"><figcaption><span class="evo-date">10 Oct</span> Focused menu polish</figcaption></figure>
+  <figure class="evo-card"><img src="/assets/2026-10-13/qix-swift.png" alt="QixForge neon button redesign on phone simulator from 13 October 2026"><figcaption><span class="evo-date">13 Oct</span> QixForge neon UI</figcaption></figure>
+  <figure class="evo-card"><img src="/assets/2026-10-14/lightfence-title-tv.jpg" alt="Final Lightfence Apple TV title screen on 14 October 2026"><figcaption><span class="evo-date">14 Oct</span> Lightfence Apple TV</figcaption></figure>
+</div>
+
 ## Morning: thirteen languages
 
 Four helpers worked through the codebase side by side, marking every string on screen so it could be translated: 897 lines of interface copy and 111 lines of story. Before a word went out for translation, a glossary pinned down 80 of the game's own terms across all thirteen languages, so a Japanese boss card and a Japanese tutorial call the monster by the same name. Because the Snarl is treated as a proper name just like Lightfence itself, it stays "Snarl" in German and Spanish and is spelled out phonetically in Japanese, Korean, Chinese, Russian and Arabic.

@@ -22,6 +22,10 @@ The Mac build opens cleanly in a 1454-by-777-point window (`2908x1554` Retina pi
 
 Booting the game proved how easily overlay numbers lie if you look at a single noisy instant instead of waiting for transitions to clear:
 
+![Grouped bar chart comparing minimum dips and steady frame rates across Mac 720p combat, Mac 1440p zombie room, Steam Deck gamescope, and Windows D3DMetal](eternal-darkness-platform-fps-2026-11-20.svg)
+
+*Measured minimum dips vs. steady or median frame rates across all four platforms, compiled 20 November 2026 (updating through 30 November Deck builds).*
+
 | Moment | When | Title bar | Corner |
 | --- | --- | --- | --- |
 | Nintendo logo | 19:43 | 58 | 58 |
@@ -106,6 +110,16 @@ Our first Linux attempt died on Steam Deck twice before printing a frame: first 
 ![The packaged launcher on the Steam Deck](eternal-darkness-deck-package-launcher-20261130.png)
 
 *The packaged Steam Deck launcher running natively via `play.sh` under `gamescope` on 30 November 2026.*
+
+<figure class="compare" data-before-label="Mac window (20 Nov)" data-after-label="Steam Deck 1280x800 (30 Nov)">
+  <img src="/assets/2026-11-20/eternal-darkness-launcher-window.png" alt="Eternal Darkness macOS desktop launcher window captured 20 November 2026">
+  <img src="/assets/2026-11-20/eternal-darkness-deck-package-launcher-20261130.png" alt="Eternal Darkness packaged Steam Deck launcher running under gamescope on 30 November 2026">
+  <figcaption>Drag to compare the macOS desktop launcher (20 November 2026) with the native Steam Deck package launcher running under gamescope.</figcaption>
+</figure>
+
+<video controls preload="none" playsinline aria-label="Animated platform showcase cycling Eternal Darkness Mac, Options, gameplay, CrossOver Windows, and Steam Deck builds" poster="/assets/2026-11-20/eternal-darkness-platforms-reel-poster.png"><source src="/assets/2026-11-20/eternal-darkness-platforms-reel.mp4" type="video/mp4">Your browser cannot play this video.</video>
+
+*Five-stage visual progression from macOS launcher to CrossOver Windows and Steam Deck builds, assembled 20 November 2026.*
 
 Cross-compiling `EternalDarkness.exe` (`57.9 MB`, packaged as a `66.1 MB` zip in 540 files minus user disc assets) directly from macOS took clang, Microsoft SDK headers via `xwin` (`v0.10.0`), static CRT linking, and three build workarounds: forcing explicit C++20 syntax, feeding SDK paths manually to `windres` for FreeType, and hiding `awk` so `libpng` uses its prebuilt cross-compile header instead of executing a Windows helper binary on a Mac. Runtime Dawn patches under `tools/win` made `D3D11On12CreateDevice` optional, passed explicit executable directories when loading `d3dcompiler_47.dll`, attached proper scRGB / HDR10 swapchain color spaces, and hid the Windows console window behind `saves/log.txt` (`ED_LOG_STDERR=1` restores stderr). Running under CrossOver 25.1's D3DMetal now draws cleanly at `38–60` fps (`54` at title), though plain Wine fails on MoltenVK and software VMs still stall during shader compilation—so physical Windows PC hardware remains untested until someone drops a disc in and runs `play.bat`.
 
