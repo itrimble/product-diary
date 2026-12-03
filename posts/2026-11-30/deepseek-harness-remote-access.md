@@ -1,111 +1,91 @@
 ---
 project: DeepSeek Harness
 title: DeepSeek Harness Gets Safer Remote Access
-summary: I rebuilt my remote DeepSeek workspace so its sign-in links stay out of logs, then verified the setup on two Macs and backed it up.
+summary: I rebuilt my remote DeepSeek workspace so temporary sign-in links stay out of logs, then verified pairing on two Macs and mirrored the config.
 format: longform
 category: ai-local-models
 stats: Raw bearer URLs in log = 0 | Macs verified = 2 | Repository copies checked = 3 | Stale patch warnings = 6
 ---
-I can now open DeepSeek Harness from either Mac, see my workspaces, choose a model and start a session without copying secret sign-in links into a log file. The page still refuses strangers, the setup survives a restart, and there are two independent copies of the configuration if the main machine fails.
+
+I can now open DeepSeek Harness from either Mac, see my workspaces, pick a model, and launch a coding session without leaking temporary sign-in links into plain log files. Strangers still get turned away at the gate, the service comes back up cleanly on reboot, and the whole setup sits mirrored if my primary host dies.
 
 ## The warning screen was doing its job
 
-This started with a screen that looked like a failure. I opened my public DeepSeek Harness address and got an authentication warning telling me to reopen the address printed by the server. I had already repaired the site once, so seeing that message again felt like the same fault returning.
+This started with an error screen that looked like an outage. I opened my public DeepSeek Harness address and hit an authentication warning telling me to reopen the launch link printed by the server. Because I'd already repaired the reverse proxy once, my first instinct was that the tunnel had broken again.
 
-It was not.
+It hadn't.
 
-The [official DeepSeek Harness deployment guide](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/public-deployments.md) explains that the printed address carries a process credential. The first visit exchanges that credential for a session cookie. The remote interface then has a second check that pairs the browser as an approved device. A plain visit without either grant should be rejected.
+The [official DeepSeek Harness deployment guide](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/public-deployments.md) spells out why: the startup link carries a temporary process credential that exchanges on first visit for a session cookie, and a second gate pairs that browser as an approved device. Any plain visit without both grants is supposed to fail. Once I treated the `401` response as proof the fence held—and reopened the real launch URL before pairing the browser—the workspace list and model controls loaded right away.
 
-That distinction matters. A `401` response from the public address was not evidence that the service or proxy had died. It was the gate working as designed. Once I reopened the current launch address and paired the browser, the workspace list and model controls appeared.
+## The real leak was sitting in the log
 
-## The real problem was sitting in the log
+The gate was healthy. The logging wasn't.
 
-The warning was expected. The logging was not.
+My launch service had been writing the full startup address straight into standard output, temporary credential and all. It wasn't exposed on the public web page, yet anyone reading the service log on disk could still lift an active sign-in link long after it was issued. Pairing links took the exact same path.
 
-The launch service had been writing the complete startup address into its normal output. That address included the same temporary credential the browser uses. It was not exposed on the public page, but it did sit in a local log long after it had done its job. Pairing addresses could take the same path.
-
-I put a small wrapper between the service manager and DeepSeek Harness. It watches both output streams, recognizes launch and pairing addresses, writes the current launch address to a private runtime file, and replaces the credential portion with `[REDACTED]` before anything reaches the log. The runtime file is readable only by my account and disappears when the child process exits.
+I slipped a small wrapper between the service manager and DeepSeek Harness. It intercepts both output streams, catches launch and pairing URLs before they hit disk, saves the live launch URL into a user-only runtime file that deletes itself on exit, and rewrites the credential segment to `[REDACTED]` in logs.
 
 ![A simulated terminal fixture showing launch and pairing addresses redacted](deepseek-harness-redaction-fixture.png)
 
 *A simulated credential fixture captured on 30 November 2026; the values are synthetic, while the redaction and file-mode checks run through the real wrapper.*
 
-I used synthetic values for this capture on purpose. The test sends one fake launch address and one fake pairing address through the production wrapper, then compares the live credential file's mode with the expected owner-only setting. Both fake values came out redacted. No real credential was exposed to make the screenshot.
-
-Then I rotated the credential and checked the result instead of assuming the wrapper worked.
+Notice those tokens are deliberately synthetic: the check pumps one fake launch URL and one fake pairing URL through the production wrapper and verifies the runtime file's owner-only permissions so no real secret had to appear in an image. Next, I rotated the live credential and tested the actual endpoint cleanly.
 
 ![A terminal report showing the DeepSeek Harness live validation results](deepseek-harness-validation.png)
 
 *The live deployment check on 30 November 2026, with the public gate returning 401 and no raw bearer addresses left in the log.*
 
-The full deployment check passed. An unauthenticated request still returned `401`. The scan found zero raw bearer addresses in the service log. Six old profile patches still point at optional tools or workflows that are no longer present, and I left those warnings visible in the evidence. They do not stop the web service, but they are cleanup, not a victory lap.
+Unauthenticated visits stayed locked at `401`, and log scans turned up zero raw bearer addresses. Six stale profile warnings still complain about optional tools that aren't installed on this host; I left them visible in the report because they're real cleanup debt, even if they don't block the web interface.
 
-## I turned the repair into a deployment kit
+## Turning a one-off fix into a deployment kit
 
-The working setup used to live in several places: a launch service, a proxy file, a DeepSeek profile and whatever notes I remembered to keep. That is fine until the machine fails or I have to explain it to myself a month later. Past Ian is a surprisingly unreliable operator.
+Before this pass, the working setup was scattered across a launch service, a proxy file, profile overrides, and scattered notes in my head—which works right up until a SSD dies or you have to debug it a month later.
 
-I built a private repository containing only the reproducible pieces: the launch template, the [Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) configuration, the managed DeepSeek profile settings, the redacting wrapper and a validation script. Caddy terminates the secure public connection and forwards it to a listener that remains local to the Mac. DeepSeek Harness knows the public address and the browser-visible host, which its own deployment guide requires.
+I consolidated the reproducible bits into a private repository: launch template, [Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) reverse-proxy rules, managed profile config, the redacting wrapper, and a live check script. My first local commit accidentally swept in a browser capture, runtime database state, and local agent prefs, so I caught it before pushing, rewrote the unpublished root commit, and audited every path. What reached the private remote was one clean commit holding seven inspected files, with zero tokens or databases inside.
 
-The first repository commit had accidentally included a browser capture, a runtime database and local agent settings. I caught that before pushing. Deleting those files in a later commit would still have left them in history, so I rewrote the unpublished root commit and scanned the final tree. The private remote received one clean commit with seven files. No tokens, environment files, runtime databases or browser state went with it.
+## Making the Mac mini prove it
 
-## The Mini had to prove it
+Command-line curl checks confirmed the public endpoint handed out session cookies, which wasn't enough on its own. Chrome on the Mac mini held the right cookie and still drew a completely blank screen.
 
-Command-line checks established that the public endpoint issued a session cookie. That was not enough. A browser can hold the right cookie and still render a blank page, and Chrome on the Mac mini did exactly that during the first attempt.
-
-Safari got farther. It showed the DeepSeek interface and then stopped at the device-pairing fence. I issued a fresh one-time pairing address locally, passed it to the Mini without printing it, and reopened Safari. After the final credential rotation, I inspected the actual Safari window.
+Safari got past that hurdle and paused right at the device-pairing fence as designed. I generated a fresh one-time pairing URL locally, passed it over without printing it, and refreshed Safari after the final credential rotation.
 
 ![DeepSeek Harness open in Safari with the sidebar collapsed and the session composer visible](deepseek-harness-mini.png)
 
 *DeepSeek Harness in Safari on the Mac mini on 30 November 2026, showing the authenticated composer, access control and model selector after pairing.*
 
-That is the acceptance test I wanted. The public address was clean in the browser bar. The session composer was available. Full access and the model selector were visible. The private workspace list was collapsed before capture.
+Seeing the clean domain in the address bar alongside the active composer, Full access toggle, and model dropdown—with private workspace titles collapsed out of frame—was the acceptance proof I needed. Both controls below were live in the same authenticated session too, showing DeepSeek V4.1 Flash with High reasoning and Vision enabled, plus all three workspace permission tiers.
 
 ![The DeepSeek Harness model menu showing the selected model and reasoning effort](deepseek-harness-model-menu.png)
 
 *The real model menu in Safari on 30 November 2026, showing DeepSeek V4.1 Flash with High reasoning and Vision enabled.*
 
-The model control was not decorative. Opening it showed the selected model, the High reasoning setting and the Vision switch in the same authenticated Mini session. I did not change those settings for the article.
-
 ![The DeepSeek Harness access menu showing three permission levels](deepseek-harness-access-menu.png)
 
 *The real access menu in Safari on 30 November 2026, showing Read Only, Workspace Write and Full access without exposing workspace contents.*
 
-The access menu also rendered correctly. It offered Read Only, Workspace Write and Full access, with Full access selected for this harness. That setting is intentionally broad on my coding machines, but the screenshot matters because it proves the remote interface is presenting the active permission policy rather than a generic landing page.
+Worth noting where tooling hiccuped along the way: my regular remote-control relay kept timing out during Safari verification, so I drove the screenshot pass directly over an authorized local shell. I also stopped short of burning a paid model turn from the Mini here; a previous browser run already verified end-to-end streaming replies, while this pass focused on auth, pairing, and UI integrity.
 
-The normal remote-control relay timed out repeatedly while I was checking the Mini, so I used the already-installed computer driver directly over the authorized remote shell. That failure is worth recording: the site worked while one of my inspection tools did not. I also did not send a paid model request from the Mini during this pass. An earlier browser test had completed a DeepSeek response, but this run verified authentication, pairing and the rendered workspace interface.
+## A local mirror isn't off-site recovery
 
-## One remote copy was not enough
-
-The repository now has three checked copies: the working copy, a private remote and a bare mirror on my network storage. The [Git documentation for mirror clones](https://git-scm.com/docs/git-clone.html#Documentation/git-clone.txt---mirror) is precise about the difference: a mirror carries all references and can be updated as a repository replica, rather than acting like another working folder.
+All configuration now sits in three identical copies: working checkout, private Git remote, and a bare NAS mirror synced with `git clone --mirror` per [Git's mirror docs](https://git-scm.com/docs/git-clone.html#Documentation/git-clone.txt---mirror) so every ref stays in lockstep instead of drifting like a normal clone.
 
 ![A terminal report showing the working copy, private remote and NAS mirror at the same revision](deepseek-harness-backup.png)
 
 *The repository verification on 30 November 2026, with all three copies current and the network mirror passing its object check.*
 
-All three resolved to the same revision, and the mirror passed a full object check. That is a useful backup, but it is not off-site recovery. The storage share also uses permissive file modes, and I did not establish or verify encryption for this copy. If the house has a very bad day, this mirror is having the same day.
+All three match revisions and pass `git fsck`. Still, I won't oversell it: that NAS share uses permissive permissions without volume encryption, and it sits in the same house as the Mac mini—useful protection against a flaky SSD, not off-site disaster recovery.
 
-## The dual-boot machine stopped pretending to be two places
+## Fixing the dual-boot SSH alias along the way
 
-One smaller repair came along for the ride. My Neo machine can boot macOS or Omarchy Linux, and the old remote-shell name still pointed at the sleeping macOS identity while Linux was the system actually running. I split the names by operating system, kept explicit routes for both, and made the short name follow the live Omarchy machine.
+While cleaning up remote routes, I noticed my Neo box (which dual-boots macOS and Omarchy Linux) kept aiming its short hostname at the sleeping macOS side while Linux was actually awake. Comparing SSH host fingerprints against the trusted route first so I never skipped host-key checks, I split explicit OS aliases and pointed the default short name at the active Omarchy host, extending the pattern from [my earlier headless Omarchy setup](/omarchy-ai-node/2026-10-17/).
 
-I did not bypass host verification to make that work. I compared the Linux host key with the already trusted route, then added the stable alias only after the fingerprints matched. Both Macs now reach the same Omarchy host through the short name, while the macOS route remains available when that side is booted. This follows the same pattern as the [headless Omarchy machine I documented earlier](/omarchy-ai-node/2026-10-17/): convenience is useful, but identity still has to be proved.
+## Where this leaves the harness
 
-## What I would tell you
-
-An authentication warning is not the same thing as an outage. Test the expected unauthenticated response, then test the credential exchange, pairing and final rendered page as separate steps.
-
-Treat every printed sign-in address as a credential, even when the program helpfully prints it for you. Keep the current one in a short-lived private file, redact it before logs, and rotate it after any diagnostic tool exposes it.
-
-Finally, a passing service check is not a backup and a backup is not disaster recovery. I now have a clean deployment kit and a verified local mirror. I still need encrypted off-site recovery, and those six stale profile warnings still need a quiet cleanup pass. This setup is much easier to trust because the unfinished parts are written down too.
+Treating a `401` screen as an outage cost me time before checking what the authentication spec actually promised. Now the public gate stays locked, temporary launch links disappear from logs as soon as they're printed, Safari pairs cleanly on the Mac mini, and all config sits reproducible in Git—with encrypted off-site backups and pruning those six stale profile warnings left as the only real cleanup items.
 
 ## Sources
 
-### DeepSeek Harness
-
-- [DeepSeek Harness: Use the Web UI](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/index.md), read 30 November 2026 for the documented workspace, model and session flow.
-- [DeepSeek Harness: Publish the Web UI behind a reverse proxy](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/public-deployments.md), read 30 November 2026 for the public address, trusted-host, cookie, proxy and launch-credential behavior. I verified my deployment behavior, not every branch of the upstream implementation.
-
-### Proxy and backup behavior
-
-- [Caddy reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy), read 30 November 2026 for upstream and forwarded-header behavior.
-- [Git clone documentation](https://git-scm.com/docs/git-clone.html#Documentation/git-clone.txt---mirror), read 30 November 2026 for mirror semantics. I verified repository integrity and revision parity, but not an off-site restore.
+- [DeepSeek Harness: Use the Web UI](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/index.md), read 30 November 2026 for workspace, model, and session flow.
+- [DeepSeek Harness: Publish the Web UI behind a reverse proxy](https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/user/guide/public-deployments.md), read 30 November 2026 for public host headers, cookies, pairing, and credential exchange behavior.
+- [Caddy reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy), read 30 November 2026 for forwarded headers and TLS upstream behavior.
+- [Git clone documentation](https://git-scm.com/docs/git-clone.html#Documentation/git-clone.txt---mirror), read 30 November 2026 for `--mirror` reference semantics.
