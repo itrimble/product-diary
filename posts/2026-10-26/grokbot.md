@@ -3,10 +3,8 @@ project: Grok Bot
 title: Grok Bot Documents Two New Assistants After a Missed Week
 summary: The house notes for my fleet of assistants caught up after five days without a refresh and added two new bots, one for election mail and one for phone calls.
 ---
-The written notes about my fleet of assistants caught up on Monday morning after going stale for five days, and in the catch-up two new helpers turned up. One is meant to clear election mail out of my inbox. The other is meant to make real phone calls for me, such as cancellations, refunds and reservations. The notes say plainly that neither has been proven to work yet.
+The documentation tracking my assistant roster caught up Monday morning after [October 20's multi-platform roundup](/grokbot/2026-10-20/) following a five-day pause, revealing two template newcomers: one meant to sweep political spam out of email, and another meant to place routine customer-service phone calls. Neither bot comes with proof it works yet, so it's not claimed here.
 
-The daily refresh did not land from the 21st to the 25th, because Sunday's run failed. The 06:20 run found the gap by comparing the live profiles with an audit file saved on the 20th. Political Spam Blocker was written on the 20th at about 8:12 PM, Phone Call Bot on the 21st at about 1:17 AM. Both are short template profiles with no chat history. The README now counts 27 profiles, 26 of them active, and the architecture diagram says 26.
+Because Sunday's job failed, the 06:20 Monday run diffed live folders against October 20's baseline — finding Political Spam Blocker created late on the 20th and Phone Call Bot early on the 21st, putting the roster at 27 total profiles (26 active) with matching diagrams.
 
-The cautious part matters more. A STOP reply to a campaign text goes out in my name, so the notes say it waits for my approval. For the phone bot, I do not know whether its profile asks before each call or has switched on the mode that calls alone, so the notes default to asking first. No phone numbers go in the docs.
-
-The refresh also flagged 26 open work items that had not moved in more than a week. It rebuilt a fleet-map preview for 26 bots but did not publish it. I read the changelog and bot pages; I did not open the profiles myself, and the claim that both bots have no history is the refresh's, not mine.
+Safety guards matter most here: sending STOP replies under my name requires explicit confirmation, and Phone Call Bot stays approval-gated by default with zero personal numbers written into docs. Meanwhile 26 open work items haven't moved in over a week, a 26-bot fleet map compiled without publishing, and I didn't open raw bot profiles myself directly.

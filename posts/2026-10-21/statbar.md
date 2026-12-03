@@ -3,10 +3,8 @@ project: StatBar
 title: StatBar 1.6.0 Checks Whether a Mac Is Ready to Work
 summary: StatBar 1.6.0 can now report whether a Mac is ready for heavy work, and it can check every Mac in a household at once.
 ---
-StatBar, the Mac menu bar monitor, can now say in one command whether a Mac is ready to take on heavy work. A second command asks the same question of every Mac you own. Two smaller additions came with them: a warning when a Mac is pushing memory out to disk at a worrying rate, and a view of how busy the phone simulators are. All of this ships in version 1.6.0, and the product site now shows real output for it.
+StatBar 1.6.0 can now answer with one command whether a Mac has headroom for heavy jobs, or sweep across an entire household fleet at once ([following v1.0 launch](/statbar/2026-10-15/)). Paired with active swap-out pressure alerts and simulator activity counts, the release also refreshes website demos with real terminal examples.
 
-The readiness check is `StatBar --ready`. It returns a verdict that a script can act on. `--fleet` runs the same check across the Macs you name and prints one line for each. The swap-out finding is the new memory-pressure warning, and idle simulators are now counted apart from the ones with apps running in them. The snapshot, the machine-readable report that scripts read, gained a schema version plus readiness, network and toolchain fields, so a script can tell one release from the next.
+Under the hood, `StatBar --ready` prints clean scriptable status, while `--fleet` polls named machines row by row. Snapshot outputs picked up explicit schema versions, readiness verdicts, swap pressure flags and separate tallies distinguishing idle vs booted iPhone simulators.
 
-The change added 526 lines to the main source file and 112 to the resilience tests. I updated the user guide and the Gumroad page copy to match. A later commit put examples with real output, use cases and an FAQ on the site.
-
-I did not run the tests.
+Extending the main app added 526 lines plus 112 resilience test lines alongside refreshed guides, Gumroad descriptions, usage examples and FAQ tabs — though I didn't run the suite yet, leaving tests written and it isn't proven until they execute.

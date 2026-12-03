@@ -27,7 +27,7 @@ The 20-second cut compresses the exact arc — opening on "Everyone asks one per
 
 ### The mistake the inspection caught
 
-Duration and codec probes came back green, yet opening the contact sheet and inspecting single frames at 30 and 106 seconds caught an ugly layout mistake. On the first render, a lower caption bar covered the exact preview error the third scene existed to demonstrate. Recropping the frame and re-checking the 106-second still put both the error banner and caption clearly in frame. Because these stills are inspection frames from October 24 rather than a fresh Tuesday re-render, I haven't confirmed byte-for-byte against today's disk copy, though production notes record the recrop as final.
+Duration and codec probes came back green, yet opening the contact sheet and inspecting single frames at 30 and 106 seconds caught an ugly layout mistake. On the first render, a lower caption bar covered the exact preview error the third scene existed to demonstrate. Recropping the frame and re-checking the 106-second still put both the error banner and caption clearly in frame. Because these stills are inspection frames from October 24 and not a fresh Tuesday re-render, I haven't confirmed byte-for-byte against today's disk copy, though production notes record the recrop as final.
 
 ![A frame from the demo film showing a release notes preview failing with an error code and a caption beside it](snapdog-demo-film-preview-error-frame.png)
 

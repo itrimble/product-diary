@@ -3,12 +3,8 @@ project: Hermes Fleet
 title: Hermes Fleet Still Cannot Find the Laptop and NAS Memory Dips
 summary: My house assistant's morning report failed again, one laptop is still unreachable, and the NAS has less spare memory than at any earlier check.
 ---
-The laptop my house assistant cannot find was still missing on Halloween. Its 8 AM report came back marked as failed for yet another day, and only three of the five computers it expects answered when it counted them. Nothing it does is blocked, but a heavy job cannot be sent to a machine nobody can reach.
+Halloween closed the week identically for my house assistant: the Neo laptop stayed unreachable, morning health failed again, and only three of five household computers checked in — keeping light routines alive while heavy remote jobs won't dispatch yet.
 
-The latest head-count in `inventory/ssh-status.md` is stamped 03:01 on the 30th, so I have no fresh count from the 31st itself. It still shows the laptop `neo` as a failed name lookup, listed as unknown with a timeout. Back on the 23rd the same row read verified. The two `adgen` entries still time out against one dead address. After the [sixth miss on the 29th](/hermes-fleet/2026-10-29/), this changes nothing in the picture.
+`inventory/ssh-status.md` still shows timestamps from 03:01 on October 30 (meaning zero fresh census ran on the 31st), repeating the exact picture since [Thursday's sixth miss](/hermes-fleet/2026-10-29/): `neo` timed out on hostname resolution, `adgen` duplicates timed out together, `omarchy` stayed fine at `56,606` MB free, and NAS spare RAM ticked down again to `3,280` MB of `7,685` MB.
 
-The number I keep watching is the NAS's free memory. The inventory now reads 3,280 MB of 7,685 MB, the lowest figure yet, after 3,855 MB on the 23rd and 3,317 MB on the 29th. The `omarchy` box has 56,606 MB free of 64,208 MB, so it is not the problem.
-
-The summary written at 08:00 says `FAIL: ollama unreachable`, the same verdict as every morning this week. Its blocked list is unchanged too: the browser worker is still unbuilt, and nobody has watched the Telegram audio player in person.
-
-The only real edit in the working tree is in `scripts/podcast-config.json`, which gained a markdown preview mode set to `auto` and a 120-word minimum. They are uncommitted and I did not run the podcast engine to see what they do. I read the diff and the summary. I did not log into any machine, so I cannot say whether the laptop is asleep or gone.
+Morning 08:00 health stayed pinned on `FAIL: ollama unreachable` beside the unchanged unbuilt browser worker and untested Telegram player, while `scripts/podcast-config.json` keeps its uncommitted `auto` preview and 120-word settings unread — I didn't open direct SSH sessions today.

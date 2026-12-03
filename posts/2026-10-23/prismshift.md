@@ -4,13 +4,11 @@ title: Night Chorus Builds for Steam and Fails Its Own Release Check
 summary: Night Chorus, the crystal game formerly called Prism Shift, built a Linux candidate for Steam and wrote itself a release checklist that failed its first run.
 stats: Release check failures = 4 | New release scripts = 3
 ---
-Night Chorus, the crystal puzzle game that used to be called Prism Shift, took two steps towards its first release. There is now a version of the game built for Linux and aimed at Steam, and there is a release checklist that must pass before anything is submitted to a store. The checklist's first run failed four ways, which is the checklist working.
+Night Chorus, the puzzle game renamed from Prism Shift on [Wednesday](/prismshift/2026-10-21/), compiled its first Linux Steam build candidate Friday and immediately failed four items on its brand-new shipping preflight. That isn't a disaster; catching dead URLs and uncommitted files locally is exactly why a preflight checklist pays off, and it won't ship broken links.
 
 ![Terminal output of the Night Chorus release preflight showing four failures](night-chorus-release-preflight-four-failures.png)
 *The Night Chorus release preflight run on 23 October 2026, listing four failures: uncommitted files, two dead addresses, and no recorded gate pass.*
 
-The four failures, read straight off the preflight: six tracked files sat uncommitted; the privacy and support addresses in the store metadata still pointed at the old game's web address, which no longer exists; and no test gate had been recorded for that exact state of the code. The renamed site already serves both pages, so the fix is metadata, not machinery. My own rule is that nothing is submitted with a dead privacy link, so that one failure alone would have stopped a submission.
+Reading straight off the failure log: six tracked files sat uncommitted, privacy and support URLs still pointed at deleted Prism Shift domains, and zero clean commit-level gate pass existed yet. Updating store metadata fixes those dead links at once since the renamed domain already serves both routes.
 
-The plumbing is three scripts under `scripts/ship/`: a read-only preflight, a gate that records a pass or fail for one exact commit, and a release script that stops at the plan unless told to continue, with a runbook in `release/RELEASE.md`. The project's own notes, until this week, claimed the game was not even under version control; this is the correction. The morning half of the day built the Linux candidate and resolved the exported audio, so the build actually carries its music. Nothing was submitted, and the archive and upload steps in the release script remain unrun, waiting for a run with me watching.
-
-The rename to Night Chorus happened on [Wednesday](/prismshift/2026-10-21/), along with the fused pieces and the multi-stage bosses; today's work is what puts that game in front of a store.
+Three scripts under `scripts/ship/` pair preflight audits, commit-locked gate records and step-gated uploads documented in `release/RELEASE.md` (correcting older notes that still claimed no git repo existed), while Linux binaries pack full audio cleanly without running store submission yet.

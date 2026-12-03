@@ -1,17 +1,13 @@
 ---
 project: QixForge
 title: Lightfence Story Films Now Open With Each Stage
-summary: Lightfence's story films now unlock with each stage and can be rewatched, and the version sent for App Store review was updated.
+summary: Lightfence's story films now open with each stage and can be rewatched, and the version sent for App Store review was updated.
 ---
-Lightfence, the game that used to be called QixForge, now keeps its story films on a shelf. Reach a stage and its film opens, and you can come back to it whenever you like. That shelf was the headline, but the achievement audit found something bigger: fourteen of them tracked things the game never recorded, so nobody could have earned them. They all work now, and each one is described as it actually behaves. Build 1003 went to App Store review.
+Lightfence, introduced in [the rename dev diary](/lightfence-dev-diary/2026-10-14/) after [Apple TV menu scaling](/qix-swift/2026-10-15/), now archives story cinematics onto a rewatchable Films shelf as you reach each sector. That shelf wasn't the biggest catch, though: auditing achievements turned up fourteen badges tracking fields the game never saved, so nobody could've earned them. All fourteen now match live behavior, and build 1003 went off to App Store review.
 
-The film shelf came with 808 new lines in the string catalog so it reads in every language, and with a unit test and a UI test for the rule about when a film opens. Four sector rules got their own short films: Ice Spires, Void Horizon, Chrono Rift and Eclipse Citadel. Each is acted out on a miniature board running the game's real numbers.
+Shipping the film shelf added 808 localization lines plus unit and UI tests verifying progression opens, alongside four miniature simulation-driven rule films covering Ice Spires, Void Horizon, Chrono Rift and Eclipse Citadel.
 
-In play, a guardian's arrival now darkens the world and names the creature. The game holds still for 2.4 seconds while that happens, and a tap skips it. This staging is off for scripted tests unless a launch option asks for it. Left alone, the title screen alternates between a short film and the showcase.
-
-The achievement audit also redrew the badges so they stay sharp, and a new piece of code fills the missing measures in from the save. Smaller items: the Mac window now fits the guardian bar and Core XP, the store text says guardians are trapped and not phased, and version 1.2 has What's New notes in every language.
-
-I ran none of the tests, and review has not answered yet.
+In gameplay, guardian entrances dim arenas cleanly for a tappable 2.4-second beat (skipped under automated runs unless explicitly flagged), while idle title menus rotate between trailers and showcases. Refreshed sharp badge art, save-state backfills, guardian bar spacing on Mac windows and multi-language 1.2 store notes round out the build — though tests didn't execute before upload and review hasn't replied yet.
 
 ![The QixForge title screen on a phone simulator](qix-swift.png)
 *The Lightfence title menu on a phone simulator, with Continue, New Campaign, Endless and Light Core. Screenshot added to the diary on 22 October 2026.*

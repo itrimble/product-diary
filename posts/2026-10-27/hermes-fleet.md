@@ -3,12 +3,8 @@ project: Hermes Fleet
 title: Hermes Fleet Fails Its Morning Check for a Fourth Day
 summary: My house assistant's morning health report failed again and its head-count still cannot reach one laptop, but the other three machines answered normally.
 ---
-For a fourth morning running, my house assistant's health report came back marked as failed, and the same laptop was still missing from its overnight head-count. Three of the five computers it knows about answered and two never did. Nothing the assistant does is blocked by this, but a heavy job cannot be sent to a machine nobody can reach.
+For a fourth consecutive morning my house assistant's health script logged failure while the exact same laptop dropped off its overnight census. Three hosts answered cleanly while two didn't respond, leaving ordinary tasks unaffected while blocking heavy remote jobs until reachable machines recover.
 
-The re-survey ran at 03:01 on the 27th. In `inventory/ssh-status.md` the laptop `neo` is still a failed name lookup with every capability column reading unavailable. The two dead `adgen` entries still time out. The NAS reported 3,285 MB free of 7,685 MB, down from 3,855 MB on the 23rd and 3,441 MB on the 26th. That slide is the number I keep watching.
+Tuesday's 03:01 `inventory/ssh-status.md` kept `neo` unreachable on hostname lookup beside two timing-out `adgen` duplicates, while NAS spare RAM kept sliding — `3,855` MB on the 23rd, `3,441` MB on the 26th, and `3,285` MB out of `7,685` MB on the 27th.
 
-The 08:00 summary says `FAIL: ollama unreachable`, the verdict from the [26th](/hermes-fleet/2026-10-26/) again. Its lists are the same too: the browser worker is still unbuilt, and nobody has watched the Telegram player in the flesh. The summary's unfinished list is therefore unchanged since Sunday.
-
-One small difference turned up in the files: the survey no longer lists two network ranges it listed on the 23rd. I do not know why.
-
-I read the inventory files, the diff and the summary. I did not log into any machine, so I cannot say whether the laptop is asleep or gone. The changes are still uncommitted.
+Health logs matched [Monday's check](/hermes-fleet/2026-10-26/) with `FAIL: ollama unreachable` and identical unfinished items (unbuilt browser worker, unseen Telegram player), alongside two previously surveyed network ranges missing silently from uncommitted inventory files — I didn't log straight into any box to verify more.
