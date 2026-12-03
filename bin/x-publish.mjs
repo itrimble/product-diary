@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
@@ -10,6 +11,8 @@ import { pathToFileURL } from 'node:url';
 export const DEFAULT_CONFIG_DIR = path.join(os.homedir(), '.config', 'product-diary');
 export const DEFAULT_X_ENV_PATH = process.env.X_ENV_PATH || path.join(DEFAULT_CONFIG_DIR, 'x-env');
 export const DEFAULT_LEDGER_PATH = process.env.X_LEDGER_PATH || path.join(DEFAULT_CONFIG_DIR, 'x-ledger.json');
+export const DEFAULT_OAUTH2_SCOPES = ['tweet.read', 'tweet.write', 'users.read', 'media.write', 'offline.access'];
+export const DEFAULT_OAUTH2_REDIRECT_URI = 'http://127.0.0.1:8080/callback';
 
 export const MAX_POST_LENGTH = 280;
 export const MAX_THREAD_POSTS = 10;
@@ -309,6 +312,93 @@ async function oauth2Fetch(url, init = {}, creds, options = {}) {
     res = await fetchFn(url, withBearer());
   }
   return res;
+}
+
+/** Generate a PKCE S256 verifier, challenge, and CSRF state token. */
+export function createPkcePair() {
+  const codeVerifier = crypto.randomBytes(32).toString('base64url');
+  const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+  const state = crypto.randomBytes(16).toString('hex');
+  return { codeVerifier, codeChallenge, state };
+}
+
+/** Build the X OAuth 2.0 PKCE authorization URL. */
+export function buildOAuth2AuthorizeUrl({
+  clientId,
+  redirectUri = DEFAULT_OAUTH2_REDIRECT_URI,
+  scopes = DEFAULT_OAUTH2_SCOPES,
+  state,
+  codeChallenge,
+}) {
+  if (!clientId) throw new Error('clientId is required for buildOAuth2AuthorizeUrl');
+  const params = new URLSearchParams({
+    response_type: 'code',
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    scope: Array.isArray(scopes) ? scopes.join(' ') : String(scopes),
+    state,
+    code_challenge: codeChallenge,
+    code_challenge_method: 'S256',
+  });
+  return `https://x.com/i/oauth2/authorize?${params.toString()}`;
+}
+
+/** Exchange an OAuth 2.0 PKCE authorization code for tokens and persist atomically at mode 600. */
+export async function exchangeOAuth2Code({
+  code,
+  codeVerifier,
+  redirectUri = DEFAULT_OAUTH2_REDIRECT_URI,
+  creds,
+  envPath = DEFAULT_X_ENV_PATH,
+  fetchFn = globalThis.fetch,
+}) {
+  if (!code || !codeVerifier) {
+    throw new Error('Both code and codeVerifier are required for exchangeOAuth2Code');
+  }
+  if (!creds?.clientId) {
+    throw new Error('X_CLIENT_ID is required in creds or x-env');
+  }
+
+  const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+  const body = new URLSearchParams({
+    grant_type: 'authorization_code',
+    code,
+    redirect_uri: redirectUri,
+    code_verifier: codeVerifier,
+    client_id: creds.clientId,
+  });
+  if (creds.clientSecret) {
+    const basic = Buffer.from(`${creds.clientId}:${creds.clientSecret}`).toString('base64');
+    headers.Authorization = `Basic ${basic}`;
+  }
+
+  const res = await fetchFn('https://api.x.com/2/oauth2/token', {
+    method: 'POST',
+    headers,
+    body,
+  });
+  if (!res.ok) {
+    throw new Error(`X OAuth 2.0 code exchange failed (${res.status}): ${await res.text()}`);
+  }
+  const data = await res.json();
+  if (!data?.access_token) {
+    throw new Error('X OAuth 2.0 token response did not include access_token');
+  }
+
+  const expiresInSec = Number(data.expires_in) || 7200;
+  const expiresAt = new Date(Date.now() + Math.max(60, expiresInSec - 60) * 1000).toISOString();
+  const scopes = data.scope || DEFAULT_OAUTH2_SCOPES.join(' ');
+
+  if (envPath) {
+    saveXEnvUpdates(envPath, {
+      X_OAUTH2_ACCESS_TOKEN: data.access_token,
+      ...(data.refresh_token ? { X_OAUTH2_REFRESH_TOKEN: data.refresh_token } : {}),
+      X_OAUTH2_EXPIRES_AT: expiresAt,
+      X_OAUTH2_SCOPES: scopes,
+    });
+  }
+
+  return { ok: true, scopes, expiresAt };
 }
 
 /** Compute deterministic SHA-256 content hash for duplicate prevention. */
@@ -1250,6 +1340,132 @@ async function runSetupAuth() {
   console.log(`AUTH OK (${check.authType}) @${u.username || 'unknown'} (id=${u.id || 'unknown'})`);
 }
 
+function readXClientCreds(envPath = DEFAULT_X_ENV_PATH) {
+  if (!fs.existsSync(envPath)) {
+    throw new Error(`Missing ${envPath}; run "node bin/x-publish.mjs --setup-auth" first`);
+  }
+  const mode = fs.statSync(envPath).mode & 0o777;
+  if (mode !== 0o600) {
+    throw new Error(`Refusing to read ${envPath}: file mode is ${mode.toString(8)}, expected 600`);
+  }
+  const values = {};
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith('#') || !t.includes('=')) continue;
+    const eq = t.indexOf('=');
+    values[t.slice(0, eq).trim()] = t.slice(eq + 1).trim();
+  }
+  if (!values.X_CLIENT_ID) {
+    throw new Error(`${envPath} is missing X_CLIENT_ID`);
+  }
+  return {
+    clientId: values.X_CLIENT_ID,
+    clientSecret: values.X_CLIENT_SECRET || '',
+    handle: values.X_HANDLE || '',
+  };
+}
+
+async function runOAuth2Login({
+  redirectUri = DEFAULT_OAUTH2_REDIRECT_URI,
+  scopes = DEFAULT_OAUTH2_SCOPES,
+  noOpen = false,
+} = {}) {
+  const creds = readXClientCreds(DEFAULT_X_ENV_PATH);
+  const { codeVerifier, codeChallenge, state } = createPkcePair();
+  const authorizeUrl = buildOAuth2AuthorizeUrl({
+    clientId: creds.clientId,
+    redirectUri,
+    scopes,
+    state,
+    codeChallenge,
+  });
+
+  const parsedRedirect = new URL(redirectUri);
+  const port = Number(parsedRedirect.port) || 8080;
+  const host = parsedRedirect.hostname || '127.0.0.1';
+  const expectedPath = parsedRedirect.pathname || '/callback';
+
+  const callbackPromise = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      server.close();
+      reject(new Error('Timed out after 5 minutes waiting for X OAuth 2.0 callback'));
+    }, 300000);
+
+    const server = http.createServer((req, res) => {
+      try {
+        const reqUrl = new URL(req.url || '/', `http://${host}:${port}`);
+        if (reqUrl.pathname !== expectedPath) {
+          res.writeHead(404, { 'Content-Type': 'text/plain' });
+          res.end('Not found');
+          return;
+        }
+        const errorParam = reqUrl.searchParams.get('error');
+        const errorDesc = reqUrl.searchParams.get('error_description');
+        if (errorParam) {
+          res.writeHead(400, { 'Content-Type': 'text/plain' });
+          res.end(`Authorization rejected: ${errorParam} ${errorDesc || ''}`.trim());
+          clearTimeout(timer);
+          server.close();
+          reject(new Error(`X authorization returned error: ${errorParam} (${errorDesc || 'no description'})`));
+          return;
+        }
+        const gotState = reqUrl.searchParams.get('state');
+        const code = reqUrl.searchParams.get('code');
+        if (gotState !== state || !code) {
+          res.writeHead(400, { 'Content-Type': 'text/plain' });
+          res.end('Invalid state or missing code.');
+          clearTimeout(timer);
+          server.close();
+          reject(new Error('OAuth callback failed state or code validation'));
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end('<html><body><h2>Authorized! You can close this tab.</h2></body></html>');
+        clearTimeout(timer);
+        server.close();
+        resolve(code);
+      } catch (err) {
+        clearTimeout(timer);
+        server.close();
+        reject(err);
+      }
+    });
+
+    server.on('error', (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
+    server.listen(port, host, () => {
+      console.log(`Listening on ${redirectUri} for X OAuth 2.0 callback...`);
+      console.log(`Authorize URL:\n${authorizeUrl}`);
+      if (!noOpen && process.platform === 'darwin') {
+        try {
+          execFileSync('open', [authorizeUrl], { stdio: 'ignore' });
+        } catch {
+          // User can still open the printed URL manually.
+        }
+      }
+    });
+  });
+
+  const code = await callbackPromise;
+  const exchanged = await exchangeOAuth2Code({
+    code,
+    codeVerifier,
+    redirectUri,
+    creds,
+    envPath: DEFAULT_X_ENV_PATH,
+  });
+
+  const check = await verifyAuth();
+  if (!check.ok) {
+    console.error(`AUTH FAIL (${check.authType || 'oauth2'}): ${check.error}`);
+    process.exit(1);
+  }
+  const u = check.user || {};
+  console.log(`AUTH OK (${check.authType}) @${u.username || 'unknown'} (id=${u.id || 'unknown'}) scopes=${exchanged.scopes}`);
+}
+
 function parseCliArgs(argv) {
   const args = { _: [] };
   for (let i = 0; i < argv.length; i += 1) {
@@ -1257,6 +1473,9 @@ function parseCliArgs(argv) {
     if (tok === '--dry-run') args.dryRun = true;
     else if (tok === '--verify-auth') args.verifyAuth = true;
     else if (tok === '--setup-auth') args.setupAuth = true;
+    else if (tok === '--oauth2-login') args.oauth2Login = true;
+    else if (tok === '--no-open') args.noOpen = true;
+    else if (tok === '--redirect-uri') args.redirectUri = argv[++i];
     else if (tok === '--delete') args.deleteId = argv[++i];
     else if (tok === '--skip-url-check') args.skipUrlCheck = true;
     else if (tok === '--allow-duplicate') args.allowDuplicate = true;
@@ -1273,6 +1492,13 @@ async function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.setupAuth) {
     await runSetupAuth();
+    process.exit(0);
+  }
+  if (args.oauth2Login) {
+    await runOAuth2Login({
+      redirectUri: args.redirectUri || DEFAULT_OAUTH2_REDIRECT_URI,
+      noOpen: Boolean(args.noOpen),
+    });
     process.exit(0);
   }
   if (args.verifyAuth) {
@@ -1292,7 +1518,7 @@ async function runCli() {
   }
   if (args.help || (args._.length === 0 && !args.pack)) {
     console.log(
-      'Usage: node bin/x-publish.mjs [--setup-auth] [--verify-auth] [--delete <tweet-id>] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
+      'Usage: node bin/x-publish.mjs [--setup-auth] [--oauth2-login] [--verify-auth] [--delete <tweet-id>] [--dry-run] [--skip-url-check] [--allow-duplicate] [--transport auto|api|bird] (--pack <file.json> | <draft.json>)',
     );
     process.exit(0);
   }
