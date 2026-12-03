@@ -64,6 +64,9 @@ Don't obscure ordinary tools behind generic circumlocutions to dodge technical j
    - Stills prove numbers, UI states, and before/after deltas; every image needs real alt text and an italic caption with what it shows and when it was captured.
    - Video clips and animations (including `lab-remotion-clips`) are for real motion or clear visual comparisons — never decorative loops.
    - For multi-agent game and engine comparisons (see `/local-build-compare`): keep fixture art, terrain textures, and kit previews strictly separate from live game screenshots; stamp frame captions with source path, mtime, seed, and turn so a zoomed camera isn't mislabeled as a full world; run comparison generators from `/tmp` so they never drop bytecode into an active agent checkout; and verify `naturalWidth > 0` plus non-zero canvas bitmaps in a browser before treating any comparison page as ready.
+4. **The 3-Second Stranger Test (X.com & social hooks):**
+   - Lead with a problem any builder recognizes plus the concrete surprise or number—never open Post 1 with internal slash commands (`/foo-bar`), private machine names (`strix2`), or raw level IDs (`Pa2_PrisonExit`) without plain-English context.
+   - Stick to one clear idea per post, and move the blog link into the automated reply so the hook reads cleanly on its own.
 
 ---
 

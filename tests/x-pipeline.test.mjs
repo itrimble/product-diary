@@ -6,6 +6,7 @@ import test from 'node:test';
 import {
   buildOAuth1Header,
   checkPacing,
+  deleteTweet,
   loadXEnv,
   publishDraft,
   recordPublished,
@@ -550,4 +551,34 @@ test('verifyAuth calls GET /2/users/me with OAuth 2.0 credentials', async () => 
   assert.equal(res.user.username, 'itrimble');
   assert.equal(calls[0].url, 'https://api.x.com/2/users/me');
   assert.equal(calls[0].auth, 'Bearer tok_verify');
+});
+
+test('Gate 2 Stranger Test rejects slash commands in Post 1 and deleteTweet calls DELETE /2/tweets/:id', async () => {
+  const slashRes = await validateXDraft(
+    {
+      lane: 'local-ai',
+      posts: [{ text: 'Built /local-build-compare to inspect builds directly from disk.' }],
+    },
+    { skipUrlCheck: true, ledger: { version: 1, entries: [] } },
+  );
+  assert.equal(slashRes.ok, false);
+  assert.match(slashRes.errors.join(' | '), /internal slash command/);
+
+  const calls = [];
+  const delRes = await deleteTweet('https://x.com/itrimble/status/2128512287942045777', {
+    creds: {
+      authType: 'oauth2',
+      clientId: 'cid123',
+      oauth2AccessToken: 'tok_del',
+    },
+    fetchFn: async (url, init) => {
+      calls.push({ url, method: init.method, auth: init.headers?.Authorization });
+      return { ok: true, status: 200, json: async () => ({ data: { deleted: true } }) };
+    },
+  });
+  assert.equal(delRes.ok, true);
+  assert.equal(delRes.tweetId, '2128512287942045777');
+  assert.equal(calls[0].method, 'DELETE');
+  assert.equal(calls[0].url, 'https://api.x.com/2/tweets/2128512287942045777');
+  assert.equal(calls[0].auth, 'Bearer tok_del');
 });

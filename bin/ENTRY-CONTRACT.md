@@ -32,9 +32,10 @@ stats: Label = value | ...     # optional; real numbers only, rendered as the
 ---
 ```
 
-No other keys beyond `title`, `format`, `stats` and `category`, all optional. `category` is a slug from
+No other keys beyond `title`, `format`, `stats`, `category` and `tags`, all optional. `category` is a slug from
 `categories.json` and overrides the category the entry's project belongs to (the site files each project under one
-category; leave it out unless the story belongs elsewhere). The build derives a
+category; leave it out unless the story belongs elsewhere). `tags` is an optional comma-separated list of topic slugs
+from `tags.json` added ahead of automatic tag matching (up to 4 total per entry). The build derives a
 title otherwise, except that **entries from 2026-10-24 need a real `title`**: 30-62 characters naming the project and
 what happened ("StatBar 1.7 Can Now Slim Down Phone Simulators"), because it is the page title in search results. A
 project-and-date stamp is rejected.

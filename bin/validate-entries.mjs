@@ -263,7 +263,7 @@ const GENERIC_IMAGE = /^(img|image|shot|screenshot|screen|photo|pic|picture|capt
 // Does an internal link point at a page that will exist?
 function internalLinkOk(href) {
   const u = href.split("#")[0];
-  if (/^\/(category|assets|fonts)\//.test(u) || u === "/" || u === "/feed.xml" || u.startsWith("/learning-to-sell")) return true;
+  if (/^\/(category|tag|tags|assets|fonts)\//.test(u) || u === "/" || u === "/tags/" || u === "/feed.xml" || u.startsWith("/learning-to-sell")) return true;
   let m = u.match(/^\/(\d{4}-\d{2}-\d{2})\/$/);
   if (m) return fs.existsSync(path.join(ROOT, "posts", m[1]));
   m = u.match(/^\/([a-z0-9-]+)\/(\d{4}-\d{2}-\d{2})\/$/);
@@ -429,7 +429,7 @@ for (const f of entries) {
     continue;
   }
   for (const k of Object.keys(meta)) {
-    if (!["project", "summary", "title", "format", "stats", "category"].includes(k)) bad(f, `unexpected frontmatter key "${k}"`);
+    if (!["project", "summary", "title", "format", "stats", "category", "tags"].includes(k)) bad(f, `unexpected frontmatter key "${k}"`);
   }
   // Opt-in long form. It relaxes shape only: length, paragraph count, headings,
   // em dashes and fence length. Every rule about substance still applies - the
@@ -446,6 +446,13 @@ for (const f of entries) {
     let known = [];
     try { known = JSON.parse(fs.readFileSync(path.join(ROOT, "categories.json"), "utf8")).categories.map((c) => c.slug); } catch {}
     if (!known.includes(meta.category)) bad(f, `category "${meta.category}" is not in categories.json (${known.join(", ")})`);
+  }
+  if (meta.tags !== undefined) {
+    let knownTags = [];
+    try { knownTags = JSON.parse(fs.readFileSync(path.join(ROOT, "tags.json"), "utf8")).tags.map((t) => t.slug); } catch {}
+    for (const rawTag of meta.tags.split(",").map((s) => s.trim()).filter(Boolean)) {
+      if (!knownTags.includes(rawTag)) bad(f, `tag "${rawTag}" is not in tags.json (${knownTags.join(", ")})`);
+    }
   }
   const LONG = meta.format === "longform";
   const STORY = meta.project === DAILY_STORY;

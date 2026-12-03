@@ -59,6 +59,31 @@ test("build.mjs renders series navigation and reciprocal backlinks", () => {
   assert.match(olderHtml, /Follow-ups &amp; mentions/);
 });
 
+test("build.mjs builds topic tags, /tags/, /tag/<slug>/, SEO meta tags, and search index tags with zero unmapped projects", () => {
+  const res = spawnSync(process.execPath, [path.join(repo, "build.mjs")], { cwd: repo, encoding: "utf8" });
+  assert.equal(res.status, 0, res.stdout + res.stderr);
+  assert.doesNotMatch(res.stderr, /note: no category for/);
+  assert.match(res.stdout, /14 tags/);
+
+  const tagsIndex = fs.readFileSync(path.join(repo, "dist/tags/index.html"), "utf8");
+  assert.match(tagsIndex, /<h1>Topics<\/h1>/);
+  assert.match(tagsIndex, /href="\/tag\/strix-halo\/"/);
+
+  const strixTag = fs.readFileSync(path.join(repo, "dist/tag/strix-halo/index.html"), "utf8");
+  assert.match(strixTag, /<h1>#strix-halo<\/h1>/);
+
+  const recompTag = fs.readFileSync(path.join(repo, "dist/tag/retro-recomp/index.html"), "utf8");
+  assert.match(recompTag, /<h1>#retro-recomp<\/h1>/);
+
+  const articleHtml = fs.readFileSync(path.join(repo, "dist/strix-halo-iommu/2026-11-30/index.html"), "utf8");
+  assert.match(articleHtml, /<meta property="article:tag" content="Strix Halo">/);
+  assert.match(articleHtml, /<ul class="tag-list"/);
+  assert.match(articleHtml, /href="\/tag\/strix-halo\/">#strix-halo<\/a>/);
+
+  const searchJson = JSON.parse(fs.readFileSync(path.join(repo, "dist/search.json"), "utf8"));
+  assert.ok(searchJson.every((item) => Array.isArray(item.g) && item.g.length >= 1 && item.g.length <= 4));
+});
+
 test("sync-editor-rules.py is idempotent across installed editor configs", t => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "diary-sync-"));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));

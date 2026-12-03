@@ -56,7 +56,7 @@
     if (!term || !idx) { out.hidden = true; return; }
     var words = term.split(/\s+/);
     var hits = idx.filter(function (r) {
-      var hay = (r.t + " " + r.s + " " + r.p + " " + r.c).toLowerCase();
+      var hay = (r.t + " " + r.s + " " + r.p + " " + r.c + " " + (r.g ? r.g.join(" ") : "")).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) > -1; });
     }).slice(0, 7);
     open(hits);
