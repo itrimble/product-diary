@@ -47,7 +47,7 @@ That scrolling capture test is still worth saving properly. Driving the real Mac
 | Unit tests for the stitching code | 6 of 6 passed |
 | Scroll with no overlap | Refused, so a bad frame cannot corrupt the picture |
 
-Even the September film shoot notes paid off by preserving real mistakes: signing a fresh test build on September 16 revoked macOS screen-recording permissions mid-shoot, capturing Terminal under a permission dialog while reading a half-saved fixture. All of those numbers reflect September runs rather than fresh Monday tests, and neither deck was rebuilt ([SnapDog entry](/snapdog/2026-10-26/)).
+Even the September film shoot notes paid off by preserving real mistakes: signing a fresh test build on September 16 revoked macOS screen-recording permissions mid-shoot, capturing Terminal under a permission dialog while reading a half-saved fixture. All of those numbers reflect September runs instead of fresh Monday tests, and neither deck was rebuilt ([SnapDog entry](/snapdog/2026-10-26/)).
 
 ## The diary that writes this blog failed over twice
 

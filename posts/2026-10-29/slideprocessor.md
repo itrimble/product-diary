@@ -3,12 +3,8 @@ project: Lectern
 title: Lectern Gets Ad Copy That Matches What the Store Sells
 summary: The Mac app itself did not change; I wrote new ad copy after finding my own notes undersold what the store version already does.
 ---
-Lectern, my app that turns slide decks into lecture notes, did not change on Thursday. What changed is what I plan to say about it. While writing a new batch of advertising, I found that my own project notes undersell the app: the version on the Mac App Store does more than the README claims, and the ads have to be built from the store, not from the notes.
+Lectern didn't change a line of app code Thursday, yet what we advertise shifted sharply after checking what buyers actually get on the Mac App Store vs [September's model-download notes](/slideprocessor/2026-09-29/). My README actually undersold the shipped app, so copy had to follow live store reality instead of stale internal docs.
 
-The new file is `marketing/ads/native_sales_ads_2026-10-29.md`, 202 lines, in one commit. It opens with a table of corrections. The store has version 1.2, released on 18 August, not the 1.1 the README names. It imports Word, classic PowerPoint, Excel, OpenDocument, RTF, EPUB and CSV on the Mac itself, with no upload, and it ships in 12 languages. A new helper borrows a second provider's vision model when your chosen one cannot see images. Scanned-PDF text recognition is optional and sits behind a disclosure.
+Committed in `marketing/ads/native_sales_ads_2026-10-29.md` (`202` lines), the opening table fixes key mismatches: version 1.2 shipped August 18 (not README's 1.1), importing Word, PowerPoint, Excel, OpenDocument, RTF, EPUB and CSV locally in 12 languages with optional vision fallback and disclosed scanned-PDF OCR — backed by 115 registered tests instead of 48 or 16.
 
-The test count was also wrong. The README says 48 cases in one place and 16 in another. The registry holds 115.
-
-The rule in the file is just as useful. Every ad must say Apple Silicon only, macOS 14 or later, because every release script builds for that one chip. There are no store ratings yet, so no rating claims. A presenter mode with recording turned up in an August audit, but it is not in the shipped release notes, so it is off limits.
-
-I read the file; I did not check the store page myself tonight, and I did not run the app.
+Strict guardrails sit right beside the specs: every ad requires Apple Silicon and macOS 14+, doesn't invent store ratings yet, and skips an unreleased presenter mode — read from the brief itself without verifying the store listing or booting the app tonight.

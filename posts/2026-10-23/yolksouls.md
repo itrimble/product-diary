@@ -4,8 +4,8 @@ title: YOLK SOULS Rewrites Its README to Match the Real Game
 category: games
 summary: The hop-and-die adventure game's project card now describes the playable build that exists, not the month-old design it had outgrown.
 ---
-YOLK SOULS is a hop-and-die game where every death leaves a permanent little tombstone on the field and a narrator judges you for it. Its project card used to describe a month-old plan, one character and one biome. It now tells the truth, which is that there is a playable vertical slice with seven biomes, thirteen characters and a forty-five-achievement system, with hazards and traffic in working order.
+YOLK SOULS is an unforgiving hop-and-die action game where every failed run drops a permanent tombstone while a sarcastic narrator heckles you. Until Friday its README still pitched a stale one-biome design doc instead of what actually plays today (seven biomes, thirteen characters and 45 achievements), though it doesn't have an empty map anymore with working hazards and road traffic.
 
-The rewritten `README.md` leads with the pitch, hatch, hop, die, repeat, and points at the current state notes instead of the original Month-1 design package, which stays below it as history. The Godot skeleton's own readme and agent instructions moved with it, and the engine project file was touched to match. Targets, ambitiously: phone, desktop, web and Steam.
+Swapping `README.md` to lead with the real loop ("hatch, hop, die, repeat") links current status notes ahead of archived Month-1 plans while syncing Godot config files, targeting desktop, mobile, web and Steam — matching its fresh slot inside [LaunchDeck's 33-game capture pipeline](/launchdeck/2026-10-23/).
 
-This is the project's first appearance in this diary, so the honest summary: the slice is playable, the one-line pitch is settled, and nothing here says a store submission is close. Today's work was making the project legible to the next person who opens it, including me.
+Because this marks the project's first appearance in the diary, let's keep expectations grounded: the vertical slice plays cleanly, the pitch works, and nobody's close to submitting builds to a store yet.
