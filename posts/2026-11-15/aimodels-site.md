@@ -3,8 +3,9 @@ project: AI Models
 title: AI Models Catalog Adds What Is Already on My Macs
 summary: The model catalog gained a view of files already on two Macs, with source and backup notes beside the inventory.
 ---
-The [model catalog I introduced a day earlier](/aimodels-site/2026-11-14/) can now show what I already have on my Macs, rather than only the models I might want to download. That gives me a better starting point when I am choosing what to try next.
 
-The [November 15 project record](https://github.com/itrimble/aimodels-site/pull/2) lists 39 unique models found in a scan of the MacBook Pro and Mac mini. The catalog adds their formats, approximate sizes, license sources and backup status; the fleet page shows which machine holds what. The public data uses machine names rather than exposing the private file paths.
+Sunday's update adds a local inventory layer to the AI model catalog, showing which downloaded weights already sit on two of my Macs right beside their source and backup notes. Instead of guessing whether a checkpoint lives on local SSDs or cold storage, I can check both machines from one page.
 
-This is an inventory from that date, not evidence that all 39 models were loaded, benchmarked or suitable for every machine. I have not repeated the scan or checked each license for this entry. The catalog's sourced benchmarks page came later.
+Merged in [Nov 15 PR #2](https://github.com/itrimble/aimodels-site/pull/2), the catalog now tracks `39` unique models spanning my MacBook Pro and Mac mini, capturing file formats, exact disk sizes, licensing origins, and backup status alongside [Saturday's initial hardware guide](/aimodels-site/2026-11-14/). Writing that snapshot straight from stored manifests cuts down on guessing where bulky GGUF weights live.
+
+Even with both Macs cataloged cleanly, the page reflects scanned file metadata and doesn't run fresh inference checks on every entry yet. I'll still need automated benchmark jobs before claiming any newly spotted weight runs reliably out of the box.

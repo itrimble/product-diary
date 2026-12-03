@@ -3,10 +3,8 @@ project: SnapDog
 title: SnapDog Learns to Import Loom Videos on Mac and Linux
 summary: SnapDog can now bring in a Loom video, from a share link or a downloaded file, on the Mac, on Linux and in its reel-making studio.
 ---
-SnapDog can now take in a Loom video. Paste a public Loom share link, or choose a video file you already downloaded from Loom, and SnapDog keeps a local copy and lists it in History as a recording tagged "loom". The reel-making studio can add it as a clip too. That matters because a lot of screen recordings in the wild live on Loom, and until now they could not be pulled into SnapDog's own editor.
+SnapDog now imports Loom videos directly from share links or downloaded files into History tagged "loom" across macOS, Linux and Creator Studio — solving a common gap since [Sunday's tutorial debug pass](/snapdog/2026-11-01/) whenever customer clips already live on Loom.
 
-The work sits in three new Swift files for link parsing, resolving and importing, plus a Python backend for the Linux version and a matching tool for the studio's automation servers. The link parser only accepts `loom.com/share` and `loom.com/embed` addresses with a 32-character id and rejects everything else with a message. If Loom only offers a stream and not a file, SnapDog says so and asks for the downloaded MP4. The same commit restored Auto-Scroll to the live capture menu, corrected the README's destination count to 18, and made the studio build script run under the older bash that macOS ships.
+Three new Swift parsers alongside Python Linux and Studio backends accept valid 32-character `loom.com/share` and `loom.com/embed` links cleanly (requesting manual MP4 downloads whenever streams aren't direct files), while restoring Auto-Scroll captures, correcting README destination counts to `18` and fixing Studio bash portability.
 
-Tests are lopsided. The Linux unit tests passed. The Mac Loom tests, 125 lines of them, had not finished running when the commit was made, and I did not run them tonight. Treat the Mac side as written, not proven. Resolving a link depends on an unofficial Loom address, so it could break without warning.
-
-On Linux, the simulator build script now reads its version from the package file instead of a hard-coded 0.2.57, after the package was rebuilt as 0.2.58. The porting log says plainly that an install on the Omarchy machine was not observed.
+Verification splits sharply: Linux tests passed (`0.2.58`), whereas `125` lines of Swift Loom checks hadn't run at commit time, making macOS untested — plus relying on unofficial Loom endpoints risks breaking later, and Omarchy package installs weren't tested live.

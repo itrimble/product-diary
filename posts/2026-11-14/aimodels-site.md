@@ -3,8 +3,9 @@ project: AI Models
 title: AI Models Gets a Catalog and a Hardware Fit Guide
 summary: A new catalog brings local AI models, hardware fit, licenses and practical recipes together in one place.
 ---
-I put my local AI model notes into a site I can browse. It brings the models, the computers they might fit on, their licenses and some recipes together, so I do not have to search through a pile of separate notes every time I want to try one.
 
-The [first version was merged on November 14](https://github.com/itrimble/aimodels-site/pull/1). Its recorded catalog had 28 model entries and seven fleet records, with a page for each model plus hardware, use-case, recipe and license pages. Those are inventory records and fit guidance, not proof that every model had been run or every license independently cleared. The catalog gained a separate page of sourced speed measurements a week later.
+I launched a new model catalog site on Saturday to pull together my scattered notes on local weights, hardware fit, software licenses, and practical setup recipes—building on earlier hardware experiments like [the PlayStation AI cluster test](/ps5-ai-cluster/2026-10-17/). Instead of digging through terminal notes every time a Mac or Linux box needs a fresh runner, everything now shares one browsable reference.
 
-The original version is recorded in the project's history and pull request. I have not reconstructed its deployed pages or repeated its hardware checks for this entry; the live catalog has continued to change since then.
+Landed in [PR #1](https://github.com/itrimble/aimodels-site/pull/1), the initial release indexes `28` local AI models alongside `7` fleet hardware records, with dedicated pages covering memory fit by machine, common workloads, reproducible recipes, and plain license summaries. Having exact hardware constraints laid out beside each weight avoids pulling massive checkpoints onto machines without headroom.
+
+Listing license fields and hardware limits in one place doesn't act as legal advice or verified runtime proof across every node. Automated benchmark tables also weren't built yet on Saturday, sitting next in queue once inventory details catch up.

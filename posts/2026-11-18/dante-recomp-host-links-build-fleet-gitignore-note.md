@@ -1,7 +1,7 @@
 ---
 project: Daily Story
 title: Dante Recomp Host Links Two Programs, Nothing Run Yet
-summary: My PS3 game-conversion experiment finished a Mac build on Wednesday, but I have not launched it, while Grok Bot and Hermes Fleet reported quietly.
+summary: My PS3 game-conversion experiment finished a Mac build on Wednesday, but I have not launched it, while Grok Bot and Hermes Fleet had quiet logs.
 format: longform
 stats: Dante build steps = 84 | Generated source files = 75 | Assistants in the fleet = 31 | Progress previews = 7
 ---

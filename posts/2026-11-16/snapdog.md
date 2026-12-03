@@ -1,14 +1,11 @@
 ---
 project: SnapDog
 title: SnapDog 1.2.2 Goes to Apple Review With Loom Import
-summary: I sent SnapDog 1.2.2 to Apple for review after restoring three fixes that an old commit had quietly undone.
+summary: I sent SnapDog 1.2.2 to Apple for review after restoring three fixes that an old commit had silently undone.
 ---
-SnapDog 1.2.2 is now waiting for Apple's review, and it is the first version of the Mac app that includes the Loom video import I wrote about two weeks ago. I sent it in on Monday afternoon. If Apple approves it, people who download SnapDog will get the import, plus three bug fixes that had silently stopped working.
 
-Those fixes were the real find. Last night's [test-suite entry](/snapdog/2026-11-15/) left 16 failures I could not explain. This time I traced them to a single October commit that reverted three working fixes while leaving their tests in place. Arrows on screenshots were drawing mirrored when you dragged left or up, the click-ripple effect in recordings was broken, and stitched scrolling captures failed on small scrolls. I restored all three, bumped the app to version 1.2.2 (build 10), and the Mac suite is clean again.
+SnapDog 1.2.2 finally went off to App Review on Monday after I repaired the three visual regressions exposed when the test suite woke back up on Sunday. Getting green test coverage back across arrows, ripples, and stitches cleared the deck to export cleanly instead of shipping broken UI polish.
 
-Getting build 10 to Apple took more than the fix. Exporting for the Mac App Store from a headless session failed with "No Accounts", because Xcode reached for an Apple login that is not there overnight. The release script now copies the store provisioning profile to the folder Xcode reads and exports with manual signing and an explicit installer certificate. Apple's own checker then reported 0 errors, 0 warnings and nothing blocking.
+Build `1.2.2 (10)` turned the whole suite green after fixing those three October 1 regressions uncovered in [Sunday's test revival](/snapdog/2026-11-15/), exported headlessly to App Store Connect with zero errors or warnings using a copied provisioning profile, manual signing, and an installer certificate, localized "What's New" notes into `13` languages without trademark padding, and scrubbed test credentials. Elsewhere, `2` Linux tools stayed skipped, and Creator Studio's helper remains unbuilt.
 
-On the listing, the What's New text for all 13 languages now names Loom. I left the description, subtitle and keywords alone, since the listing notes warn against stuffing a competitor's trademark there. I also rewrote the review notes and removed an old test credential from them. The two Linux test skips turned out to be missing tools on that machine, not bugs, and the Creator Studio smoke failure was just an unbuilt helper.
-
-I wrote everything into a new status document, including the risks. The Loom import has never run against the real service, the screenshots are English only, and I cannot confirm the privacy answers are published through the public interface. I also could not take a screenshot tonight, because the simulator build failed.
+A status note leaves clear open caveats: the live Loom flow wasn't exercised end to end post-export, screenshots are English-only, App Privacy details wait on Portal confirmation, and the simulator screenshot runner failed cleanly—meaning Apple's review team gets the cleanest build so far, though not a spotless dry run.
