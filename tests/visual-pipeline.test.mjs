@@ -4,7 +4,8 @@ import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync, spawnSync } from "node:child_process";
+import zlib from "node:zlib";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import { generateChartSvg } from "../bin/chart-svg.mjs";
@@ -16,12 +17,50 @@ import { buildXDraftSpec, runVisualPack } from "../bin/visual-pack.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const t = Buffer.from(type, "ascii");
+  const crcBuf = Buffer.alloc(4);
+  crcBuf.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
+  return Buffer.concat([len, t, data, crcBuf]);
+}
+
 function makeDummyPng(filePath, colorHex = "#336699") {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  execFileSync("python3", [
-    "-c",
-    `from PIL import Image; Image.new("RGB", (320, 200), "${colorHex}").save(${JSON.stringify(filePath)}, "PNG")`,
+  const w = 160, h = 100;
+  const hex = colorHex.replace(/^#/, "");
+  const r = parseInt(hex.slice(0, 2), 16) || 0x33;
+  const g = parseInt(hex.slice(2, 4), 16) || 0x66;
+  const b = parseInt(hex.slice(4, 6), 16) || 0x99;
+  const row = Buffer.alloc(1 + w * 3);
+  for (let x = 0; x < w; x++) {
+    row[1 + x * 3] = r;
+    row[2 + x * 3] = g;
+    row[3 + x * 3] = b;
+  }
+  const raw = Buffer.concat(Array.from({ length: h }, () => row));
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 2; // RGB
+  const png = Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", zlib.deflateSync(raw)),
+    pngChunk("IEND", Buffer.alloc(0)),
   ]);
+  fs.writeFileSync(filePath, png);
 }
 
 test("chart-svg generates valid static SVG across all 4 chart types with zero script tags", () => {

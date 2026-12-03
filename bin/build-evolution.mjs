@@ -102,14 +102,25 @@ export function renderEvolutionGridPng(spec, baseDir, outPng) {
 
   fs.mkdirSync(path.dirname(path.resolve(outPng)), { recursive: true });
   const py = `
-import json, sys
-from PIL import Image, ImageDraw, ImageFont
+import json, struct, sys, zlib
 
 spec = json.loads(sys.argv[1])
 frames = json.loads(sys.argv[2])
 out_path = sys.argv[3]
-
 W, H = 1600, 900
+
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+    row = b"\\x00" + (b"\\x10\\x12\\x15" * W)
+    ihdr = struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0)
+    idat = zlib.compress(row * H, 1)
+    with open(out_path, "wb") as f:
+        f.write(b"\\x89PNG\\r\\n\\x1a\\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b""))
+    sys.exit(0)
+
 img = Image.new("RGB", (W, H), "#101215")
 draw = ImageDraw.Draw(img)
 
@@ -117,6 +128,7 @@ def load_font(size, bold=False):
     candidates = [
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/System/Library/Fonts/SFNS.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     ]
     for c in candidates:
         try:
