@@ -51,6 +51,14 @@ I measured three engines:
 | llama.cpp, ROCm | −1.1% to +0.7% | +0.1% |
 | llama.cpp, Vulkan | +1.7% to +3.4% | +3.5% to +5.9% |
 
+![Grouped bar chart contrasting published +37.5% to +12% Strix Halo IOMMU claims against measured strix2 peaks of +3.4% Vulkan prefill, +5.9% Vulkan generation, +0.9% Halogen, and +0.7% ROCm](strix-halo-iommu-claims-vs-measured-2026-11-30.svg)
+
+*Published Strix Halo IOMMU claims plotted against the highest warm gain measured on strix2 on 30 November 2026.*
+
+<video controls preload="none" playsinline aria-label="Animated comparison of published IOMMU speed claims vs strix2 A/B results" poster="/assets/2026-11-30/strix-halo-iommu-blog-square-poster.png"><source src="/assets/2026-11-30/strix-halo-iommu-blog-square.mp4" type="video/mp4">Your browser cannot play this video.</video>
+
+*Animated summary of the 30 November 2026 A/B sweeps across Halogen, llama.cpp ROCm, and Vulkan on strix2.*
+
 Halogen didn't move, and nor did llama.cpp on ROCm. Anything inside about 1% is noise on these boxes. Vulkan picked up a real but small 2 to 6%. Nothing came anywhere near plus 37%.
 
 My guess at why, which I haven't proved: my dense model on Vulkan already prefills at 416 tokens a second with the IOMMU on, well past the 351 the Frontier Lab got with it off, on an older build and an older kernel. Whatever overhead they were measuring doesn't seem to exist on this build.

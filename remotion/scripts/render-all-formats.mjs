@@ -173,8 +173,10 @@ for (const format of formats) {
 
   const lastFrame = Math.max(0, composition.durationInFrames - 1);
   const midFrame = Math.floor(composition.durationInFrames / 2);
+  const earlyFrame = Math.min(12, Math.floor(composition.durationInFrames / 6));
   const posterPath = path.join(absOut, `${slug}-${format}-poster.png`);
   const midPath = path.join(absOut, `${slug}-${format}-mid.png`);
+  const earlyPath = path.join(absOut, `${slug}-${format}-early.png`);
 
   await renderStill({
     composition,
@@ -192,11 +194,20 @@ for (const format of formats) {
     output: midPath,
     ...browserOpts,
   });
+  await renderStill({
+    composition,
+    serveUrl,
+    inputProps,
+    frame: earlyFrame,
+    output: earlyPath,
+    ...browserOpts,
+  });
 
   let videoFile = null;
   const posterHash = crypto.createHash("sha256").update(fs.readFileSync(posterPath)).digest("hex");
   const midHash = crypto.createHash("sha256").update(fs.readFileSync(midPath)).digest("hex");
-  const hasMotion = posterHash !== midHash;
+  const earlyHash = crypto.createHash("sha256").update(fs.readFileSync(earlyPath)).digest("hex");
+  const hasMotion = posterHash !== midHash || midHash !== earlyHash;
   if (!posterOnly && !hasMotion) {
     throw new Error(`zero frame-to-frame motion detected in ${template} (${format}); refusing to render static filler MP4`);
   }

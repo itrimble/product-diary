@@ -284,7 +284,7 @@ function renderFlowDiagram(spec, width) {
   const cols = Math.max(1, nodes.length);
   const height = spec.height || 260;
   const padX = 28;
-  const gap = 28;
+  const gap = 42;
   const boxW = Math.floor((width - padX * 2 - gap * Math.max(0, cols - 1)) / cols);
   const boxH = 88;
   const boxY = 100;
