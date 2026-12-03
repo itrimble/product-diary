@@ -1,1 +1,3 @@
-Dante Audit Host is a cautious, isolated candidate copy of my Mac build of a PlayStation 3 game, kept apart from the main experiment so fixes can be tested without disturbing it. It holds the launcher, settings loader, cinematic skipper and a portable bundle script. It reaches the difficulty screen and the opening story in isolated probes; actual gameplay is unverified and nothing is merged back yet.
+Dante Audit Host is a clean, isolated candidate build of my PlayStation 3 Mac conversion kept separate from the main repo so fixes won't destabilize the primary experiment ([first checks](/dante-audit-host/2026-11-22/)).
+
+It bundles launcher scripts, config loading, cutscene skippers and portable builds that pass the difficulty screen and opening story in automated probes, though full gameplay still isn't wired back ([shadow update](/dante-audit-host/2026-11-24/)).

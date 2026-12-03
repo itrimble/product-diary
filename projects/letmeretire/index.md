@@ -1,1 +1,3 @@
-Let Me Retire is a one-page joke site: I have a dream, it costs a million dollars, and one button stands between me and the beach. A Wall of Believers awaits anyone who wants in. The payment button is wired to a real checkout worker that is deliberately not configured, so no money can change hands.
+Let Me Retire is a one-page novelty site offering one million-dollar retirement button and a Wall of Believers for anyone curious enough to click ([October build](/letmeretire/2026-10-23/)).
+
+Behind the joke sits a real checkout worker intentionally left unconfigured so nobody's card can accidentally spend money there.

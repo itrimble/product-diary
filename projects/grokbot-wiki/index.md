@@ -1,1 +1,3 @@
-The Grok Bot Wiki is my private reference for the fleet of assistant bots and the home network they run on. It has a visitor guide, a glossary, grouped bot pages, decision notes and search. It is served only to my own devices over Tailscale, and the public address shows a neutral notice.
+The Grok Bot Wiki is my private internal manual for the assistant fleet and home hardware topology, complete with visitor guide, glossary, bot index and local search ([November pull](/grokbot-wiki/2026-11-23/)).
+
+It stays behind Tailscale for my own devices so network layout doesn't leak publicly, leaving only a neutral placeholder page on the open web.

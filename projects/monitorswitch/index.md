@@ -1,1 +1,3 @@
-Monitor Switch is a set of notes and tests on why one desk monitor would not follow a shared keyboard-and-display switch between two laptops. The cause is found and a workaround works: keep the work laptop's dock cable out of that monitor. A couple of follow-up checks are still open.
+Monitor Switch documents why one desk display refused to follow a shared keyboard-and-video switch between two laptops ([October test log](/monitorswitch/2026-10-14/)).
+
+Root cause is pinned down and a simple rule works consistently: don't keep the work laptop's dock cable plugged straight into that monitor while two follow-up edge checks remain open.

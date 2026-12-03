@@ -1,1 +1,3 @@
-Dante Recomp Host is a Mac build of a PlayStation 3 game, made with a toolkit that translates the console's machine code into source files a Mac can compile. It is an experiment on my own hardware. The game now boots to the title screen, menus and the first stretch of gameplay, with an automated tester and an on-screen performance overlay beside it, but no automated run has finished a level yet.
+Dante Recomp Host translates PlayStation 3 machine code from Dante's Inferno into native source files a Mac can compile and profile ([first clean link](/dante-recomp-host/2026-11-18/)).
+
+It reaches the title screen, 4K Graphics menu and early combat with soft-shadow cutscene resets and an automated test bot ([November combat run](/dante-recomp-host/2026-11-25/)), though no bot has survived to save a stage yet and full gameplay isn't cleared.

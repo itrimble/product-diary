@@ -1,1 +1,3 @@
-YOLK SOULS is a hop-and-die game where every death leaves a permanent voxel tombstone and a narrator judges you for it. The playable vertical slice has seven biomes, thirteen characters and forty-five achievements, built in Godot with phone, desktop, web and Steam in mind. A store release is not close.
+YOLK SOULS is a tough-as-nails Godot hop-and-die action game where every failure leaves a persistent voxel tombstone and a narrator mocks the attempt ([October slice](/yolksouls/2026-10-23/)).
+
+The playable vertical slice packs seven biomes, thirteen characters and 45 achievements across desktop and phone plans, though it still isn't close to a public store date.

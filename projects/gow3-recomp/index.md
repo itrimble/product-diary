@@ -1,1 +1,3 @@
-GoW3 Recomp is an attempt to translate the PlayStation 3 version of God of War III into code that runs natively on an Apple silicon Mac, using the same toolkit as the Dante experiment. It builds and draws its opening splash screen at about 60 frames a second, then hangs on a counter nothing seems to update. There is no menu, gameplay or packaged app yet.
+GoW3 Recomp attempts to translate PlayStation 3 God of War III binaries into native Apple Silicon code alongside the Dante tooling ([November baseline](/gow3-recomp/2026-11-19/), [handover status](/gow3-recomp/2026-11-20/)).
+
+It compiles cleanly and presents its opening Sony splash screen near 60 fps, then stalls on an unchanged counter — there's no main menu, combat or packaged Mac bundle yet.

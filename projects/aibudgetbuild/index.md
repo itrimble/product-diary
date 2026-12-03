@@ -1,1 +1,3 @@
-AI Budget Build is a free website for people who want to run AI models at home. You choose the computer you own and a budget, and it lists used graphics cards that fit, with prices, power draw, speed limits and a monthly running cost. It is live at its own address on the Remnant Security domain and covers Windows, Linux and Mac, plus external graphics cards. Prices are asking prices from listings and a daily job refreshes some data.
+AI Budget Build is a free home-hardware calculator hosted on Remnant Security's domain ([prototype](/aibudgetbuild/2026-11-04/), [public launch](/aibudgetbuild/2026-11-05/)). Pick your computer and budget, and it filters used graphics cards that fit alongside wattage, bandwidth limits and estimated monthly power costs.
+
+It covers Windows, Linux, Macs and external GPUs using asking-price listings refreshed by a daily job, though real-world card availability moves faster than cached listings can track and isn't guaranteed.
