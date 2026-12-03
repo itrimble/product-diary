@@ -978,13 +978,13 @@ async function uploadMediaToXApiV2(absPath, altText, creds, options = {}) {
     }
   }
 
-  if (altText) {
+  if (altText && ext !== '.mp4') {
     const metaRes = await oauth2Fetch(
       'https://api.x.com/2/media/metadata',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ media_id: String(mediaId), alt_text: { text: altText } }),
+        body: JSON.stringify({ id: String(mediaId), metadata: { alt_text: { text: altText } } }),
       },
       creds,
       options,
