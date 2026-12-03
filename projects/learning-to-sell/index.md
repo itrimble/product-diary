@@ -1,1 +1,3 @@
-Learning to Sell is a weekly public check on whether my apps, games and books can earn back the $1,010 spent on the assistants that help build and market them. Each entry shows the raw sales numbers beside the story, with a source for every figure. Where a number cannot be read yet, the tracker says missing rather than guessing.
+Learning to Sell tracks weekly in public whether my apps, games and books earn back the $1,010 spent running Grok Bot ([Part 1](/learning-to-sell/2026-10-18/), [Part 2](/learning-to-sell/2026-11-22/)).
+
+Every post sets raw sales proceeds beside experiment receipts and doesn't guess at missing revenue — marking unreadable store exports honestly until data arrives.

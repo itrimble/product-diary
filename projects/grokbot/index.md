@@ -1,1 +1,3 @@
-Grok Bot is Ian Trimble's fleet of shop assistants for Remnant Security: sites, apps, listening, growth, inbox hygiene and runtime care. Thirty-one profiles exist, 30 active and one retired. Shared docs live on the server box and sync to the Mac mini, and heavy coding goes through Hermes. The notes are refreshed each morning, and this diary is how the architecture work reaches a public page.
+Grok Bot documents Remnant Security's fleet of specialized shop assistants spanning sites, apps, inbox triage, marketing and node health ([shop debut](/grokbot/2026-10-16/), [late November log](/grokbot/2026-11-25/)).
+
+Shared profiles live on the cloud server and sync back to the Mac mini alongside heavy Hermes coding passes, with daily morning audits keeping public descriptions honest about what didn't run.

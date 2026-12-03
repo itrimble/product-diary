@@ -1,1 +1,3 @@
-The AI Benchmark Suite is my test bench for local AI models. It holds 25 written tasks, from games to image workflows, and runs a model on one inside a sandbox on my two Bosgame mini computers. Each run is scored automatically and leaves a receipt with timings and resumes. It is under heavy construction, with a live lab page and a runner that resumes stuck runs.
+AI Benchmark Suite is my sandboxed grading bench for local AI models across 25 real tasks — from Godot games to workflows running across both Bosgame mini PCs ([suite launch](/aibenchmarksuite/2026-11-25/)).
+
+Instead of stopping at token speed charts, it executes models under strict resource budgets, scores actual outputs automatically, and doesn't hide stalled runs — resuming them with transparent non-one-shot receipts ([December benchmarks](/aibenchmarksuite/2026-12-02/)).

@@ -1,1 +1,3 @@
-Eternal Darkness is a Mac conversion of the GameCube horror game, built from my own European disc and run in a window. It holds 60 frames a second on the title screen and has an option to follow faster screens that I have only tested on fixed-rate ones. It is a private experiment on my own hardware.
+Eternal Darkness is a private GameCube-to-Mac port built from my own European disc and running natively in a desktop window ([November baseline](/eternal-darkness/2026-11-20/), [December trailer](/eternal-darkness-trailer/2026-12-01/)).
+
+It holds 60 fps on menus with variable-refresh hooks tucked behind display detection so fixed-rate screens don't expose unverified toggles.

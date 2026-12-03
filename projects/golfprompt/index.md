@@ -1,1 +1,3 @@
-Golfprompt is Comfy Golf, a 3D golf game that runs in a web browser, with three courses, a three-press swing, a caddie, and play by mouse, keyboard, controller or phone touch. It also runs offline on a Steam Deck with button prompts and a larger swing meter. It is still in testing, and nobody has played a full round by hand on every device yet.
+Golfprompt builds Quiet Links, a 3D Three.js golf game running inside modern browsers across three courses with three-click swings, caddie tips, gallery crowds and full input support ([first hole](/golfprompt/2026-11-16/), [Steam Deck pass](/golfprompt/2026-12-01/)).
+
+Touch play, pond reflections and offline Steam Deck layouts are moving fast, though nobody's played every full round end to end on physical hardware yet.

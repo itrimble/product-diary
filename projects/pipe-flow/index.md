@@ -1,1 +1,3 @@
-Pipe Flow, also called Plumber Puzzle, is a water-pipe puzzle where you turn tiles to connect a tap to its drains before the pressure builds and the pipes leak. The iPhone and iPad game is out on the App Store with 140 levels and several modes. A second build made in Godot brings it to Windows, Mac and handheld machines, and it is being matched to the phone game for feel, sound, menus and language support; the game's website carries a playable three-board demo.
+Pipe Flow (Plumber Puzzle) is a pipe-turning puzzle game out on iPhone and iPad with 140 levels and multiple challenge modes ([desktop audit](/pipe-flow/2026-10-22/)).
+
+A second Godot build brings it to Windows, macOS and handheld PCs alongside a three-board website demo, though full rule and visual parity still isn't finished everywhere ([November pass](/pipe-flow/2026-11-03/)).

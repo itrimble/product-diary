@@ -1,1 +1,3 @@
-OS Pi is a classic-Mac-style desktop I wrote from scratch for the Mac, the Raspberry Pi and plain Linux. It is not Mac OS 9 and contains no Apple ROM. It runs old adventure games far enough to save, quit, relaunch and reload the same scene, proven pixel for pixel with the first Monkey Island in November, and a clean-room PowerPC runtime is under construction toward software from the later Power Mac era. Music in a game's opening seconds still sounds doubled, which is the open problem.
+OS Pi is a clean-room classic-Mac-style desktop built from scratch for macOS, Raspberry Pi and Linux — no Mac OS 9 code and zero Apple ROMs ([Monkey Island save proof](/macos9port/2026-11-11/)).
+
+It boots vintage adventure games far enough to save, quit and reload pixel for pixel alongside early clean-room PowerPC execution ([December pass](/macos9port/2026-12-01/)), while doubled opening music audio still isn't fixed.

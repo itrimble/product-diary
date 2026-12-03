@@ -1,1 +1,3 @@
-Epochs of Power is research toward a personal, touch-first historical strategy game in the spirit of Call to Power II. It advances mostly by documentation: a study of the original game's released source, with written findings on its turns, economy and combat, plus scripts that probe the 2000 game. Two small browser prototypes, one with computer rivals and one showing model-built maps, now exist, but there is no finished game.
+Epochs of Power is long-horizon research toward a touch-first strategy game in the spirit of Call to Power II ([initial breakdown](/civclone/2026-10-23/), [December prototypes](/civclone/2026-12-02/)).
+
+Most progress lives in reverse-engineered turn, economy and combat notes plus diagnostic probes against the 2000 release, alongside two early browser prototypes that still aren't a finished game.

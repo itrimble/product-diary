@@ -1,1 +1,3 @@
-Hermes AI is the working archive of the Hermes assistant fleet that runs on my Mac mini: its skills, its handover notes and the artifacts its scheduled jobs leave behind. The fleet's eleven cron jobs are currently all paused after a November audit found the scheduler's "completed" mark was a weak signal. The repo now also holds a benchmark kit for comparing small local coding models, which has finished its warm-up checks but has not yet scored a full run.
+Hermes AI archives the skills, handoff notes and job outputs running on my Mac mini ([audit log](/hermesai/2026-11-11/), [benchmark warm-up](/hermesai/2026-11-13/)).
+
+All eleven scheduled jobs stay paused after an audit proved scheduler completion flags weren't catching half-broken runs, while its local coding-model bench hasn't completed a scored sweep yet.

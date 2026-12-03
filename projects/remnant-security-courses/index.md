@@ -1,1 +1,3 @@
-Remnant Security Courses is the canonical source for the academy's curriculum: lessons, labs, assessments, recording plans and the worked examples of the portfolio artifacts learners build. It is portfolio-first by policy, so every major module produces inspectable work and public promises stay bounded by evidence. The material is private and lives under version control as of October 2026.
+Remnant Security Courses holds the canonical curriculum behind the training platform: lessons, lab sheets, quizzes, recording scripts and worked portfolio artifacts ([October commit log](/remnant-security-courses/2026-10-13/)).
+
+Every major track centers on inspectable student output instead of slides alone — staying private in git so public claims don't stretch past real modules.

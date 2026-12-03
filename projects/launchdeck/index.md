@@ -1,1 +1,3 @@
-LaunchDeck is a marketing pipeline for apps and games: one command builds an app, films it in a simulator or on the desktop, picks the most active moments, cuts clips and screenshots, checks store sizes, plans the website update and drafts release notes. Every product it covers is described by a manifest, and it knows thirty-three of them, from Mac utilities to Godot games. It never publishes anything by itself.
+LaunchDeck automates app and game launch prep across 33 product manifests — building binaries, filming simulator clips, trimming screenshots, validating dimensions and drafting release notes ([pipeline start](/launchdeck/2026-10-23/)).
+
+It feeds raw demos cleanly into marketing workflows and doesn't publish automatically to stores on its own ([November pass](/launchdeck/2026-11-09/)).

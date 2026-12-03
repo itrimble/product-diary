@@ -1,1 +1,3 @@
-Hermes WebUI is a browser front-end for the Hermes agent that runs my house assistant: chat and sessions, a workspace file browser and settings, served privately on my tailnet and reachable from my phone. It is upstream open-source software deployed unmodified on the mini, so entries here are about running it, not writing it. It went live on 25 October 2026 behind a generated password, and is not yet set up to survive a reboot.
+Hermes WebUI wraps the house assistant behind a browser chat, workspace file explorer and settings console served privately over my tailnet ([October rollout](/hermes-webui/2026-10-25/)).
+
+Because it deploys unmodified upstream open-source code behind a generated password on the Mac mini, entries cover hosting it safely — and it still doesn't auto-restart across reboots yet.

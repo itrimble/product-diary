@@ -1,1 +1,3 @@
-Site Templates is a shared starter kit for the company's product web sites. It has one layout for apps and one for games, with room for a looping clip, screenshots, a stat bar and tables, and it comes with written design standards and a catalogue of which art may be published. Previews for nine products can be built locally; nothing is published from it directly.
+Site Templates provides shared app and game product landing layouts with video loops, screenshot slots, stat strips and written visual standards ([October build](/site-templates/2026-10-15/)).
+
+It renders local previews across nine products alongside strict artwork rules, though nothing deploys directly from the template repo and it isn't a standalone site.

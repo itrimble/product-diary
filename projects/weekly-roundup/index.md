@@ -1,1 +1,3 @@
-The weekly roundup collects a week of diary entries in one place each Friday. It pulls the week's real numbers from the diary itself, the site analytics, Apple's sales reports and the shop's own audits, and it lists what is coming next. Nothing in it is estimated: a number either comes from a source or is left out.
+The weekly roundup gathers every seven days of shipping, stalls and unverified gaps into one Friday narrative backed by hard logs, analytics and sales figures ([first October issue](/weekly-roundup/2026-10-16/)).
+
+Numbers aren't rounded up or guessed at — anything that didn't export cleanly gets marked missing right alongside what actually shipped ([late November issue](/weekly-roundup/2026-11-27/)).

@@ -1,1 +1,3 @@
-Fire TV Cleanup is a personal project to make a Fire TV Stick quieter: it disables telemetry, advertising and shopping services while keeping apps, Alexa, casting and updates. It keeps backups of the stick's settings and a script that restores the original home screen. It is a set of lists and scripts, not a released app, and is not yet under version control.
+Fire TV Cleanup strips nagging telemetry, ad hooks and shopping widgets off my Fire TV Stick while preserving apps, Alexa, casting and OS updates ([October sweep](/firestick/2026-10-24/)).
+
+It maintains full package backups plus a single rollback script to restore the stock launcher cleanly, though it's still a folder of scripts with zero git history.
