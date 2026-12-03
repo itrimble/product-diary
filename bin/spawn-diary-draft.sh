@@ -220,8 +220,8 @@ ${STATUS_SUMMARY:-"(clean)"}
 5. Run \`bash $HOME/.agents/skills/product-diary-blog/scripts/blog-check.sh "$TARGET_DIR/post.md" "$TARGET_DIR/assets" "$DATE"\` in a loop until it prints \`PASS:\`.
 6. Write \`$TARGET_DIR/manifest.json\` containing JSON with keys:
    \`version\` (1), \`date\` ("$DATE"), \`project\` ("$PROJ_NAME"), \`commit\` ("${HEAD_SHA:-}"), \`slug\` ("$SLUG"), \`post\` ("post.md"), \`assets\` (array of asset filenames), \`blog_check\` ("PASS"), \`generated_at\` (ISO-8601 UTC), \`backend\` ("$CHOSEN_BACKEND").
-7. Append or update a concise factual X draft entry in \`$X_TARGET\` pointing to the local draft and media paths.
-8. **Boundaries:** Do NOT commit, push, open PRs, run \`deploy.sh\`, edit \`$DIARY_REPO/posts/\`, or post to X. Leave the verified draft package on disk and exit.
+7. Append or update a concise factual X draft entry in \`$X_TARGET\` pointing to the local draft and media paths. If a standalone validated X draft JSON is generated, validate it with \`node "$DIARY_REPO/bin/x-publish.mjs" --dry-run <draft.json>\` or queue it with \`node "$DIARY_REPO/bin/x-queue.mjs" add <draft.json>\` (kept pending for review).
+8. **Boundaries:** Do NOT commit, push, open PRs, run \`deploy.sh\`, edit \`$DIARY_REPO/posts/\`, or live-post to X. Leave the verified draft package on disk (and/or pending in the X queue) and exit.
 EOF
 
 if [ "$DRY_RUN" -eq 1 ]; then
