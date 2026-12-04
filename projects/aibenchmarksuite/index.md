@@ -1,3 +1,5 @@
 AI Benchmark Suite is my sandboxed grading bench for local AI models across 25 real tasks — from Godot games to workflows running across both Bosgame mini PCs ([suite launch](/aibenchmarksuite/2026-11-25/)).
 
 Instead of stopping at token speed charts, it executes models under strict resource budgets, scores actual outputs automatically, and doesn't hide stalled runs — resuming them with transparent non-one-shot receipts ([December benchmarks](/aibenchmarksuite/2026-12-02/)).
+
+Its BenchmaXXer dashboard also gained a Write Code page, split-view terminals and phone controls ([coding workspace](/aibenchmarksuite/2026-12-03/)).

@@ -115,6 +115,8 @@ Assembling these two timelines manually meant digging back through six different
 
 The payoff is simpler storytelling: when a view changes noticeably on screen—a shader fix, a HUD redraw, a benchmark win—capturing that exact view mid-session preserves clean assets for both `blog.remnantsecurity.com` and queued X previews at the moment the work is still warm.
 
+The work kept moving on December 3 itself: [that day's Butcher Bay entry](/escape-from-butcher-bay/2026-12-03/) covers a Linux depth-readback fix on the first level.
+
 ## Sources
 
 - [Escape from Butcher Bay Mac Port repository](https://github.com/itrimble/escape-from-butcher-bay), referenced 3 December 2026 for same-frame capture comparisons and level-sweep notes.
