@@ -1,0 +1,1 @@
+Five posts that had been sitting in stale pull requests finally went live, and the rules that decide what gets published were written down and pinned with tests. The session also produced a mistake worth reading about: a stray symlink that broke two deploys.
