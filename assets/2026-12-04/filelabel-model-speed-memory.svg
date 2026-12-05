@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 686" width="960" height="686" role="img" aria-labelledby="t d">
+<title id="t">filelabel: local model speed and memory</title>
+<desc id="d">Seconds per file and memory for the models tried for filelabel, measured 4 December 2026 on a MacBook Pro M4 Max with 36 GB.</desc>
+<rect width="960" height="686" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.4">FILELABEL · MEASURED 4 DEC 2026</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="800">Which local model labels my files</text>
+<text x="28" y="82" fill="#a3acba" font-family="system-ui,-apple-system,sans-serif" font-size="14">MacBook Pro, M4 Max, 36 GB. Qwen3-VL shown as its 14–22 s range; Halogen ran on a separate Strix Halo box.</text>
+<text x="28" y="128" fill="#eceef2" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="700">Seconds per file (lower is better)</text>
+<rect x="28" y="142" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="161" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Gemma 3 4B, warm</text>
+<text x="40" y="177" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">chosen</text>
+<rect x="358" y="157" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="157" width="38" height="12" rx="6" fill="#7ee2b8"/>
+<text x="824" y="167" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">2 s</text>
+<rect x="28" y="192" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="211" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Halogen Qwen3.8 Flash-Next on the Strix lab</text>
+<text x="40" y="227" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">busy whenever a benchmark runs</text>
+<rect x="358" y="207" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="207" width="47" height="12" rx="6" fill="#8fd3ff"/>
+<text x="824" y="217" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">2.5 s</text>
+<rect x="28" y="242" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="261" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Gemma 3 4B, first file after a cold load</text>
+<rect x="358" y="257" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="257" width="68" height="12" rx="6" fill="#7ee2b8"/>
+<text x="824" y="267" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">3.6 s</text>
+<rect x="28" y="292" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="311" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Backfill average, 181 real files</text>
+<text x="40" y="327" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">slowest file 16.1 s</text>
+<rect x="358" y="307" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="307" width="89" height="12" rx="6" fill="#7ee2b8"/>
+<text x="824" y="317" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">4.7 s</text>
+<rect x="28" y="342" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="361" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Qwen3-VL 4B, thinking model</text>
+<text x="40" y="377" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">rejected</text>
+<rect x="358" y="357" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="357" width="340" height="12" rx="6" fill="#f29a7e"/>
+<line x1="623" y1="363" x2="774" y2="363" stroke="#f6c96e" stroke-width="2.5"/><line x1="623" y1="357" x2="623" y2="369" stroke="#f6c96e" stroke-width="2"/><line x1="774" y1="357" x2="774" y2="369" stroke="#f6c96e" stroke-width="2"/>
+<text x="824" y="367" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">14–22 s</text>
+<text x="28" y="426" fill="#eceef2" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="700">Memory while running (lower is better)</text>
+<rect x="28" y="440" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="459" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Gemma 3 4B loaded, 4K context</text>
+<text x="40" y="475" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">unloads 5 min after last file</text>
+<rect x="358" y="455" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="455" width="116" height="12" rx="6" fill="#7ee2b8"/>
+<text x="824" y="465" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">2.3 GB</text>
+<rect x="28" y="490" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="509" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Nothing loaded (idle)</text>
+<text x="40" y="525" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">about 50 MB</text>
+<rect x="358" y="505" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="505" width="3" height="12" rx="6" fill="#7ee2b8"/>
+<text x="824" y="515" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">~0.05 GB</text>
+<rect x="28" y="540" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="559" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Qwen3-VL 4B, 4K context</text>
+<rect x="358" y="555" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="555" width="187" height="12" rx="6" fill="#f29a7e"/>
+<text x="824" y="565" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">3.7 GB</text>
+<rect x="28" y="590" width="904" height="42" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="609" fill="#eceef2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Qwen3-VL 4B, Ollama's default 32K</text>
+<rect x="358" y="605" width="454" height="12" rx="6" fill="#22262d"/>
+<rect x="358" y="605" width="409" height="12" rx="6" fill="#f29a7e"/>
+<text x="824" y="615" fill="#eceef2" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">8.1 GB</text>
+<text x="28" y="672" fill="#a3acba" font-family="ui-monospace,Menlo,monospace" font-size="11">Green: Gemma 3 4B (chosen). Orange: Qwen3-VL 4B (rejected). Blue: lab model, not used.</text>
+</svg>
