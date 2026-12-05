@@ -27,11 +27,30 @@ export function inferLane(project) {
   return "tools";
 }
 
-export function buildXDraftSpec({ date, slug, project, lane, summary, headline, hook, bullets = [], mediaPath, altText }) {
+export function buildXDraftSpec({ date, slug, project, lane, summary, headline, hook, bullets = [], mediaPath, altText, takeaway }) {
+  const safeTakeaway = String(takeaway || "").replace(/https?:\/\/\S+/g, "").trim();
+  if (safeTakeaway.length < 12 || safeTakeaway.length > 200) {
+    throw new Error(
+      "buildXDraftSpec requires a takeaway of 12-200 characters stating the rule the reader can steal (Gate 7)",
+    );
+  }
   const safeHook = String(hook || headline || `${project} shipped a measurable update.`).replace(/https?:\/\/\S+/g, "").trim().slice(0, 220);
   const replyLines = (bullets.length ? bullets : [summary || `${project} milestone verified on ${date}.`]).slice(0, 3);
   const blogUrl = `https://blog.remnantsecurity.com/${slug}/${date}/`;
   const media = mediaPath ? [{ path: mediaPath, alt: altText || `${project} milestone visual captured ${date}` }] : undefined;
+  const posts = [
+    {
+      text: `${safeHook}\n\n${replyLines.join(" · ")}`.slice(0, 275),
+      ...(media ? { media } : {}),
+    },
+  ];
+  // Gate 7 requires the takeaway to be stated inside the thread, not merely declared.
+  const firstText = posts[0].text;
+  if (`${firstText}\n\n${safeTakeaway}`.length <= 280) {
+    posts[0] = { ...posts[0], text: `${firstText}\n\n${safeTakeaway}` };
+  } else {
+    posts.push({ text: safeTakeaway.slice(0, 280) });
+  }
   return {
     id: `${date}-${slug}`,
     lane: lane || inferLane(project),
@@ -40,12 +59,8 @@ export function buildXDraftSpec({ date, slug, project, lane, summary, headline, 
     project,
     blog_url: blogUrl,
     link_reply: `Full breakdown and measurements: ${blogUrl}`.slice(0, 278),
-    posts: [
-      {
-        text: `${safeHook}\n\n${replyLines.join(" · ")}`.slice(0, 275),
-        ...(media ? { media } : {}),
-      },
-    ],
+    takeaway: safeTakeaway,
+    posts,
   };
 }
 
@@ -199,6 +214,7 @@ export async function runVisualPack(opts) {
     headline: facts?.title || `${project} visual update`,
     hook: opts.hook || facts?.title || `${project} progress on ${date}`,
     bullets: opts.bullets || [],
+    takeaway: opts.takeaway,
     mediaPath: preferredX,
     altText: `${project} visual chart and build snapshot from ${date}`,
   });
@@ -222,11 +238,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     else if (a === "--x-out") opts.xOut = args[++i];
     else if (a === "--formats") opts.formats = args[++i];
     else if (a === "--hook") opts.hook = args[++i];
+    else if (a === "--takeaway") opts.takeaway = args[++i];
     else if (a === "--poster-only") opts.posterOnly = true;
     else if (a === "--skip-remotion") opts.skipRemotion = true;
     else if (a === "--dry-run") opts.dryRun = true;
     else if (a === "-h" || a === "--help") {
-      console.log("usage: visual-pack.mjs --project <name> --date YYYY-MM-DD --slug <slug> --out <assets-dir> [--facts path] [--evolution path] [--x-out dir] [--poster-only] [--skip-remotion] [--dry-run]");
+      console.log("usage: visual-pack.mjs --project <name> --date YYYY-MM-DD --slug <slug> --out <assets-dir> [--facts path] [--evolution path] [--x-out dir] [--hook text] [--takeaway text] [--poster-only] [--skip-remotion] [--dry-run]");
       process.exit(0);
     }
   }

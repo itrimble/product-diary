@@ -243,6 +243,7 @@ test("build-evolution & visual-pack emit PNG grid, HTML embeds, SVG chart, and v
     skipRemotion: true,
     hook: "Three weeks of Comfy Golf iterations: from a red missing-art warning card to 76 fps phone controls.",
     bullets: ["Day 1 missing-art card vs Dec 1 Steam Deck HUD", "Full interactive slider + comparison grid on the blog"],
+    takeaway: "Date every capture, so a broken run cannot look like progress.",
   });
 
   assert.equal(res.status, "ok");
@@ -251,6 +252,9 @@ test("build-evolution & visual-pack emit PNG grid, HTML embeds, SVG chart, and v
   assert.ok(fs.existsSync(res.evoGrid));
   assert.ok(fs.existsSync(res.embedsPath));
   assert.ok(fs.existsSync(res.xDraftPath));
+  const xDraft = JSON.parse(fs.readFileSync(res.xDraftPath, "utf8"));
+  assert.equal(xDraft.takeaway, "Date every capture, so a broken run cannot look like progress.");
+  assert.ok(xDraft.posts.some((p) => p.text.includes("Date every capture")));
 
   const dry = spawnSync(process.execPath, [path.join(repo, "bin/x-publish.mjs"), "--dry-run", "--skip-url-check", res.xDraftPath], {
     cwd: repo,

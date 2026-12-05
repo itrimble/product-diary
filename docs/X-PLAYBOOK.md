@@ -42,13 +42,14 @@ Use `node bin/x-publish.mjs --oauth2-login` (with `http://127.0.0.1:8080/callbac
 
 ## 2. Publishing Safety Gates (`bin/x-publish.mjs`)
 
-Every draft passes six checks before `--dry-run` or live posting succeeds:
+Every draft passes seven checks before `--dry-run` or live posting succeeds:
 1. **Shape, Stranger Test & Link-in-Reply hygiene:** Post 1 (`posts[0]`) must be `<= 280` characters, pass the **3-Second Stranger Test** (lead with a recognizable problem + concrete surprise/number, zero unexplained internal slash commands like `/foo-bar`, internal hostnames, or raw level IDs), and contain **no URL** (`blog_url` goes in the automated reply).
 2. **Content & Privacy:** Rejects secrets, RFC1918/Tailscale IPs, `/Users/<name>/` filesystem paths, and AI cliché phrases.
 3. **Media & Catalog compliance:** Verifies media files exist, enforces `>= 3` words of `alt` text, validates H.264 + `yuv420p` MP4 encoding via `ffprobe`, and blocks restricted `CATALOG.md` titles (`Astral Forge`, `yolkSouls`, `Hotdog City`, `Leaving Kentucky`, `Pocket Genie`, `Prism Shift`).
 4. **Live URL check:** Confirms `blog_url` returns HTTP `2xx`/`3xx` before posting.
 5. **SHA-256 Duplicate Ledger:** Tracks hashes in `~/.config/product-diary/x-ledger.json` (`0600`).
 6. **Pacing:** Enforces daily cap (`2` posts/day default) and spacing (`180` minutes between posts).
+7. **Payoff (Stealable Takeaway):** Every draft must carry a `takeaway` string (12–200 characters, no URL) stating the rule the reader can steal, and that sentence must appear inside the thread. A draft whose takeaway is missing, too short, carries a URL, or is never actually said in a post fails. This is the gate that stops a technically valid post from saying nothing to a stranger.
 
 ---
 
@@ -79,11 +80,22 @@ Publish one approved item from the paced queue:
 node bin/x-queue.mjs run
 ```
 
-Autonomous mode (for milestone sidecar automation once ready) only fires pending items when **both** flags are explicitly enabled:
+### B2. Session scribe (background drafting + gated publishing)
+
+A coding session can run a background scribe for its whole duration: it watches for milestones, captures screenshots as they happen, drafts the blog package, writes the X draft with its `takeaway`, and queues it. Publishing is still decided by the seven gates, not by the scribe's opinion.
 
 ```sh
+# queue a validated draft (stays pending)
+node bin/x-queue.mjs add <draft.json>
+
+# publish the next eligible item only when every gate passes
 X_PUBLISH_AUTO=1 node bin/x-queue.mjs run --auto
+
+# kill switch: stop background publishing without touching queued drafts
+DIARY_SCRIBE_PUBLISH=0 node bin/x-queue.mjs run --auto
 ```
+
+Auto-publish requires **both** `--auto` and `X_PUBLISH_AUTO=1`, and `DIARY_SCRIBE_PUBLISH=0` overrides both. A draft that fails any gate stays pending and is never posted.
 
 ### C. First-Hour Reply Watcher
 After publishing a post or thread, monitor replies for the first hour so you can respond quickly while X's ranking boost applies:
