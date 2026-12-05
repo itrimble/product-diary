@@ -130,6 +130,7 @@ test('validateXDraft Gate 4 checks live blog_url status', async () => {
     {
       lane: 'local-ai',
       blog_url: 'https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
+      takeaway: 'Pruned vocab delivered 164 tok/s on 8 sessions.',
       posts: [{ text: 'Pruned vocab delivered 164 tok/s on 8 sessions.' }],
     },
     {
@@ -161,6 +162,7 @@ test('Gate 5 & Gate 6 enforce mode-600 ledger deduplication, daily cap, spacing,
   const draft = {
     id: 'pacing-check',
     lane: 'local-ai',
+    takeaway: 'Measured 0.45 s cold model load after moving Whisper weights off USB.',
     posts: [{ text: 'Measured 0.45 s cold model load after moving Whisper weights off USB.' }],
   };
 
@@ -260,6 +262,7 @@ test('buildOAuth1Header and publishDraft API flow chain thread + link reply dete
       lane: 'local-ai',
       blog_url: 'https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
       link_reply: 'Read the measurements: https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
+      takeaway: 'Full tool calling accuracy stayed 19/20 after pruning.',
       posts: [
         {
           text: 'Pruned vocab lifted libstrix 8-session throughput to 164 tok/s.',
@@ -302,6 +305,7 @@ test('x-queue enforces human approval gate and supports dry-run execution', asyn
       {
         id: 'queue-item-1',
         lane: 'local-ai',
+        takeaway: 'Moving 2.2 GB speech weights off USB dropped cold load from 25-38 s to 0.45 s.',
         posts: [{ text: 'Moving 2.2 GB speech weights off USB dropped cold load from 25-38 s to 0.45 s.' }],
       },
     ],
@@ -497,6 +501,7 @@ test('publishDraft OAuth 2.0 flow runs v2 chunked media upload, retries once on 
       lane: 'local-ai',
       blog_url: 'https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
       link_reply: 'Measurements: https://blog.remnantsecurity.com/aibenchmarksuite/2026-11-29/',
+      takeaway: 'Pruned vocab boosted 8-session throughput to 164 tok/s on Bosgame.',
       posts: [
         {
           text: 'Pruned vocab boosted 8-session throughput to 164 tok/s on Bosgame.',
@@ -559,6 +564,59 @@ test('verifyAuth calls GET /2/users/me with OAuth 2.0 credentials', async () => 
   assert.equal(res.user.username, 'itrimble');
   assert.equal(calls[0].url, 'https://api.x.com/2/users/me');
   assert.equal(calls[0].auth, 'Bearer tok_verify');
+});
+
+test('Gate 7 requires a takeaway that the thread actually states', async () => {
+  const opts = { skipUrlCheck: true, ledger: { version: 1, entries: [] } };
+
+  const missing = await validateXDraft(
+    { lane: 'local-ai', posts: [{ text: 'Cold model load fell from 25-38 s to 0.45 s.' }] },
+    opts,
+  );
+  assert.equal(missing.ok, false);
+  assert.match(missing.errors.join(' | '), /requires a "takeaway"/);
+
+  const notStated = await validateXDraft(
+    {
+      lane: 'local-ai',
+      takeaway: 'Keep speech model weights on the internal drive.',
+      posts: [{ text: 'Cold model load fell from 25-38 s to 0.45 s.' }],
+    },
+    opts,
+  );
+  assert.equal(notStated.ok, false);
+  assert.match(notStated.errors.join(' | '), /does not appear in any post/);
+
+  const withUrl = await validateXDraft(
+    {
+      lane: 'local-ai',
+      takeaway: 'See https://blog.remnantsecurity.com/x/ for the rule.',
+      posts: [{ text: 'See https://blog.remnantsecurity.com/x/ for the rule.' }],
+    },
+    opts,
+  );
+  assert.equal(withUrl.ok, false);
+  assert.match(withUrl.errors.join(' | '), /takeaway must not contain a URL/);
+
+  const tooShort = await validateXDraft(
+    { lane: 'local-ai', takeaway: 'Ship it.', posts: [{ text: 'Ship it.' }] },
+    opts,
+  );
+  assert.equal(tooShort.ok, false);
+  assert.match(tooShort.errors.join(' | '), /takeaway must be 12-200 characters/);
+
+  const good = await validateXDraft(
+    {
+      lane: 'local-ai',
+      takeaway: 'Keep model weights on the internal drive, not USB.',
+      posts: [
+        { text: 'Cold model load fell from 25-38 s to 0.45 s.' },
+        { text: 'Keep model weights on the internal drive, not USB.' },
+      ],
+    },
+    opts,
+  );
+  assert.equal(good.ok, true, good.errors.join('; '));
 });
 
 test('Gate 2 Stranger Test rejects slash commands in Post 1 and deleteTweet calls DELETE /2/tweets/:id', async () => {

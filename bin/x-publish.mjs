@@ -21,6 +21,8 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const MAX_GIF_BYTES = 15 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 512 * 1024 * 1024;
 export const MAX_VIDEO_SECONDS = 140;
+export const MIN_TAKEAWAY_LENGTH = 12;
+export const MAX_TAKEAWAY_LENGTH = 200;
 
 export const BANNED_WORDS = [
   'delve',
@@ -525,6 +527,11 @@ export function defaultProbeVideo(absPath) {
   }
 }
 
+/** Lowercase, strip everything but letters/digits, collapse runs to single spaces. */
+function normalizeForMatch(text) {
+  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 function scanTextForIssues(label, text, errors) {
   for (const pat of SECRET_PATTERNS) {
     if (pat.regex.test(text)) {
@@ -566,7 +573,7 @@ export function resolveLinkReplyText(draft) {
 }
 
 /**
- * Run all 6 validation gates on an X draft payload before live publish or dry-run.
+ * Run all 7 validation gates on an X draft payload before live publish or dry-run.
  * Returns { ok, hash, errors, warnings, checks }.
  */
 export async function validateXDraft(draft, options = {}) {
@@ -757,6 +764,29 @@ export async function validateXDraft(draft, options = {}) {
     pacing = checkPacing(ledger, options);
     if (!pacing.ok) {
       errors.push(...pacing.reasons);
+    }
+  }
+
+  // Gate 7: Payoff — the thread must state a takeaway the reader can steal
+  const takeaway = typeof draft.takeaway === 'string' ? draft.takeaway.trim() : '';
+  if (!takeaway) {
+    errors.push('Draft requires a "takeaway": one sentence stating the rule the reader can steal');
+  } else {
+    if (takeaway.length < MIN_TAKEAWAY_LENGTH || takeaway.length > MAX_TAKEAWAY_LENGTH) {
+      errors.push(
+        `takeaway must be ${MIN_TAKEAWAY_LENGTH}-${MAX_TAKEAWAY_LENGTH} characters (got ${takeaway.length})`,
+      );
+    }
+    if (URL_REGEX.test(takeaway)) {
+      errors.push('takeaway must not contain a URL');
+    }
+    scanTextForIssues('takeaway', takeaway, errors);
+    const needle = normalizeForMatch(takeaway);
+    const haystack = (draft.posts || [])
+      .map((p) => normalizeForMatch(String(p?.text || '')))
+      .join(' ');
+    if (needle && !haystack.includes(needle)) {
+      errors.push('takeaway does not appear in any post; state the payoff in the thread itself');
     }
   }
 

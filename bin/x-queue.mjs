@@ -102,7 +102,9 @@ export function setQueueItemStatus(item, status, extra = {}) {
 export async function runQueue(options = {}) {
   const items = listQueue({ queueDir: options.queueDir });
   const envAuto = (options.envAuto ?? process.env.X_PUBLISH_AUTO) === '1';
-  const allowAutoPending = Boolean(options.auto && envAuto);
+  // Kill switch: DIARY_SCRIBE_PUBLISH=0 stops background auto-publishing without touching queued drafts.
+  const scribePublish = (options.scribePublish ?? process.env.DIARY_SCRIBE_PUBLISH) !== '0';
+  const allowAutoPending = Boolean(options.auto && envAuto && scribePublish);
 
   const eligible = items.find(
     (item) => item.status === 'approved' || (allowAutoPending && item.status === 'pending'),
@@ -114,7 +116,7 @@ export async function runQueue(options = {}) {
       ran: false,
       reason:
         pendingCount > 0 && !allowAutoPending
-          ? `No approved items (${pendingCount} pending; run "x-queue.mjs review" or set --auto with X_PUBLISH_AUTO=1)`
+          ? `No approved items (${pendingCount} pending; run "x-queue.mjs review" or set --auto with X_PUBLISH_AUTO=1${scribePublish ? '' : '; auto-publish is disabled by DIARY_SCRIBE_PUBLISH=0'})`
           : 'No eligible items in queue',
     };
   }

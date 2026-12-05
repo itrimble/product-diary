@@ -68,6 +68,11 @@ Don't obscure ordinary tools behind generic circumlocutions to dodge technical j
 4. **The 3-Second Stranger Test (X.com & social hooks):**
    - Lead with a problem any builder recognizes plus the concrete surprise or number—never open Post 1 with internal slash commands (`/foo-bar`), private machine names (`strix2`), or raw level IDs (`Pa2_PrisonExit`) without plain-English context.
    - Stick to one clear idea per post, and move the blog link into the automated reply so the hook reads cleanly on its own.
+5. **The Stealable Takeaway (required on every X draft):**
+   - A hook earns a stop; a takeaway earns the bookmark. Every draft needs **Problem → Proof → Takeaway**: the trap the reader is probably in, the measurement that proves it, and one rule they can apply today.
+   - The takeaway is a rule, not a boast. `"I built a comparison tool"` is builder-centered and says nothing; `"Never grade agents from chat—verify saves, timestamps and real frames from disk"` is stealable.
+   - Write it as `takeaway` in the draft JSON (12–200 characters, no URL) **and state it inside the thread**, because `bin/x-publish.mjs` Gate 7 rejects a draft whose takeaway appears nowhere in its posts. Put it in the last post, or in Post 1 when the hook leaves room.
+   - If you cannot name the rule the reader gets, the story is not ready to post yet.
 
 ---
 
