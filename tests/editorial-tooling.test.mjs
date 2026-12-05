@@ -87,7 +87,7 @@ test("build.mjs builds topic tags, /tags/, /tag/<slug>/, SEO meta tags, and sear
 test("sync-editor-rules.py is idempotent across installed editor configs", t => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "diary-sync-"));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
-  for (const rel of [".claude", ".codex", ".gemini", ".config/opencode", ".pi/agent", ".hermes", ".grok", ".qwen"]) {
+  for (const rel of [".minimax", ".claude", ".codex", ".gemini", ".config/opencode", ".pi/agent", ".hermes", ".grok", ".qwen"]) {
     fs.mkdirSync(path.join(home, rel), { recursive: true });
   }
   fs.writeFileSync(path.join(home, ".claude/CLAUDE.md"), "# Existing user header\n");
@@ -97,6 +97,8 @@ test("sync-editor-rules.py is idempotent across installed editor configs", t => 
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /claude\s+updated/);
   assert.match(first.stdout, /gemini\s+created/);
+  const mcodeText = fs.readFileSync(path.join(home, ".minimax/AGENTS.md"), "utf8");
+  assert.match(mcodeText, /Start \*\*one session scribe/);
 
   const claudeText = fs.readFileSync(path.join(home, ".claude/CLAUDE.md"), "utf8");
   assert.match(claudeText, /^# Existing user header/);
@@ -105,7 +107,7 @@ test("sync-editor-rules.py is idempotent across installed editor configs", t => 
   const second = spawnSync("python3", [script, "--home", home], { encoding: "utf8" });
   assert.equal(second.status, 0, second.stderr);
   const lines = second.stdout.trim().split("\n");
-  assert.equal(lines.length, 8);
+  assert.equal(lines.length, 9);
   for (const line of lines) assert.match(line, /unchanged/);
 });
 
@@ -145,6 +147,10 @@ test("spawn-diary-draft.sh handles exclusions and dry-run prompt assembly", t =>
   assert.equal(dry.status, 0, dry.stdout + dry.stderr);
   assert.match(dry.stdout, /DRY RUN OK/);
   assert.match(dry.stdout, /sample-app/);
+  const promptPath = dry.stdout.match(/^  prompt: +(.+)$/m)[1];
+  const prompt = fs.readFileSync(promptPath, 'utf8');
+  assert.match(prompt, /visual-pack\.mjs[^\n]+--takeaway/);
+  assert.match(prompt, /run --auto --id <queue-id>/);
 });
 
 test("diary-stop-hook.sh skips non-qualifying dirs and triggers dry-run on dated commits", t => {

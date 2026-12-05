@@ -6,6 +6,7 @@
  *   node bin/visual-pack.mjs --project aibenchmarksuite --date 2026-12-03 --slug my-slug \
  *     --facts facts.json --out content/blog/2026-12-03-my-slug/assets \
  *     [--x-out ~/.local/state/product-diary/x-media/2026-12-03-my-slug] \
+ *     --takeaway "Measure prompt processing and generation separately." \
  *     [--evolution evo.json] [--poster-only] [--dry-run]
  */
 import fs from "node:fs";
@@ -13,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { takeawayProblem } from "./x-publish.mjs";
 import { generateChartSvg, renderSvgToPng } from "./chart-svg.mjs";
 import { buildEvolutionEmbeds, buildIterationFacts, renderEvolutionGridPng } from "./build-evolution.mjs";
 
@@ -28,12 +30,9 @@ export function inferLane(project) {
 }
 
 export function buildXDraftSpec({ date, slug, project, lane, summary, headline, hook, bullets = [], mediaPath, altText, takeaway }) {
-  const safeTakeaway = String(takeaway || "").replace(/https?:\/\/\S+/g, "").trim();
-  if (safeTakeaway.length < 12 || safeTakeaway.length > 200) {
-    throw new Error(
-      "buildXDraftSpec requires a takeaway of 12-200 characters stating the rule the reader can steal (Gate 7)",
-    );
-  }
+  const problem = takeawayProblem(takeaway);
+  if (problem) throw new Error(problem);
+  const safeTakeaway = takeaway.trim();
   const safeHook = String(hook || headline || `${project} shipped a measurable update.`).replace(/https?:\/\/\S+/g, "").trim().slice(0, 220);
   const replyLines = (bullets.length ? bullets : [summary || `${project} milestone verified on ${date}.`]).slice(0, 3);
   const blogUrl = `https://blog.remnantsecurity.com/${slug}/${date}/`;
@@ -65,6 +64,8 @@ export function buildXDraftSpec({ date, slug, project, lane, summary, headline, 
 }
 
 export async function runVisualPack(opts) {
+  const problem = takeawayProblem(opts.takeaway);
+  if (problem) throw new Error(problem);
   const date = opts.date || new Date().toISOString().slice(0, 10);
   const project = opts.project || "project";
   const slug = String(opts.slug || project).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -243,7 +244,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     else if (a === "--skip-remotion") opts.skipRemotion = true;
     else if (a === "--dry-run") opts.dryRun = true;
     else if (a === "-h" || a === "--help") {
-      console.log("usage: visual-pack.mjs --project <name> --date YYYY-MM-DD --slug <slug> --out <assets-dir> [--facts path] [--evolution path] [--x-out dir] [--hook text] [--takeaway text] [--poster-only] [--skip-remotion] [--dry-run]");
+      console.log("usage: visual-pack.mjs --project <name> --date YYYY-MM-DD --slug <slug> --out <assets-dir> [--facts path] [--evolution path] [--x-out dir] [--hook text] --takeaway text [--poster-only] [--skip-remotion] [--dry-run]");
       process.exit(0);
     }
   }

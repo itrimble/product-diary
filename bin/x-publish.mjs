@@ -406,7 +406,7 @@ export async function exchangeOAuth2Code({
 /** Compute deterministic SHA-256 content hash for duplicate prevention. */
 export function computeDraftHash(draft) {
   const payload = JSON.stringify({
-    posts: (draft.posts || []).map((p) => String(p.text || '').trim()),
+    posts: (Array.isArray(draft.posts) ? draft.posts : []).map((p) => String(p?.text || '').trim()),
     blog_url: String(draft.blog_url || '').trim(),
     link_reply: String(draft.link_reply || '').trim(),
   });
@@ -529,7 +529,18 @@ export function defaultProbeVideo(absPath) {
 
 /** Lowercase, strip everything but letters/digits, collapse runs to single spaces. */
 function normalizeForMatch(text) {
-  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return String(text).toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+}
+
+export function takeawayProblem(value) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (!text) return 'Draft requires a "takeaway": one sentence stating the rule the reader can steal';
+  if (text.length < MIN_TAKEAWAY_LENGTH || text.length > MAX_TAKEAWAY_LENGTH) {
+    return `takeaway must be ${MIN_TAKEAWAY_LENGTH}-${MAX_TAKEAWAY_LENGTH} characters (got ${text.length})`;
+  }
+  if (URL_REGEX.test(text)) return 'takeaway must not contain a URL';
+  if (!normalizeForMatch(text)) return 'takeaway must contain words';
+  return null;
 }
 
 function scanTextForIssues(label, text, errors) {
@@ -769,23 +780,16 @@ export async function validateXDraft(draft, options = {}) {
 
   // Gate 7: Payoff — the thread must state a takeaway the reader can steal
   const takeaway = typeof draft.takeaway === 'string' ? draft.takeaway.trim() : '';
-  if (!takeaway) {
-    errors.push('Draft requires a "takeaway": one sentence stating the rule the reader can steal');
+  const problem = takeawayProblem(takeaway);
+  if (problem) {
+    errors.push(problem);
   } else {
-    if (takeaway.length < MIN_TAKEAWAY_LENGTH || takeaway.length > MAX_TAKEAWAY_LENGTH) {
-      errors.push(
-        `takeaway must be ${MIN_TAKEAWAY_LENGTH}-${MAX_TAKEAWAY_LENGTH} characters (got ${takeaway.length})`,
-      );
-    }
-    if (URL_REGEX.test(takeaway)) {
-      errors.push('takeaway must not contain a URL');
-    }
     scanTextForIssues('takeaway', takeaway, errors);
     const needle = normalizeForMatch(takeaway);
-    const haystack = (draft.posts || [])
-      .map((p) => normalizeForMatch(String(p?.text || '')))
-      .join(' ');
-    if (needle && !haystack.includes(needle)) {
+    const stated = Array.isArray(draft.posts) && draft.posts.some(post =>
+      ` ${normalizeForMatch(post?.text || '')} `.includes(` ${needle} `)
+    );
+    if (!stated) {
       errors.push('takeaway does not appear in any post; state the payoff in the thread itself');
     }
   }
@@ -1591,7 +1595,7 @@ async function runCli() {
   if (failures > 0) process.exit(1);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runCli().catch((err) => {
     console.error(err.message);
     process.exit(1);
