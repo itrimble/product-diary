@@ -42,6 +42,7 @@ BLOCK = f"""{START}
 When you finish a **public-ready milestone** in any repo under `~/projects` — a user-visible feature, UI/visual or game progress, a bug fix with a clear root cause, benchmark/hardware numbers, a release, or a new prototype — spin up the blog/media subtask automatically **without blocking the user's main coding turn**:
 
 - **Skip when:** changes are trivial/WIP, inside `product-diary` itself, or in an infra/private/do-not-promote repo listed in `~/projects/PROJECTS.md`.
+- **Session start is wired:** `~/projects/product-diary/bin/diary-session-start.sh` runs as a `SessionStart` hook in the harnesses that support one and injects this instruction; `DIARY_SCRIBE=0` silences it.
 - **Mode A (native background subagent — Claude Code, Codex, MCode, Antigravity):** Start **one session scribe at the beginning of the session** and leave it running for the session's duration. It watches for milestones, captures screenshots as they happen, drafts each milestone, and returns control to the user immediately. Give it a Milestone Brief whenever a milestone lands (what changed, exact commands/numbers observed, files/captures available).
 - **Mode B (detached worker — OpenCode, Grok, Qwen, Pi, Hermes, or fallback):** Run:
   `bash ~/projects/product-diary/bin/spawn-diary-draft.sh --project "$PWD" --brief "<1-3 sentence milestone summary>"`
