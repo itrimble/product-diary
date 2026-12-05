@@ -288,6 +288,7 @@ test("sync-editor-rules.py symlinks managed skills into installed CLI tool direc
   fs.mkdirSync(path.join(home, ".config/opencode/skills/product-diary-blog"), { recursive: true });
   fs.writeFileSync(path.join(home, ".config/opencode/skills/product-diary-blog/SKILL.md"), "# Stale\n");
   fs.mkdirSync(path.join(home, ".grok"), { recursive: true });
+  fs.mkdirSync(path.join(home, ".minimax"), { recursive: true });
 
   const first = spawnSync("python3", [path.join(repo, "bin/sync-editor-rules.py"), "--home", home], {
     encoding: "utf8",
@@ -295,6 +296,8 @@ test("sync-editor-rules.py symlinks managed skills into installed CLI tool direc
   assert.equal(first.status, 0, first.stdout + first.stderr);
   assert.match(first.stdout, /opencode:product-diary-blog\s+relinked/);
   assert.match(first.stdout, /grok:product-diary-blog\s+linked/);
+
+  assert.equal(fs.realpathSync(path.join(home, ".minimax/skills/product-diary-blog")), fs.realpathSync(canonical));
 
   const openStat = fs.lstatSync(path.join(home, ".config/opencode/skills/product-diary-blog"));
   assert.equal(openStat.isSymbolicLink(), true);

@@ -13,7 +13,7 @@ A **session scribe** runs in the background for the duration of a coding session
 1. **Trigger.** At session start, in a harness with native background agents, spawn one scribe. Elsewhere, call `bin/spawn-diary-draft.sh --project "$PWD" --brief "..."` per milestone.
 2. **Loop.** The scribe watches for milestones, captures real screenshots into the moment ledger as they happen (`bin/capture-moment.mjs`), drafts `content/blog/<date>-<slug>/` and an X draft, and runs `blog-check.sh` until it passes.
 3. **Gates.** Nothing publishes unless all seven gates in `bin/x-publish.mjs` pass: shape and Stranger Test, content and privacy, media and catalog, live blog URL, duplicate ledger, pacing, and the new payoff gate.
-4. **Publishing.** The scribe queues the draft (`x-queue.mjs add`) and may run `X_PUBLISH_AUTO=1 x-queue.mjs run --auto`. A draft that fails any gate stays pending.
+4. **Publishing.** The scribe queues the draft (`x-queue.mjs add`) and may run `X_PUBLISH_AUTO=1 x-queue.mjs run --auto --id <queue-id>`. A draft that fails any gate stays pending.
 5. **Kill switch.** `DIARY_SCRIBE_PUBLISH=0` disables background publishing without touching queued drafts.
 
 ## The payoff gate (Gate 7)
@@ -22,7 +22,7 @@ Every draft needs a `takeaway`: one sentence, 12–200 characters, no URL, stati
 
 ## Why auto-publish is acceptable
 
-The failure mode of the old pipeline was a valid-but-empty post. Gate 7 plus the existing six gates make that the one thing that cannot ship. The kill switch exists for the cases the gates cannot judge, such as a story that is simply not interesting yet.
+The failure mode of the old pipeline was a valid-but-empty post. Gate 7 plus the existing six gates make that the one thing that cannot ship. Editors still judge whether a technically valid takeaway will help a reader.
 
 ## Scope
 

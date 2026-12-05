@@ -9,6 +9,10 @@ Public build log for Remnant Security at `https://blog.remnantsecurity.com`, bui
 - `bin/ENTRY-CONTRACT.md` — Normative schema, SEO constraints, and media rules enforced by `bin/validate-entries.mjs`.
 - `README.md` — Nightly Mac mini runner (`~/diary/product-diary`), attestation, and deployment details.
 
+## Testing standard
+
+Cover new behavior with unit tests. For each bug fix, add a regression that fails on the original behavior and passes with the fix. Extend coverage for existing behavior when changing it. Exercise the public entry point when the failure crosses modules. Use temporary state and mock external publishing in automated tests. Run `npm test` and `npm run build` before pushing.
+
 ## Publishing Workflow
 1. Work on a feature branch off `origin/main` (never commit directly to `main`, and never delete `~/projects/product-diary`).
 2. Run the full test suite and site build before pushing:

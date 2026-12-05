@@ -100,11 +100,13 @@ export function setQueueItemStatus(item, status, extra = {}) {
  * Pending items are only eligible when BOTH options.auto and X_PUBLISH_AUTO=1 are set.
  */
 export async function runQueue(options = {}) {
-  const items = listQueue({ queueDir: options.queueDir });
+  if (options.auto && (options.scribePublish ?? process.env.DIARY_SCRIBE_PUBLISH) === '0') {
+    return { ok: true, ran: false, reason: 'Auto-publish is disabled by DIARY_SCRIBE_PUBLISH=0' };
+  }
+  const queued = listQueue({ queueDir: options.queueDir });
+  const items = options.id === undefined ? queued : queued.filter(item => item.id === options.id);
   const envAuto = (options.envAuto ?? process.env.X_PUBLISH_AUTO) === '1';
-  // Kill switch: DIARY_SCRIBE_PUBLISH=0 stops background auto-publishing without touching queued drafts.
-  const scribePublish = (options.scribePublish ?? process.env.DIARY_SCRIBE_PUBLISH) !== '0';
-  const allowAutoPending = Boolean(options.auto && envAuto && scribePublish);
+  const allowAutoPending = Boolean(options.auto && envAuto);
 
   const eligible = items.find(
     (item) => item.status === 'approved' || (allowAutoPending && item.status === 'pending'),
@@ -116,7 +118,7 @@ export async function runQueue(options = {}) {
       ran: false,
       reason:
         pendingCount > 0 && !allowAutoPending
-          ? `No approved items (${pendingCount} pending; run "x-queue.mjs review" or set --auto with X_PUBLISH_AUTO=1${scribePublish ? '' : '; auto-publish is disabled by DIARY_SCRIBE_PUBLISH=0'})`
+          ? `No approved items (${pendingCount} pending; run "x-queue.mjs review" or set --auto with X_PUBLISH_AUTO=1)`
           : 'No eligible items in queue',
     };
   }
@@ -241,7 +243,11 @@ function parseCliArgs(argv) {
   const args = { _: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const tok = argv[i];
-    if (tok === '--pack') args.pack = argv[++i];
+    if (tok === '--id') {
+      const id = argv[++i];
+      if (!id || id.startsWith('--')) throw new Error('--id requires a queue item ID');
+      args.id = id;
+    } else if (tok === '--pack') args.pack = argv[++i];
     else if (tok === '--queue-dir') args.queueDir = argv[++i];
     else if (tok === '--base-dir') args.baseDir = argv[++i];
     else if (tok === '--transport') args.transport = argv[++i];
@@ -265,7 +271,7 @@ async function main() {
         '  node bin/x-queue.mjs add [--pack <pack.json> | <draft.json>] [--skip-url-check] [--base-dir <dir>]',
         '  node bin/x-queue.mjs list',
         '  node bin/x-queue.mjs review',
-        '  node bin/x-queue.mjs run [--auto] [--dry-run] [--transport auto|api|bird] [--skip-url-check]',
+        '  node bin/x-queue.mjs run [--auto] [--id <queue-id>] [--dry-run] [--transport auto|api|bird] [--skip-url-check]',
       ].join('\n'),
     );
     return;
@@ -321,7 +327,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error(err.message);
     process.exit(1);

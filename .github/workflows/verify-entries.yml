@@ -7,9 +7,7 @@ name: Verify published entries
 # a signature from the machine that can actually see the projects, and that the
 # entries still meet the contract's shape.
 # No path filter: "verify" is a required check on main, and a required check
-# that never reports leaves every pull request that does not touch posts/
-# permanently unmergeable. The job runs always and does nothing when no day
-# changed.
+# that never reports leaves code-only PRs unmergeable. Test and build every PR.
 on:
   push:
     branches: [main]
@@ -31,7 +29,10 @@ jobs:
         run: npm ci --silent || npm install --silent
 
       - name: Verify test suite
-        run: node --test tests/*.test.mjs
+        run: npm test
+
+      - name: Build site
+        run: npm run build
 
       - name: Which days changed
         id: days

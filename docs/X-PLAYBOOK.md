@@ -88,11 +88,11 @@ A coding session can run a background scribe for its whole duration: it watches 
 # queue a validated draft (stays pending)
 node bin/x-queue.mjs add <draft.json>
 
-# publish the next eligible item only when every gate passes
-X_PUBLISH_AUTO=1 node bin/x-queue.mjs run --auto
+# use the ID printed by add to publish this milestone when its gates pass
+X_PUBLISH_AUTO=1 node bin/x-queue.mjs run --auto --id <queue-id>
 
 # kill switch: stop background publishing without touching queued drafts
-DIARY_SCRIBE_PUBLISH=0 node bin/x-queue.mjs run --auto
+DIARY_SCRIBE_PUBLISH=0 node bin/x-queue.mjs run --auto --id <queue-id>
 ```
 
 Auto-publish requires **both** `--auto` and `X_PUBLISH_AUTO=1`, and `DIARY_SCRIBE_PUBLISH=0` overrides both. A draft that fails any gate stays pending and is never posted.
