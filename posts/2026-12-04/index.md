@@ -1,0 +1,1 @@
+Friday is the weekly roundup, covering the diary days from 27 November to 3 December: Eternal Darkness at 60 frames a second on a real Steam Deck, a week of Butcher Bay claims checked and withdrawn, a firmware speed tip that measured near zero on my lab boxes, and another week with no paid sales. The nightly entries for 4 December are written by that night's run.
