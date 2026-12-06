@@ -153,34 +153,52 @@ test("spawn-diary-draft.sh handles exclusions and dry-run prompt assembly", t =>
   assert.match(prompt, /run --auto --id <queue-id>/);
 });
 
-test("diary-session-start.sh instructs a qualifying repo and stays silent everywhere else", t => {
+test("diary-session-start.sh launches the drafter once per HEAD and stays silent otherwise", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-session-start-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const projects = path.join(root, "projects");
   const proj = path.join(projects, "sample-app");
+  const quiet = path.join(projects, "quiet-app");
   const infra = path.join(projects, "sample-infra");
   const self = path.join(projects, "product-diary");
   const plain = path.join(projects, "not-a-repo");
-  for (const d of [proj, infra, self, plain]) fs.mkdirSync(d, { recursive: true });
+  for (const d of [proj, quiet, infra, self, plain]) fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(projects, "PROJECTS.md"), "## infra (Foreman ignores)\nsample-infra, omarchy\n");
-  for (const d of [proj, infra, self]) spawnSync("git", ["init", "-q", "-b", "main"], { cwd: d });
+  for (const d of [proj, quiet, infra, self]) spawnSync("git", ["init", "-q", "-b", "main"], { cwd: d });
 
+  fs.writeFileSync(path.join(proj, "README.md"), "# Sample\n");
+  spawnSync("git", ["add", "README.md"], { cwd: proj });
+  spawnSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "Add sample readme"], { cwd: proj });
+  const head = spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: proj, encoding: "utf8" }).stdout.trim();
+
+  const stateDir = path.join(root, "state", "launched");
   const hook = path.join(repo, "bin/diary-session-start.sh");
   const run = (cwd, env = {}) =>
     spawnSync("bash", [hook], {
       input: JSON.stringify({ hook_event_name: "SessionStart", cwd }),
       encoding: "utf8",
-      env: { ...process.env, DIARY_PROJECTS_ROOT: projects, DIARY_SCRIBE_LOG_DIR: path.join(root, "state"), ...env },
+      env: {
+        ...process.env,
+        DIARY_PROJECTS_ROOT: projects,
+        DIARY_SCRIBE_LOG_DIR: path.join(root, "state"),
+        DIARY_SCRIBE_DRY_RUN: "1",
+        ...env,
+      },
     });
 
   const ok = run(proj);
   assert.equal(ok.status, 0, ok.stderr);
-  assert.match(ok.stdout, /session scribe/i);
-  assert.match(ok.stdout, /spawn-diary-draft\.sh/);
-  assert.match(ok.stdout, /DIARY_SCRIBE=0/);
+  assert.match(ok.stdout, /drafter would launch for sample-app/);
+
+  fs.mkdirSync(stateDir, { recursive: true });
+  fs.writeFileSync(path.join(stateDir, `sample-app-${new Date().toLocaleDateString("en-CA")}.state`), head);
+  const again = run(proj);
+  assert.equal(again.status, 0);
+  assert.equal(again.stdout.trim(), "", "a second run at the same HEAD should stay silent");
 
   for (const [label, res] of [
     ["kill switch", run(proj, { DIARY_SCRIBE: "0" })],
+    ["quiet repo", run(quiet)],
     ["infra repo", run(infra)],
     ["product-diary itself", run(self)],
     ["not a git repository", run(plain)],
@@ -191,8 +209,8 @@ test("diary-session-start.sh instructs a qualifying repo and stays silent everyw
   }
 
   const log = fs.readFileSync(path.join(root, "state", "session-start.log"), "utf8");
-  assert.match(log, /instruct sample-app/);
-  for (const reason of ["kill-switch", "excluded:sample-infra", "product-diary", "not-a-git-repo:not-a-repo", "outside-projects"]) {
+  assert.match(log, /would-launch sample-app/);
+  for (const reason of ["kill-switch", "same-head:sample-app", "no-activity:quiet-app", "excluded:sample-infra", "product-diary", "not-a-git-repo:not-a-repo", "outside-projects"]) {
     assert.match(log, new RegExp("skip " + reason.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "missing skip reason " + reason);
   }
 });
