@@ -176,7 +176,24 @@ project is, where it currently stands, and linking key chapters (`/<slug>/<date>
 
 It is the answer to "what is this thing?" for someone landing on the page from a
 search result, so it should read as current fact, not as news. If the file
-already says something still true, leave it alone.
+already says something still true, leave it alone. Say plainly when a product is
+not available yet; the page is not a store listing.
+
+## Say whether the product is live
+
+Run:
+
+```sh
+node DIARY_REPO/bin/project-lifecycle.mjs
+```
+
+Each line is `folder<TAB>name<TAB>lifecycle`. A lifecycle of `development` or
+`staging` means the product is not in the stores yet: put `lifecycle:
+development` (or `staging`) in that entry's frontmatter, say in the body that it
+is not yet available, and do not link an App Store, TestFlight or Gumroad page
+or write "out now". `live` and `archived` entries need no lifecycle key. The
+validator enforces this; a pre-launch entry that reads like a launch is thrown
+away.
 
 ## What to write
 
