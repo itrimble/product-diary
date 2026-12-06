@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 472" width="960" height="472" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Measured frame rates across Mac, Apple TV, Steam Deck, and Windows</title>
+<desc id="chart-desc">Verbatim 20–30 Nov 2026 platform measurements (60 Hz target)</desc>
+<rect width="960" height="472" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">ETERNAL DARKNESS · FOUR PLATFORMS</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Measured frame rates across Mac, Apple TV, Steam Deck, and Windows</text>
+<text x="28" y="82" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="14">Verbatim 20–30 Nov 2026 platform measurements (60 Hz target)</text>
+<rect x="28" y="110" width="14" height="14" rx="3" fill="#8fd3ff"/>
+<text x="50" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Minimum / dip</text>
+<rect x="213" y="110" width="14" height="14" rx="3" fill="#f29a7e"/>
+<text x="235" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Median / steady</text>
+<line x1="28" y1="136" x2="932" y2="136" stroke="#2a2f37" stroke-width="1"/>
+<text x="28" y="170" fill="#eceef2" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Frames per second (title &amp; gameplay runs)</text>
+<text x="932" y="170" text-anchor="end" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="12">fps</text>
+<rect x="28" y="184" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="207" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Mac 720p combat</text>
+<text x="40" y="224" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">cathedral (10/11 @ 60)</text>
+<rect x="223" y="194" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="194" width="365" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="204" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MIN 49</text>
+<rect x="223" y="213" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="213" width="447" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="223" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STD 60</text>
+<rect x="866" y="198" width="56" height="22" rx="11" fill="#22262d" stroke="#f29a7e"/>
+<text x="894" y="213" text-anchor="middle" fill="#f29a7e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">60 med</text>
+<rect x="28" y="242" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="265" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Mac 1440p combat</text>
+<text x="40" y="282" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">zombie room (28 Nov)</text>
+<rect x="223" y="252" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="252" width="231" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="262" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MIN 31</text>
+<rect x="223" y="271" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="271" width="402" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="281" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STD 54</text>
+<rect x="866" y="256" width="56" height="22" rx="11" fill="#22262d" stroke="#f29a7e"/>
+<text x="894" y="271" text-anchor="middle" fill="#f29a7e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">54 med</text>
+<rect x="28" y="300" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="323" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Steam Deck gamescope</text>
+<text x="40" y="340" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Desktop mode was 20 Hz</text>
+<rect x="223" y="310" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="310" width="149" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="320" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MIN 20</text>
+<rect x="223" y="329" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="329" width="447" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="339" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STD 60</text>
+<rect x="866" y="314" width="56" height="22" rx="11" fill="#22262d" stroke="#f29a7e"/>
+<text x="894" y="329" text-anchor="middle" fill="#f29a7e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">60 Hz</text>
+<rect x="28" y="358" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="381" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Windows D3DMetal</text>
+<text x="40" y="398" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">CrossOver 25.1 (54 title)</text>
+<rect x="223" y="368" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="368" width="283" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="378" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">MIN 38</text>
+<rect x="223" y="387" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="387" width="447" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="397" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STD 60</text>
+<rect x="866" y="372" width="56" height="22" rx="11" fill="#22262d" stroke="#f29a7e"/>
+<text x="894" y="387" text-anchor="middle" fill="#f29a7e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">38–60</text>
+<line x1="28" y1="434" x2="932" y2="434" stroke="#2a2f37"/>
+<text x="28" y="457" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Measured Nov 2026 · Mac 4K downscaled 24/26 @ 60 fps · Apple TV 1080p 59.94 Hz</text>
+</svg>

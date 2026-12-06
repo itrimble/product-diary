@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Bosgame M5s Serve One 748B DeepSeek Model · Product Diary</title>
+<meta name="description" content="My two small AI computers now run one model that is too big for either of them, after three failed loads taught me where the memory was going. A home page shows each machine and every model it can serve.">
+<link rel="canonical" href="https://blog.remnantsecurity.com/two-m5s-one-deepseek/2026-11-25/">
+<meta property="og:site_name" content="Product Diary">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two Bosgame M5s Serve One 748B DeepSeek Model · Product Diary">
+<meta property="og:description" content="My two small AI computers now run one model that is too big for either of them, after three failed loads taught me where the memory was going. A home page shows each machine and every model it can serve.">
+<meta property="og:url" content="https://blog.remnantsecurity.com/two-m5s-one-deepseek/2026-11-25/">
+<meta property="og:image" content="https://blog.remnantsecurity.com/assets/2026-11-25/strix1-lending-gpu-to-strix2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two Bosgame M5s Serve One 748B DeepSeek Model · Product Diary">
+<meta name="twitter:description" content="My two small AI computers now run one model that is too big for either of them, after three failed loads taught me where the memory was going. A home page shows each machine and every model it can serve.">
+<meta name="twitter:image" content="https://blog.remnantsecurity.com/assets/2026-11-25/strix1-lending-gpu-to-strix2.png">
+<meta property="og:image:alt" content="The strix1 machine card in the model library, showing memory bars and the lending status">
+<meta name="twitter:image:alt" content="The strix1 machine card in the model library, showing memory bars and the lending status">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Ian Trimble">
+<meta property="article:published_time" content="2026-11-25T12:00:00Z">
+<meta property="article:modified_time" content="2026-11-25T12:00:00Z">
+<meta property="article:section" content="AI and Local Models">
+<meta property="article:tag" content="Strix Halo">
+<meta property="article:tag" content="Local AI">
+<meta property="article:tag" content="Benchmarks">
+<meta property="article:tag" content="Voice &amp; Audio">
+<meta property="article:author" content="https://blog.remnantsecurity.com/">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Product Diary" href="/feed.xml">
+<link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>try{var t=localStorage.getItem("pd-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Two Bosgame M5s Serve One 748B DeepSeek Model","description":"My two small AI computers now run one model that is too big for either of them, after three failed loads taught me where the memory was going. A home page shows each machine and every model it can serve.","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","wordCount":2949,"articleSection":"AI and Local Models","keywords":"Bosgame M5, AI and Local Models, Strix Halo, Local AI, Benchmarks, Voice & Audio, Product Diary","image":["https://blog.remnantsecurity.com/assets/2026-11-25/strix1-lending-gpu-to-strix2.png"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.remnantsecurity.com/two-m5s-one-deepseek/2026-11-25/"},"author":{"@type":"Person","name":"Ian Trimble","url":"https://blog.remnantsecurity.com/"},"publisher":{"@type":"Organization","name":"Remnant Security","url":"https://remnantsecurity.com","logo":{"@type":"ImageObject","url":"https://blog.remnantsecurity.com/og-card.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Product Diary","item":"https://blog.remnantsecurity.com/"},{"@type":"ListItem","position":2,"name":"AI and Local Models","item":"https://blog.remnantsecurity.com/category/ai-local-models/"},{"@type":"ListItem","position":3,"name":"Two Bosgame M5s Serve One 748B DeepSeek Model","item":"https://blog.remnantsecurity.com/two-m5s-one-deepseek/2026-11-25/"}]}</script>
+<script src="/site.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to the stories</a>
+<header class="top"><div class="wrap top-row">
+<a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Product Diary</span><span class="by">by Remnant Security</span></a>
+<form class="search" role="search" action="/" onsubmit="return false"><label class="sr" for="q">Search the diary</label><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-controls="results"><ul id="results" class="results" hidden></ul></form>
+<div class="tools"><a class="tool rss-tool" href="/feed.xml" aria-label="RSS feed"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14"/><path d="M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg></a><button class="tool" type="button" id="theme" aria-label="Switch between light and dark"><span class="i-moon"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></span><span class="i-sun"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></span></button><button class="tool nav-toggle" type="button" id="nav-toggle" aria-label="Show categories" aria-expanded="false" aria-controls="catbar"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div><nav class="catbar" id="catbar" aria-label="Categories"><div class="wrap"><ul><li><a href="/">Home</a></li><li><a href="/category/ai-local-models/" aria-current="page">AI and Local Models</a></li><li><a href="/category/apps/">Apps</a></li><li><a href="/category/games/">Games</a></li><li><a href="/category/security/">Security</a></li><li><a href="/category/homelab-hardware/">Homelab and Hardware</a></li><li><a href="/category/web/">Web</a></li><li><a href="/category/books-writing/">Books and Writing</a></li><li><a href="/category/daily-stories/">Daily Stories</a></li><li><a href="/category/weekly-roundups/">Weekly Roundups</a></li><li><a href="/category/learning-to-sell/">Learning to Sell</a></li></ul></div></nav></header>
+<main id="main" class="wrap"><div class="layout"><article class="col post long"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Diary</a><a href="/category/ai-local-models/">AI and Local Models</a><a href="/two-m5s-one-deepseek/">Bosgame M5</a></nav><h1>Two Bosgame M5s Serve One 748B DeepSeek Model</h1><p class="meta"><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Ian Trimble</span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><time datetime="2026-11-25">Nov 25, 2026</time></span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>13 min read</span><a class="m cat" href="/category/ai-local-models/">AI and Local Models</a></p><p class="dek">My two small AI computers now run one model that is too big for either of them, after three failed loads taught me where the memory was going. A home page shows each machine and every model it can serve.</p><ul class="tag-list" aria-label="Topics"><li><a class="tag" href="/tag/strix-halo/">#strix-halo</a></li><li><a class="tag" href="/tag/local-ai/">#local-ai</a></li><li><a class="tag" href="/tag/benchmarks/">#benchmarks</a></li><li><a class="tag" href="/tag/voice-audio/">#voice-audio</a></li></ul><div class="statbar" role="list" aria-label="Key numbers"><div class="stat" role="listitem"><span class="stat-value">748B parameters, 113 GiB</span><span class="stat-label">Model</span></div><div class="stat" role="listitem"><span class="stat-value">15.0 tokens/s</span><span class="stat-label">Generation</span></div><div class="stat" role="listitem"><span class="stat-value">4</span><span class="stat-label">Load attempts</span></div><div class="stat" role="listitem"><span class="stat-value">no measurable difference</span><span class="stat-label">Old vs new AMD stack</span></div></div><div class="prose"><p>My two new mini computers now share one AI model that neither could hold alone. One machine does the talking and the other lends it the graphics memory, over a single cable between them. It took four tries, and the three failures were more useful than the success: each one showed a different place where the memory was really going. I also rebuilt the page I use to see both machines at a glance, and found three models on it that had been quietly running with a fraction of their context window.</p>
+<h2 id="two-boxes-one-cable">Two boxes, one cable</h2>
+<p>The second Bosgame M5, strix2, joined strix1 this week. Same box: AMD Ryzen AI Max+ 395, Radeon 8060S graphics (gfx1151), 128 GB of memory shared between the processor and the graphics chip, of which I give the GPU 120 GiB. Both run Omarchy. The plan I wrote before either arrived, <a href="/m5-omarchy-day-one/2026-11-22/">A Runbook for Two Bosgame M5 Mini PCs Before They Arrive</a>, called running both machines as one pool &quot;a day-two project&quot;. It was day four.</p>
+<p>The mechanism is llama.cpp&#39;s RPC mode. One machine runs <code>ggml-rpc-server</code>, which exposes its GPU to the network. The other runs <code>llama-server --rpc</code> and spreads the model&#39;s layers across its own GPU and the remote one, in proportion to free memory. The two boxes talk over a Thunderbolt cable, not the house network. strix2 serves the model; strix1 lends its GPU.</p>
+<p>The llama.cpp documentation puts the risk in one line: &quot;Never run the RPC server on an open network or in a sensitive environment!&quot; The server has no password. So the worker won&#39;t start unless the firewall is active, enabled at boot, drops incoming traffic by default, and already has a rule that admits only the other machine on the cable. More on how that check nearly failed open below.</p>
+<h2 id="the-model-library-learned-to-read-the-files">The model library learned to read the files</h2>
+<p>I drive all of this from a small web page on my MacBook, the model library, which talks to both machines over SSH. It existed before today. Today I rebuilt most of it.</p>
+<p><img loading="lazy" decoding="async" src="/assets/2026-11-25/strix1-lending-gpu-to-strix2.png" alt="The strix1 machine card in the model library, showing memory bars and the lending status">
+<em>The strix1 card on the model library page, captured at 13:28 on 25 November while DeepSeek was loaded across both machines. Note the GPU bar at 61 of 120 GiB with no model of its own, and the status line saying it is lending its GPU to strix2.</em></p>
+<p>Each machine gets a card with real bars for CPU, memory and GPU memory, the chip&#39;s package power, which is the chip&#39;s own sensor rather than a wall measurement, and the GPU edge temperature. There&#39;s no GPU busy percentage, on purpose: on an idle Strix Halo the kernel&#39;s <code>gpu_busy_percent</code> reads 100, so a number I could show would be a number that lies.</p>
+<p>The library itself lists every model each machine can serve. On both machines that is eleven one-box presets and two two-box presets, plus a separate list of four installed files that can&#39;t be served as a chat model, each with the reason. Every running model also shows the engine behind it, taken from the process itself: the real path of the executable, the git commit of its source tree and the ROCm version it was built against. A process called <code>llama-server</code> doesn&#39;t tell you whether it&#39;s mainline llama.cpp or a fork, so the page reads the path.</p>
+<p><img loading="lazy" decoding="async" src="/assets/2026-11-25/model-library-moe-dense-labels.png" alt="Library rows labelling models as mixture-of-experts or dense, with total and active parameters">
+<em>The first six rows of the model library, captured at 13:28 on 25 November. The green line under each name comes from the model file&#39;s own header: total parameters, active parameters per token, and how many experts are used out of how many.</em></p>
+<p>The labels under each model are read from the model files, not typed in. The page parses the header of each file (only the header, never the weights) and counts the tensors. Mixture-of-experts models get total and active parameters; dense models get one number.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th align="right">Total</th>
+<th align="right">Active per token</th>
+<th>Experts used</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen3.8 Flash-Next</td>
+<td>MoE</td>
+<td align="right">177B</td>
+<td align="right">6.7B</td>
+<td>10 of 512</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>MoE</td>
+<td align="right">748B</td>
+<td align="right">16.1B</td>
+<td>6 of 384</td>
+</tr>
+<tr>
+<td>GLM-5.3 Flash</td>
+<td>MoE</td>
+<td align="right">321B</td>
+<td align="right">17.1B</td>
+<td>8 of 288</td>
+</tr>
+<tr>
+<td>Gemma 4 26B</td>
+<td>MoE</td>
+<td align="right">25.2B</td>
+<td align="right">3.1B</td>
+<td>8 of 128</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B</td>
+<td>Dense</td>
+<td align="right">27.3B</td>
+<td align="right">27.3B</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>One judgement call is in that table. &quot;Active&quot; leaves out the embedding tables, because each token reads only one row of them. That matters more than I expected: Flash-Next carries 51.8 billion parameters of per-layer embedding tables and DeepSeek 197 billion. It&#39;s also why Gemma shows 3.1B active where Google&#39;s own name for it says A4B. Count the 0.7B of embeddings and you get Google&#39;s 3.8B. Neither number is wrong; they answer different questions.</p>
+<h2 id="three-models-running-on-a-sliver-of-context">Three models running on a sliver of context</h2>
+<p>The page found a bug in my own setup on its first refresh. Three servers on strix1 had been started with 4,096 tokens of context, for a quick test, and left running. Their recipes say 64K to 128K. A coding agent with 4K of context fails in ways that look like the model is bad. It isn&#39;t; it&#39;s forgotten the task.</p>
+<p>The library now compares the running context with the recipe, flags any mismatch, and offers a Reload button that restarts the server with its recipe. Presets under 64K are marked &quot;smoke tests only&quot;, because the agent runs I&#39;m building toward need at least that. GLM-5.3 on one box, at 16K, is the only one so marked.</p>
+<h2 id="four-tries-to-load-deepseek">Four tries to load DeepSeek</h2>
+<p>The model is DeepSeek V4.1 Flash in an ISTA GSQ-RCO IQ1_M build: 748 billion parameters, about 113 GiB resident once loaded. It doesn&#39;t fit in one machine&#39;s 120 GiB with anything left for the conversation, so it was the obvious test of two boxes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Try</th>
+<th>What happened</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Killed by the kernel on strix2</td>
+<td>34 GiB of other models were already loaded</td>
+<td>&quot;Clear both and load&quot; unloads every other model on both machines first</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Killed by systemd-oomd</td>
+<td>More than 100 GB streaming through the page cache pushed memory pressure past oomd&#39;s limit</td>
+<td>Two-box servers now run in their own slice</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Memory filled to 124 GiB, killed again</td>
+<td>llama.cpp read the 103 GiB Engram table into memory</td>
+<td><code>--lazy-mode on</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Loaded in about 110 seconds</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>The second failure is the one worth knowing about if you run big models on Linux. systemd-oomd watches the slice where user apps live, and on these machines it kills a unit when memory pressure stays above 50 percent for 20 seconds. That&#39;s stricter than systemd&#39;s own defaults of 60 percent for 30. Loading a 113 GiB model means reading it from disk, and that reading alone creates pressure even when there is enough memory for the result. oomd can&#39;t tell a model loading from a runaway browser tab.</p>
+<p><img loading="lazy" decoding="async" src="/assets/2026-11-25/strix2-oomd-kill-and-lazy-mode.png" alt="Terminal output showing the systemd-oomd kill message and the server now running in its own slice with lazy mode on">
+<em>strix2&#39;s own log of the second failure, with the running server&#39;s slice and flag underneath, captured at 13:30 on 25 November from the MacBook over SSH. The first line is oomd marking the DeepSeek server for killing at 58.29 percent pressure against a 50 percent limit.</em></p>
+<p>Two-box servers now start in a slice of their own, <code>llama-large.slice</code>, which oomd doesn&#39;t watch. The model&#39;s own size still has to fit, and the library still checks free memory before every load.</p>
+<p>The third failure was subtler. DeepSeek V4.1 ships a large lookup table, the Engram, that llama.cpp normally leaves on disk and reads on demand. That only happens in lazy mode, and lazy mode only switches itself on when memory mapping is on. The ROCm driver for this integrated GPU reports that it can&#39;t map files, so llama.cpp&#39;s automatic load mode turned mapping off, and lazy mode went with it. The whole 103 GiB table was read into memory instead, and the kernel stopped the load at 124 GiB. Asking for lazy mode explicitly fixed it. Memory stayed flat during the load.</p>
+<p><img loading="lazy" decoding="async" src="/assets/2026-11-25/model-library-two-box-deepseek-glm.png" alt="The two-box rows in the model library, with DeepSeek loaded and GLM available">
+<em>The two-box rows of the model library at 13:28 on 25 November. DeepSeek is loaded, served by strix2 with strix1&#39;s GPU, and the engine line reads llama.cpp with RPC on ROCm 10.2.0. GLM below has the &quot;Clear both and load&quot; button that came out of the first failure.</em></p>
+<p>The fourth load put 60.8 GiB on strix1&#39;s GPU and 57.3 GiB on strix2&#39;s. It answered with its own model name and made a correct tool call when asked to. On a 297-token prompt it read the prompt at 130 tokens a second and wrote at 15.0.</p>
+<p>Fifteen tokens a second is slow next to the one-box models. It&#39;s also a 748B model on two mini PCs, and it reads faster than I do. That run was on the older ROCm build; after the switch described next, DeepSeek was reloaded on ROCm 10.2 and answered, but I haven&#39;t measured its speed again.</p>
+<p>A test earlier the same morning, which I didn&#39;t repeat, ran Flash-Next across both GPUs at 23.9 tokens a second and GLM at 15.7. My one-box numbers from earlier in the week were 26.0 and 16.9. Those came from a different tool, so it&#39;s a rough comparison, but it points the expected way: splitting a model that already fits on one machine costs a little speed. Two boxes are for models that don&#39;t fit.</p>
+<h2 id="rocm-10-2-against-7-2-4-a-tie">ROCm 10.2 against 7.2.4: a tie</h2>
+<p>AMD released ROCm 10.2.0 on 18 November. Arch, under Omarchy, ships 7.2.4. I made 10.2 the default on both machines from AMD&#39;s own TheRock tarball, unpacked per user in my home folder, with no sudo. Arch&#39;s <code>/opt/rocm</code> stays installed so pacman stays happy. llama.cpp, whisper.cpp and the other engines were rebuilt against it, and the llama.cpp and whisper.cpp builds record which ROCm they used.</p>
+<p>Then I measured whether it mattered. Same llama.cpp (b12670), same model files, on strix1, <code>llama-bench -ngl 99 -p 512 -n 128 -r 3</code>, tokens per second:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th align="right">Prompt, 7.2.4</th>
+<th align="right">Prompt, 10.2</th>
+<th align="right">Writing, 7.2.4</th>
+<th align="right">Writing, 10.2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen3.8-27B Q4_K</td>
+<td align="right">437.0</td>
+<td align="right">441.8 / 436.8</td>
+<td align="right">12.6</td>
+<td align="right">12.6</td>
+</tr>
+<tr>
+<td>Gemma 4 26B heretic Q4_K_M</td>
+<td align="right">1857.5</td>
+<td align="right">1832.7</td>
+<td align="right">61.3</td>
+<td align="right">61.4</td>
+</tr>
+</tbody></table></div>
+<p>The Qwen 10.2 column has two runs. The Gemma prompt figures each swing by about 25 between repeats, which covers the gap. For llama.cpp on this chip, a newer ROCm made no measurable difference either way.</p>
+<p>That doesn&#39;t make the upgrade pointless. StrixFold, the engine meant to run DeepSeek in a different format across both boxes, only builds on 10.x: with 7.2.4 the compiler spilled registers in 14 of its kernels and its own check refused them. whisper.cpp rebuilt on 10.2 transcribes on the GPU.</p>
+<p><img loading="lazy" decoding="async" src="/assets/2026-11-25/rocm-10-2-engines-both-m5s.png" alt="Terminal output confirming ROCm 10.2.0 and three engine builds on both machines">
+<em>The ROCm and engine checks on strix1 and strix2, run from the MacBook at 13:29 on 25 November. Both machines report ROCm 10.2.0 as the active user install, see the gfx1151 GPU, and have Strata, TensorFold and StrixFold built at the same commits.</em></p>
+<h2 id="engines-one-out-three-built-none-run-yet">Engines: one out, three built, none run yet</h2>
+<p>I wanted more than one engine to compare, and the day trimmed the list.</p>
+<ul>
+<li><strong>Mirai S</strong> is gone from both machines. Its kernels are written for Nvidia only. A processor-only build worked and wrote about half a token a second, which isn&#39;t a result anyone can use. Its successor, Kintsugi-27B, lists AMD support as in progress on its own project page, which is where that claim comes from; nothing of it has run here.</li>
+<li><strong>TensorFold</strong> builds natively for this GPU, but it reads only MLX, BF16 and FP32 checkpoints, not the GGUF files I have. On Arch its build also needs to be told where the GPU bitcode lives (<code>-Dhip-device-lib</code>).</li>
+<li><strong>Strata</strong>, which the Strata build of Flash-Next needs, is built and configured. It hasn&#39;t been started; it needs about 93 GiB free and DeepSeek has the memory.</li>
+<li><strong>StrixFold</strong> is built on both machines and its host tests pass. Its GPU tests are built but not run, for the same reason. Its 211 GB model is downloading at about 22 MB/s, which is what my home connection does, so the whole file takes about two hours and forty minutes.</li>
+</ul>
+<p>None of the three that built has run a model here yet, so treat that list as compiled and untested on the GPU.</p>
+<p>I also looked at halogen-flash-server, a closed-source container whose authors claim about 100 tokens a second writing on Flash-Next. That&#39;s their claim, from their own listing, not something I&#39;ve run. I haven&#39;t installed it, because I haven&#39;t decided whether I accept its licence, so I have no number of my own.</p>
+<p><img loading="lazy" decoding="async" src="/assets/2026-11-25/model-library-not-servable.png" alt="The library&#39;s list of installed files that cannot be served as a chat model, each with a reason">
+<em>The &quot;not servable as a chat model&quot; list in the model library, captured at 13:28 on 25 November. The Strata build of Flash-Next sits here until its own engine runs it; the other three are not chat models at all.</em></p>
+<h2 id="making-strix2-a-peer-not-a-copy">Making strix2 a peer, not a copy</h2>
+<p>Most of the afternoon went into making strix2 something the setup scripts produce, rather than something I fixed by hand. The changes are in the setup repository&#39;s changelog, and the useful ones are small:</p>
+<ul>
+<li>Sleep, suspend and hibernate are masked on both machines, and linger is on. Model servers are user services; without linger they stop at logout and don&#39;t come back after a reboot.</li>
+<li>A new admit step links each new machine with every online one in both directions: keys, pinned host keys and names.</li>
+<li>The firewall rule for the cable is now permanent, so the worker can start without sudo.</li>
+</ul>
+<p>That last change is where a background security review earned its keep. The new no-sudo path checked that the firewall rule was listed, and stopped there. A listed rule protects nothing if the firewall isn&#39;t running. Now the worker also requires the firewall to be active, enabled at boot and denying incoming traffic by default, the same check the model library already made.</p>
+<p>One gap is still open. strix2 can&#39;t yet open its encrypted disk by itself, so after a reboot it waits for the passphrase at its own console.</p>
+<h2 id="what-the-two-box-setup-still-needs">What the two-box setup still needs</h2>
+<p>The useful part of today&#39;s four attempts wasn&#39;t the fourth one. Each failure came from a different layer: other models already holding memory, the pressure of reading a 113 GiB file off disk, and a lookup table that llama.cpp pulled into RAM because the automatic setting had turned lazy mode off on this GPU. The setup covers the first two on its own now, with a &quot;Clear both and load&quot; button and a slice oomd doesn&#39;t watch, and the third is an explicit <code>--lazy-mode on</code> flag. The lazy-mode flag has to be asked for by hand, which is exactly the kind of thing I&#39;d otherwise forget between loads.</p>
+<p>The ROCm upgrade is the same story in reverse. I measured it and got a tie, so for llama.cpp on this chip it buys nothing, and I&#39;d rather say that plainly instead of dressing up a null result. What it does buy is StrixFold, which only builds on 10.x, and that engine is the reason to expect a different answer for DeepSeek later on.</p>
+<p>So this is where the two-box setup landed: DeepSeek loads across both machines and answers, the library tells the truth about what is running, and the engines that aren&#39;t llama.cpp are compiled but unproven. Next comes StrixFold&#39;s 211 GB file finishing its download, its GPU tests after that, and Strata once about 93 GiB is free. The two-box GLM preset at 128K is configured and hasn&#39;t been loaded, so I don&#39;t have a number for it. And strix2 still can&#39;t open its encrypted disk by itself, so after a reboot it waits at its own console for me.</p>
+<p>The page in front of the machines is the piece I&#39;d keep if I had to give one up, because it reads the truth from the processes and the files instead of from my notes. It caught three servers of mine running at 4K of context on its first refresh, and I&#39;m the one who started them.</p>
+<h2 id="sources">Sources</h2>
+<p>Read on 25 November 2026:</p>
+<ul>
+<li>llama.cpp&#39;s <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md">RPC README</a>: how <code>--rpc</code> spreads layers across machines, and the warning about open networks quoted above. It does not cover lazy mode; that behaviour is from my own load logs on strix2.</li>
+<li>systemd&#39;s <a href="https://www.freedesktop.org/software/systemd/man/latest/oomd.conf.html">oomd.conf manual</a>, for the default limits (60 percent for 30 seconds). The 50 percent for 20 seconds is what <code>systemd-analyze cat-config</code> printed on strix2.</li>
+<li>AMD&#39;s <a href="https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html">ROCm 10.2.0 release notes</a>, for the 18 November date and gfx1151 (Strix Halo) in the support table. I read the first half of that long page.</li>
+</ul>
+<p>Earlier on this blog: the runbook from before the machines arrived, <a href="/m5-omarchy-day-one/2026-11-22/">A Runbook for Two Bosgame M5 Mini PCs Before They Arrive</a>, and Tuesday&#39;s <a href="/bosgame/2026-11-24/">first full benchmark round on strix1</a>, which is where the one-box numbers above come from.</p>
+</div><section class="backlinks"><h2>Follow-ups &amp; mentions</h2><ul class="stories compact"><li class="story"><a class="thumb" href="/session-scribe/2026-12-05/" tabindex="-1" aria-hidden="true"><img src="/assets/2026-12-05/diary-salvage-verification-terminal.png" alt="" loading="lazy" decoding="async"></a><div class="card"><h3><a href="/session-scribe/2026-12-05/">Five Stale Posts Went Live, and the Rules Got Written Down</a></h3><p class="meta"><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Ian Trimble</span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><time datetime="2026-12-05">Dec 5, 2026</time></span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span><a class="m cat" href="/category/web/">Web</a><a class="m proj" href="/session-scribe/">Product Diary</a></p><p class="sum">Five blog posts from October and November finally reached readers, and I finally wrote down the rules the publishing process follows.</p><ul class="tag-list compact" aria-label="Topics"><li><a class="tag" href="/tag/strix-halo/">#strix-halo</a></li><li><a class="tag" href="/tag/local-ai/">#local-ai</a></li><li><a class="tag" href="/tag/retro-recomp/">#retro-recomp</a></li><li><a class="tag" href="/tag/steam-deck/">#steam-deck</a></li></ul></div></li></ul></section><section class="keep"><h2>Keep reading</h2><ul class="stories compact"><li class="story"><a class="thumb" href="/aibenchmarksuite/2026-12-04/" tabindex="-1" aria-hidden="true"><img src="/assets/2026-12-04/aibenchmarksuite-halogen-running-on-both-boxes.png" alt="" loading="lazy" decoding="async"></a><div class="card"><h3><a href="/aibenchmarksuite/2026-12-04/">My AI Lab Now Shares Work Across Both Boxes</a></h3><p class="meta"><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Product Diary</span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><time datetime="2026-12-04">Dec 4, 2026</time></span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>2 min read</span><a class="m cat" href="/category/ai-local-models/">AI and Local Models</a><a class="m proj" href="/aibenchmarksuite/">AI Benchmark Suite</a></p><p class="sum">My AI lab&#39;s router now sends work to whichever of my two mini PCs is less busy, and the dashboard grew switches, a Serving view and a new theme.</p><ul class="tag-list compact" aria-label="Topics"><li><a class="tag" href="/tag/local-ai/">#local-ai</a></li><li><a class="tag" href="/tag/benchmarks/">#benchmarks</a></li><li><a class="tag" href="/tag/strix-halo/">#strix-halo</a></li></ul></div></li><li class="story no-thumb"><div class="card"><h3><a href="/deepseek-harness/2026-12-04/">DeepSeek Harness Now Finds Its Models Without Help</a></h3><p class="meta"><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Product Diary</span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><time datetime="2026-12-04">Dec 4, 2026</time></span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>1 min read</span><a class="m cat" href="/category/ai-local-models/">AI and Local Models</a><a class="m proj" href="/deepseek-harness/">DeepSeek Harness</a></p><p class="sum">DeepSeek Harness now builds its list of available models by asking the lab&#39;s live catalogs, and keeps going when a catalog is half-written or interrupted.</p><ul class="tag-list compact" aria-label="Topics"><li><a class="tag" href="/tag/local-ai/">#local-ai</a></li><li><a class="tag" href="/tag/agent-workflows/">#agent-workflows</a></li><li><a class="tag" href="/tag/benchmarks/">#benchmarks</a></li></ul></div></li><li class="story"><a class="thumb" href="/filelabel-local-ai-file-labels/2026-12-04/" tabindex="-1" aria-hidden="true"><img src="/assets/2026-12-04/filelabel-terminal-sample-labels.png" alt="" loading="lazy" decoding="async"></a><div class="card"><h3><a href="/filelabel-local-ai-file-labels/2026-12-04/">filelabel Puts a Local AI Label on Every Scratch File I Own</a></h3><p class="meta"><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Ian Trimble</span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><time datetime="2026-12-04">Dec 4, 2026</time></span><span class="m"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>10 min read</span><a class="m cat" href="/category/ai-local-models/">AI and Local Models</a><a class="m proj" href="/filelabel-local-ai-file-labels/">filelabel</a></p><p class="sum">I built a small tool that has an AI model on my MacBook describe each loose file on my Desktop, Documents and Downloads, and say whether I could delete it, without renaming or moving anything.</p><ul class="tag-list compact" aria-label="Topics"><li><a class="tag" href="/tag/strix-halo/">#strix-halo</a></li><li><a class="tag" href="/tag/local-ai/">#local-ai</a></li><li><a class="tag" href="/tag/benchmarks/">#benchmarks</a></li><li><a class="tag" href="/tag/graphics-vulkan/">#graphics-vulkan</a></li></ul></div></li></ul></section></article><aside class="sidebar" aria-label="More from the diary"><section class="side toc"><h2>In this article</h2><ol><li><a href="#two-boxes-one-cable">Two boxes, one cable</a></li><li><a href="#the-model-library-learned-to-read-the-files">The model library learned to read the files</a></li><li><a href="#three-models-running-on-a-sliver-of-context">Three models running on a sliver of context</a></li><li><a href="#four-tries-to-load-deepseek">Four tries to load DeepSeek</a></li><li><a href="#rocm-10-2-against-7-2-4-a-tie">ROCm 10.2 against 7.2.4: a tie</a></li><li><a href="#engines-one-out-three-built-none-run-yet">Engines: one out, three built, none run yet</a></li><li><a href="#making-strix2-a-peer-not-a-copy">Making strix2 a peer, not a copy</a></li><li><a href="#what-the-two-box-setup-still-needs">What the two-box setup still needs</a></li><li><a href="#sources">Sources</a></li></ol></section><section class="side"><h2>More in AI and Local Models</h2><ul class="mini"><li><a href="/aibenchmarksuite/2026-12-04/">My AI Lab Now Shares Work Across Both Boxes</a><span class="d">Dec 4, 2026</span></li><li><a href="/deepseek-harness/2026-12-04/">DeepSeek Harness Now Finds Its Models Without Help</a><span class="d">Dec 4, 2026</span></li><li><a href="/filelabel-local-ai-file-labels/2026-12-04/">filelabel Puts a Local AI Label on Every Scratch File I Own</a><span class="d">Dec 4, 2026</span></li><li><a href="/aibenchmarksuite/2026-12-03/">BenchmaXXer Gets a Write Code Page and Phone Controls</a><span class="d">Dec 3, 2026</span></li><li><a href="/deepseek-harness-strix-placement/2026-12-03/">DeepSeek Harness Shows Which Strix Box Is Working</a><span class="d">Dec 3, 2026</span></li></ul></section><section class="side"><h2>Browse</h2><ul class="cats"><li><a href="/category/ai-local-models/" aria-current="page">AI and Local Models</a><span class="n">57</span></li><li><a href="/category/apps/">Apps</a><span class="n">54</span></li><li><a href="/category/games/">Games</a><span class="n">79</span></li><li><a href="/category/security/">Security</a><span class="n">7</span></li><li><a href="/category/homelab-hardware/">Homelab and Hardware</a><span class="n">35</span></li><li><a href="/category/web/">Web</a><span class="n">9</span></li><li><a href="/category/books-writing/">Books and Writing</a><span class="n">1</span></li><li><a href="/category/daily-stories/">Daily Stories</a><span class="n">33</span></li><li><a href="/category/weekly-roundups/">Weekly Roundups</a><span class="n">6</span></li><li><a href="/category/learning-to-sell/">Learning to Sell</a><span class="n">4</span></li></ul></section><section class="side"><h2>Topics</h2><ul class="cats"><li><a href="/tag/apple-platforms/">#apple-platforms</a><span class="n">89</span></li><li><a href="/tag/game-dev/">#game-dev</a><span class="n">72</span></li><li><a href="/tag/benchmarks/">#benchmarks</a><span class="n">65</span></li><li><a href="/tag/local-ai/">#local-ai</a><span class="n">63</span></li><li><a href="/tag/agent-workflows/">#agent-workflows</a><span class="n">61</span></li><li><a href="/tag/retro-recomp/">#retro-recomp</a><span class="n">56</span></li><li><a href="/tag/homelab/">#homelab</a><span class="n">52</span></li><li><a href="/tag/graphics-vulkan/">#graphics-vulkan</a><span class="n">41</span></li><li><a href="/tag/strix-halo/">#strix-halo</a><span class="n">32</span></li><li><a href="/tag/publishing/">#publishing</a><span class="n">29</span></li></ul><p class="all-link"><a href="/tags/">All topics →</a></p></section><section class="side"><h2>Recent days</h2><ul class="mini"><li><a href="/2026-12-05/">Dec 5, 2026</a><span class="d">2 stories</span></li><li><a href="/2026-12-04/">Dec 4, 2026</a><span class="d">8 stories</span></li><li><a href="/2026-12-03/">Dec 3, 2026</a><span class="d">7 stories</span></li><li><a href="/2026-12-02/">Dec 2, 2026</a><span class="d">8 stories</span></li><li><a href="/2026-12-01/">Dec 1, 2026</a><span class="d">7 stories</span></li><li><a href="/2026-11-30/">Nov 30, 2026</a><span class="d">7 stories</span></li><li><a href="/2026-11-29/">Nov 29, 2026</a><span class="d">5 stories</span></li></ul></section><section class="side"><h2>Projects</h2><ul class="cats"><li><a href="/snapdog/">SnapDog</a><span class="n">22</span></li><li><a href="/escape-from-butcher-bay/">Escape from Butcher Bay</a><span class="n">14</span></li><li><a href="/grokbot/">Grok Bot</a><span class="n">14</span></li><li><a href="/qix-swift/">QixForge</a><span class="n">14</span></li><li><a href="/prismshift/">Night Chorus</a><span class="n">13</span></li><li><a href="/macos9port/">OS Pi</a><span class="n">11</span></li><li><a href="/hermes-fleet/">Hermes Fleet</a><span class="n">10</span></li><li><a href="/statbar/">StatBar</a><span class="n">10</span></li><li><a href="/aibenchmarksuite/">AI Benchmark Suite</a><span class="n">9</span></li><li><a href="/golfprompt/">Golfprompt</a><span class="n">9</span></li></ul></section></aside></div></main>
+<footer class="foot"><div class="wrap"><p>Product Diary is the public build log of <a href="https://remnantsecurity.com">Remnant Security</a>. Written by Ian Trimble and a nightly run.</p><p><a href="/feed.xml">RSS</a> · <a href="https://remnantsecurity.com">remnantsecurity.com</a></p></div></footer>
+</body></html>
