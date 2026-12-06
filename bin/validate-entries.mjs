@@ -452,7 +452,13 @@ for (const f of entries) {
     continue;
   }
   for (const k of Object.keys(meta)) {
-    if (!["project", "summary", "title", "format", "stats", "category", "tags"].includes(k)) bad(f, `unexpected frontmatter key "${k}"`);
+    if (!["project", "summary", "title", "format", "stats", "category", "tags", "lifecycle"].includes(k)) bad(f, `unexpected frontmatter key "${k}"`);
+  }
+  // A product that is not in the stores must read as pre-launch. The lifecycle
+  // comes from the project's release-surfaces.toml (bin/project-lifecycle.mjs);
+  // without it the entry is treated as live, which is the long-standing state.
+  if (meta.lifecycle !== undefined && !["development", "staging", "live", "archived"].includes(meta.lifecycle)) {
+    bad(f, `lifecycle "${meta.lifecycle}" is not development, staging, live or archived`);
   }
   // Opt-in long form. It relaxes shape only: length, paragraph count, headings,
   // em dashes and fence length. Every rule about substance still applies - the
@@ -515,6 +521,17 @@ for (const f of entries) {
   const paras = body.trim().split(/\n\s*\n/).filter((p) => p.trim() && !isBlock(p));
   const pMax = LONG ? 200 : 6;
   if (paras.length < 2 || paras.length > pMax) bad(f, `${paras.length} paragraphs, contract says 2-${pMax}`);
+
+  // Pre-launch copy sells the idea, never a product someone can buy yet.
+  if (["development", "staging"].includes(meta.lifecycle)) {
+    const store = body.match(/apps\.apple\.com|testflight\.apple\.com|gumroad\.com\/l\//i);
+    if (store) bad(f, `lifecycle ${meta.lifecycle} must not link a live store (${store[0]})`);
+    const claim = body.match(/\b(out now|available now|buy now|download now|on the App Store now)\b/i);
+    if (claim) bad(f, `lifecycle ${meta.lifecycle} must not claim availability ("${claim[0]}")`);
+    if (!/(not (yet )?(available|on the App Store|released)|in development|coming soon|isn'?t (out|available)|is not out|hasn'?t (shipped|launched)|not yet shipped)/i.test(body)) {
+      bad(f, `lifecycle ${meta.lifecycle} entry must say the product is not yet available`);
+    }
+  }
 
   // A long piece needs headings to be navigable; a diary entry does not.
   if (!LONG && /^#{1,6}\s/m.test(body)) bad(f, "contains a heading; the page supplies the heading");

@@ -29,6 +29,11 @@ format: longform               # optional; a full article, not a diary entry.
                                # See "Long form" below.
 stats: Label = value | ...     # optional; real numbers only, rendered as the
                                # stat bar at the top of the article.
+lifecycle: development         # optional; development | staging | live | archived.
+                               # Set it from bin/project-lifecycle.mjs. A
+                               # development or staging entry must say the
+                               # product is not yet available and must not link
+                               # an App Store, TestFlight or Gumroad page.
 ---
 ```
 
