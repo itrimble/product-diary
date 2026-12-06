@@ -170,7 +170,7 @@ test("diary-session-start.sh instructs a qualifying repo and stays silent everyw
     spawnSync("bash", [hook], {
       input: JSON.stringify({ hook_event_name: "SessionStart", cwd }),
       encoding: "utf8",
-      env: { ...process.env, DIARY_PROJECTS_ROOT: projects, ...env },
+      env: { ...process.env, DIARY_PROJECTS_ROOT: projects, DIARY_SCRIBE_LOG_DIR: path.join(root, "state"), ...env },
     });
 
   const ok = run(proj);
@@ -188,6 +188,12 @@ test("diary-session-start.sh instructs a qualifying repo and stays silent everyw
   ]) {
     assert.equal(res.status, 0, label + " should exit 0");
     assert.equal(res.stdout.trim(), "", label + " should print nothing");
+  }
+
+  const log = fs.readFileSync(path.join(root, "state", "session-start.log"), "utf8");
+  assert.match(log, /instruct sample-app/);
+  for (const reason of ["kill-switch", "excluded:sample-infra", "product-diary", "not-a-git-repo:not-a-repo", "outside-projects"]) {
+    assert.match(log, new RegExp("skip " + reason.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "missing skip reason " + reason);
   }
 });
 
