@@ -1,0 +1,3 @@
+Plastic Front is my toy soldier tower defense game, with green plastic army men guarding a backyard and a desk against tan ones. It isn't available yet and is still in development.
+
+A language model running on my two home mini PCs wrote the first playable version in one afternoon, with a backyard level, a desk level and seven defender types ([first build](/armymen/2026-12-06/)). Scripted bots test the balance, and I haven't played a full game myself.
