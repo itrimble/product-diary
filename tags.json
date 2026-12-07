@@ -54,7 +54,7 @@
       "slug": "apple-platforms",
       "name": "Apple Platforms",
       "blurb": "macOS, iOS, iPadOS, tvOS apps, SwiftUI, Xcode/SwiftPM workflows, and App Store Connect.",
-      "projects": ["StatBar", "Monitor Switch", "SnapDog", "TilePilot", "Window Switcher Pro", "mac-bin", "LaunchDeck", "Lectern", "Night Chorus"],
+      "projects": ["StatBar", "Monitor Switch", "SnapDog", "TilePilot", "Window Switcher Pro", "mac-bin", "LaunchDeck", "Lectern", "Night Chorus", "filelabel"],
       "patterns": ["\\bswiftui\\b", "\\bxcode\\b", "\\bappkit\\b", "\\btestflight\\b", "\\bapp\\s+store\\b", "\\bnotariz", "\\btvos\\b", "\\bipados\\b"]
     },
     {
@@ -68,7 +68,7 @@
       "slug": "game-dev",
       "name": "Game Dev",
       "blurb": "Original games, procedural map generators, gameplay loops, trailers, and Godot/Unity prototypes.",
-      "projects": ["Golfprompt", "Comfy Golf", "Epochs of Power", "QixForge", "Pipe Flow", "Prism Shift", "Equilibrium", "Civic Fortune 2026", "Sprout and the Clockwork Orchard", "YOLK SOULS"],
+      "projects": ["Golfprompt", "Comfy Golf", "Epochs of Power", "QixForge", "Pipe Flow", "Prism Shift", "Equilibrium", "Civic Fortune 2026", "Sprout and the Clockwork Orchard", "YOLK SOULS", "armymen"],
       "patterns": ["\\bgodot\\b", "\\bunity\\b", "\\bgameplay\\b", "\\btrailer\\b", "\\bmap\\s+gen"]
     },
     {
