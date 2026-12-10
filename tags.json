@@ -68,7 +68,7 @@
       "slug": "game-dev",
       "name": "Game Dev",
       "blurb": "Original games, procedural map generators, gameplay loops, trailers, and Godot/Unity prototypes.",
-      "projects": ["Golfprompt", "Comfy Golf", "Epochs of Power", "QixForge", "Pipe Flow", "Prism Shift", "Equilibrium", "Civic Fortune 2026", "Sprout and the Clockwork Orchard", "YOLK SOULS", "armymen"],
+      "projects": ["Golfprompt", "Comfy Golf", "Epochs of Power", "QixForge", "Pipe Flow", "Prism Shift", "Equilibrium", "Civic Fortune 2026", "Sprout and the Clockwork Orchard", "YOLK SOULS", "armymen", "Plastic Front"],
       "patterns": ["\\bgodot\\b", "\\bunity\\b", "\\bgameplay\\b", "\\btrailer\\b", "\\bmap\\s+gen"]
     },
     {
