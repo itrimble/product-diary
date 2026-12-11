@@ -26,7 +26,7 @@
       "slug": "agent-workflows",
       "name": "Agent Workflows",
       "blurb": "Multi-editor coding assistants, harnesses, subagents, build verification, and diary automation.",
-      "projects": ["Grok Bot", "Grok Bot Wiki", "Hermes AI", "Hermes Fleet", "Hermes WebUI", "DeepSeek Harness", "Local Build Compare", "Second Brain", "Flightdeck"],
+      "projects": ["Grok Bot", "Grok Bot Wiki", "Hermes AI", "Hermes Fleet", "Hermes WebUI", "DeepSeek Harness", "Local Build Compare", "Second Brain", "Flightdeck", "Fleet Orchestrator"],
       "patterns": ["\\bclaude\\s+code\\b", "\\bcodex\\b", "\\bhermes\\b", "\\bmcp\\b", "\\bsidecar\\b", "\\bswarm\\b", "\\bsubagent"]
     },
     {
