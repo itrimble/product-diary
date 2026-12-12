@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Product Diary</title>
+  <link>https://blog.remnantsecurity.com/</link>
+  <atom:link href="https://blog.remnantsecurity.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>What changed across the projects, day by day.</description>
+  <language>en</language>
+  <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Plastic Front Gets AI Players as Fleet Job Runs Out</title>
+    <link>https://blog.remnantsecurity.com/plastic-front-ai-players-fleet-orchestrator-flightdeck/2026-12-11/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/plastic-front-ai-players-fleet-orchestrator-flightdeck/2026-12-11/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Benchmarks</category>
+    <category>Agent Workflows</category>
+    <description>Plastic Front can now be handed to an AI model as a player and replayed side by side, while my first big Fleet Orchestrator job ran out of time.</description>
+  </item>
+  <item>
+    <title>Fleet Orchestrator&#39;s First Big Job Ran Out of Time</title>
+    <link>https://blog.remnantsecurity.com/fleet-orchestrator/2026-12-11/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/fleet-orchestrator/2026-12-11/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Fleet Orchestrator</category>
+    <category>Agent Workflows</category>
+    <description>My team of AI helpers couldn&#39;t finish its first big job because the planner never knew how slow my computers are or how long it had.</description>
+  </item>
+  <item>
+    <title>Flightdeck Now Shows What My Local AI Machines Are Doing</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-11/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-11/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <category>Strix Halo</category>
+    <description>My tool for watching coding sessions now shows readings from my local AI machines and lists background coding jobs that have no terminal.</description>
+  </item>
+  <item>
+    <title>Plastic Front Can Now Test AI Players and Sounds Better</title>
+    <link>https://blog.remnantsecurity.com/armymen/2026-12-11/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/armymen/2026-12-11/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Plastic Front</category>
+    <category>Game Dev</category>
+    <category>Benchmarks</category>
+    <description>My toy soldier game can now be handed to an AI model as a player and replayed side by side, and its weapons and music were rebuilt.</description>
+  </item>
+  <item>
+    <title>Plastic Front Gets a Gamepad, Flightdeck Loses Ghosts</title>
+    <link>https://blog.remnantsecurity.com/plastic-front-gamepad-flightdeck-ghosts-fleet-quota/2026-12-10/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/plastic-front-gamepad-flightdeck-ghosts-fleet-quota/2026-12-10/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Agent Workflows</category>
+    <category>Retro Recomp</category>
+    <description>Plastic Front, my toy soldier game, became playable by keyboard and gamepad, while Flightdeck and Fleet Orchestrator learned to recover on their own.</description>
+  </item>
+  <item>
+    <title>Fleet Orchestrator Learns to Wait Out Quota Limits</title>
+    <link>https://blog.remnantsecurity.com/fleet-orchestrator/2026-12-10/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/fleet-orchestrator/2026-12-10/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Fleet Orchestrator</category>
+    <category>Agent Workflows</category>
+    <category>Local AI</category>
+    <description>My tool that splits a coding job across several machines and assistants now pauses and resumes when an account runs out of quota.</description>
+  </item>
+  <item>
+    <title>Flightdeck Stops Duplicating Sessions and Heals Itself</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-10/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-10/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <description>My tool for watching coding sessions no longer shows phantom duplicates from one terminal app and now restarts a stuck connection by itself.</description>
+  </item>
+  <item>
+    <title>Grok Bot Notes Log the Neo Dropping Off the Network Again</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-10/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-10/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>The notes on my fleet of assistants recorded my MacBook Neo coming back and going offline again, plus another server box reboot.</description>
+  </item>
+  <item>
+    <title>Plastic Front Gets Full Keyboard and Gamepad Control</title>
+    <link>https://blog.remnantsecurity.com/armymen/2026-12-10/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/armymen/2026-12-10/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Plastic Front</category>
+    <category>Game Dev</category>
+    <description>My toy soldier game can now be played entirely with a keyboard or gamepad, and it gained a real settings screen, sound and clearer combat effects.</description>
+  </item>
+  <item>
+    <title>My AI Lab&#39;s New Engine Passes Its Three Coding Tests</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-09/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Game Dev</category>
+    <description>The faster engine I put on my two home AI computers on speed alone has now passed all three coding tasks I&#39;d set, though one took far more trips.</description>
+  </item>
+  <item>
+    <title>Build Fleet Gets a Fleet Dashboard and Strix Workers</title>
+    <link>https://blog.remnantsecurity.com/build-orchestration/2026-12-09/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-orchestration/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <description>The build system&#39;s Mac menu bar now opens onto a dashboard of every machine, and my two lab computers were added as places jobs can run.</description>
+  </item>
+  <item>
+    <title>Butcher Bay Runs on Linux and Halogen Passes Its Tests</title>
+    <link>https://blog.remnantsecurity.com/butcher-bay-linux-halogen-tests-flightdeck-phone/2026-12-09/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/butcher-bay-linux-halogen-tests-flightdeck-phone/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Retro Recomp</category>
+    <category>Game Dev</category>
+    <description>My Linux port of Escape from Butcher Bay reached four levels, my new AI engine passed three coding tests, and Flightdeck got a phone page. Caveats inside.</description>
+  </item>
+  <item>
+    <title>Butcher Bay on Linux Reaches Four Levels by Level Select</title>
+    <link>https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-09/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Benchmarks</category>
+    <description>My Linux build of Escape from Butcher Bay jumped into four different levels this morning, though the picture sits off to one side of its window.</description>
+  </item>
+  <item>
+    <title>Flightdeck Gets a Phone Page and Fixes Mac Build Snags</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-09/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <description>My tool for watching every coding session now has a phone web page reachable only from my own devices, plus fixes for why the first Mac build failed.</description>
+  </item>
+  <item>
+    <title>Plastic Front Gets Rebuilt Props and a Render Lock</title>
+    <link>https://blog.remnantsecurity.com/armymen/2026-12-09/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/armymen/2026-12-09/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Plastic Front</category>
+    <category>Game Dev</category>
+    <description>My toy soldier game&#39;s scenery props were remade by hand this week, and a new lock stops two picture-rendering jobs from fighting over one machine.</description>
+  </item>
+  <item>
+    <title>Meridian Gets a Public Page as Flightdeck Hits Mac</title>
+    <link>https://blog.remnantsecurity.com/meridian-public-page-flightdeck-mac-statbar-linux/2026-12-08/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/meridian-public-page-flightdeck-mac-statbar-linux/2026-12-08/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <category>Graphics &amp; Vulkan</category>
+    <category>Game Dev</category>
+    <description>Tuesday gave my strategy game Meridian: Landfall a public page, Flightdeck a Mac menu bar version and StatBar a Linux release, with caveats on each.</description>
+  </item>
+  <item>
+    <title>Meridian: Landfall Has a Front Door, a Trailer and a Way to Follow It</title>
+    <link>https://blog.remnantsecurity.com/meridian-landfall/2026-12-08/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/meridian-landfall/2026-12-08/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Epochs of Power</category>
+    <category>Game Dev</category>
+    <category>Steam Deck</category>
+    <category>Publishing</category>
+    <description>The strategy game I&#39;ve been building in private now has a public page, a gameplay trailer and an email list. There&#39;s no store listing, no demo and no release date yet.</description>
+  </item>
+  <item>
+    <title>Butcher Bay Port: Mod Loading Split and Boot Checks</title>
+    <link>https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-08/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-08/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Graphics &amp; Vulkan</category>
+    <description>Four late-night changes to my Butcher Bay Mac port separate how mods load and add a check that the game boots, with no change to the picture.</description>
+  </item>
+  <item>
+    <title>Flightdeck Gets a Mac Menu Bar Item and Terminal Tricks</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-08/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-08/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <description>My tool for watching every coding session on every machine gained a Mac version, plus message handling that no longer sends stale text along.</description>
+  </item>
+  <item>
+    <title>StatBar Reaches Linux Desktops With Three Front Ends</title>
+    <link>https://blog.remnantsecurity.com/statbar/2026-12-08/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/statbar/2026-12-08/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>StatBar</category>
+    <category>Apple Platforms</category>
+    <description>StatBar, my Mac menu bar monitor, now has a Linux version for Omarchy, KDE Plasma and GNOME, with one shared sampler behind three small front ends.</description>
+  </item>
+  <item>
+    <title>AI Benchmark Suite Router Stops Moving Agents Mid-Task</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-07/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-07/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Strix Halo</category>
+    <description>My lab router stopped bouncing a coding helper between my two mini PCs, which forced one of them to reread its whole conversation.</description>
+  </item>
+  <item>
+    <title>Plastic Front Gets Real Yard Scenery and Sturdier Exports</title>
+    <link>https://blog.remnantsecurity.com/armymen/2026-12-07/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/armymen/2026-12-07/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>armymen</category>
+    <category>Game Dev</category>
+    <description>My toy soldier game stopped shipping with no defenders in exported builds, and both levels got hand-built scenery in place of bare ground.</description>
+  </item>
+  <item>
+    <title>Butcher Bay Runs on Steam Deck as Plastic Front Grows</title>
+    <link>https://blog.remnantsecurity.com/butcher-bay-steam-deck-plastic-front-scenery/2026-12-07/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/butcher-bay-steam-deck-plastic-front-scenery/2026-12-07/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <category>Game Dev</category>
+    <description>My Butcher Bay port ran two minutes at about 60 frames a second on a Steam Deck, while Plastic Front got scenery and my AI lab stopped shuffling helpers.</description>
+  </item>
+  <item>
+    <title>Butcher Bay Runs at 60 FPS on a Steam Deck in a Test</title>
+    <link>https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-07/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-07/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <category>Game Dev</category>
+    <description>My Butcher Bay port ran the first level for two minutes on a Steam Deck at about 60 frames a second, after I fixed a random crash and a stretched picture.</description>
+  </item>
+  <item>
+    <title>AI Benchmark Suite Gets Team Runs and a Model Audit</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-06/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Strix Halo</category>
+    <description>My home AI lab can now run teams of coding agents across both machines, build a gallery of their results, and I audited a new model for it.</description>
+  </item>
+  <item>
+    <title>Plastic Front: A Home AI Builds My Toy Soldier Game</title>
+    <link>https://blog.remnantsecurity.com/armymen/2026-12-06/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/armymen/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>armymen</category>
+    <category>Game Dev</category>
+    <category>Benchmarks</category>
+    <description>A language model on two small computers at home built the first playable version of my toy soldier tower defense game in one afternoon.</description>
+  </item>
+  <item>
+    <title>Plastic Front: A Local AI Builds My Toy Soldier Game</title>
+    <link>https://blog.remnantsecurity.com/plastic-front-toy-soldier-game-butcher-bay-voice/2026-12-06/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/plastic-front-toy-soldier-game-butcher-bay-voice/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Retro Recomp</category>
+    <description>A home-built language model made a playable toy soldier tower defense game called Plastic Front in one afternoon, and Butcher Bay and my voice tools moved too.</description>
+  </item>
+  <item>
+    <title>Butcher Bay: Mod Gallery Page and 85 Solved Classes</title>
+    <link>https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-06/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Game Dev</category>
+    <description>My Mac port of Escape from Butcher Bay now has a gallery page showing its mods, and my labelling of the game&#39;s stripped code moved much further along.</description>
+  </item>
+  <item>
+    <title>filelabel Now Labels New Files by Itself in the Background</title>
+    <link>https://blog.remnantsecurity.com/filelabel/2026-12-06/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/filelabel/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>filelabel</category>
+    <category>Apple Platforms</category>
+    <description>My Finder labelling tool now watches Desktop, Documents and Downloads and labels new files on its own, skipping files it already read.</description>
+  </item>
+  <item>
+    <title>Voice by Default: My Coding Agents Now Talk Back, Locally</title>
+    <link>https://blog.remnantsecurity.com/coding-agents-local-voice/2026-12-06/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/coding-agents-local-voice/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Voice by Default</category>
+    <category>Voice &amp; Audio</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <description>My coding agents now tell me out loud what they finished, which project it was and what they need from me, in a voice that runs on my own machines.</description>
+  </item>
+  <item>
+    <title>AI Router Decides Which Assistant Gets Each Coding Job</title>
+    <link>https://blog.remnantsecurity.com/ai-router/2026-12-05/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/ai-router/2026-12-05/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Router</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Agent Workflows</category>
+    <description>I built a small referee that decides whether a coding job goes to my two local AI boxes, Claude Code or Codex, and it stays off any box that&#39;s busy running a benchmark.</description>
+  </item>
+  <item>
+    <title>Escape from Butcher Bay: a wider cell block</title>
+    <link>https://blog.remnantsecurity.com/wider-cell-block/2026-12-05/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/wider-cell-block/2026-12-05/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Graphics &amp; Vulkan</category>
+    <category>Game Dev</category>
+    <description>The Mac port now draws a 16:10 camera without stretching its interface, and the Linux profile shows the next wall is the CPU vertex path.</description>
+  </item>
+  <item>
+    <title>Five Stale Posts Went Live, and the Rules Got Written Down</title>
+    <link>https://blog.remnantsecurity.com/session-scribe/2026-12-05/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/session-scribe/2026-12-05/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Web</category>
+    <category>Product Diary</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <description>Five blog posts from October and November finally reached readers, and I finally wrote down the rules the publishing process follows.</description>
+  </item>
+  <item>
+    <title>My AI Lab Now Shares Work Across Both Boxes</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Strix Halo</category>
+    <description>My AI lab&#39;s router now sends work to whichever of my two mini PCs is less busy, and the dashboard grew switches, a Serving view and a new theme.</description>
+  </item>
+  <item>
+    <title>Butcher Bay Linux Crash Fixed as My AI Lab Splits Work</title>
+    <link>https://blog.remnantsecurity.com/butcher-bay-linux-crash-ai-lab-two-boxes/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/butcher-bay-linux-crash-ai-lab-two-boxes/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Retro Recomp</category>
+    <description>My Linux build of Escape from Butcher Bay stopped crashing and lost a fake 60 fps, while my AI lab learned to share jobs across two PCs.</description>
+  </item>
+  <item>
+    <title>DeepSeek Harness Now Finds Its Models Without Help</title>
+    <link>https://blog.remnantsecurity.com/deepseek-harness/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/deepseek-harness/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>DeepSeek Harness</category>
+    <category>Local AI</category>
+    <category>Agent Workflows</category>
+    <category>Benchmarks</category>
+    <description>DeepSeek Harness now builds its list of available models by asking the lab&#39;s live catalogs, and keeps going when a catalog is half-written or interrupted.</description>
+  </item>
+  <item>
+    <title>Butcher Bay Stops Crashing on Linux, and Its 60 FPS Was Fake</title>
+    <link>https://blog.remnantsecurity.com/butcher-bay-linux-crash-fixed-fake-60-fps/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/butcher-bay-linux-crash-fixed-fake-60-fps/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <category>Graphics &amp; Vulkan</category>
+    <category>Publishing</category>
+    <description>My Linux build of Escape from Butcher Bay no longer crashes in the first level, but the smooth frame rate I&#39;d measured there was one picture repeated, and the real speed is under two frames a second.</description>
+  </item>
+  <item>
+    <title>Butcher Bay: 362 Mystery Functions Now Have Names</title>
+    <link>https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <description>Most of my Butcher Bay day went into giving names to the game&#39;s unlabelled code, which now covers 362 of the 2,871 functions seen running.</description>
+  </item>
+  <item>
+    <title>Eternal Darkness Gets a Software Fallback for the VM</title>
+    <link>https://blog.remnantsecurity.com/eternal-darkness/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/eternal-darkness/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Eternal Darkness</category>
+    <category>Retro Recomp</category>
+    <description>My Eternal Darkness conversion now falls back to a software graphics adapter when a machine has no usable graphics card, though I haven&#39;t been able to test it.</description>
+  </item>
+  <item>
+    <title>filelabel Puts a Local AI Label on Every Scratch File I Own</title>
+    <link>https://blog.remnantsecurity.com/filelabel-local-ai-file-labels/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/filelabel-local-ai-file-labels/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>filelabel</category>
+    <category>Apple Platforms</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <description>I built a small tool that has an AI model on my MacBook describe each loose file on my Desktop, Documents and Downloads, and say whether I could delete it, without renaming or moving anything.</description>
+  </item>
+  <item>
+    <title>Week of November 27: A Steam Deck and Numbers I Took Back</title>
+    <link>https://blog.remnantsecurity.com/weekly-roundup/2026-12-04/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/weekly-roundup/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Weekly Roundups</category>
+    <category>Weekly roundup</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Retro Recomp</category>
+    <description>Eternal Darkness held 60 frames a second on a real Steam Deck, Butcher Bay withdrew a shadow-cost claim and found its freeze was my own test shortcut, a popular firmware tip measured near zero, and nothing sold.</description>
+  </item>
+  <item>
+    <title>BenchmaXXer Gets a Write Code Page and Phone Controls</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <description>My AI lab dashboard now lets me write and preview code with any of 23 models, run terminals side by side, and use both from a phone.</description>
+  </item>
+  <item>
+    <title>BenchmaXXer Writes Code, Butcher Bay Hits 50 FPS on Linux</title>
+    <link>https://blog.remnantsecurity.com/benchmaxxer-write-code-butcher-bay-linux-fps/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/benchmaxxer-write-code-butcher-bay-linux-fps/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <description>BenchmaXXer gained a Write Code page, Butcher Bay on Linux jumped from 2 to about 50 frames a second, and Comfy Golf&#39;s pond got cheaper to draw.</description>
+  </item>
+  <item>
+    <title>Two Weeks of Visual Iterations in Comfy Golf and Butcher Bay</title>
+    <link>https://blog.remnantsecurity.com/comfy-golf-and-butcher-bay-visual-iterations/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/comfy-golf-and-butcher-bay-visual-iterations/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Daily Story</category>
+    <category>Benchmarks</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <category>Graphics &amp; Vulkan</category>
+    <description>Side-by-side dated captures show how Comfy Golf grew from a warning card to Steam Deck play, while Butcher Bay moved to 4K Metal.</description>
+  </item>
+  <item>
+    <title>DeepSeek Harness Shows Which Strix Box Is Working</title>
+    <link>https://blog.remnantsecurity.com/deepseek-harness-strix-placement/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/deepseek-harness-strix-placement/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>DeepSeek Harness</category>
+    <category>Local AI</category>
+    <category>Agent Workflows</category>
+    <category>Benchmarks</category>
+    <description>The model picker in DeepSeek Harness now names which of my two lab computers is serving each loaded model, and refreshes without restarting running work.</description>
+  </item>
+  <item>
+    <title>Butcher Bay on Linux Jumps From 2 to About 50 FPS</title>
+    <link>https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/escape-from-butcher-bay/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Escape from Butcher Bay</category>
+    <category>Retro Recomp</category>
+    <category>Steam Deck</category>
+    <description>A fix to how my Linux build reads depth information lifted the first level from about 2 frames a second to about 50, though the picture isn&#39;t proven right.</description>
+  </item>
+  <item>
+    <title>Comfy Golf&#39;s Pond Reflection Sheds a Million Triangles</title>
+    <link>https://blog.remnantsecurity.com/golfprompt/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/golfprompt/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Golfprompt</category>
+    <category>Game Dev</category>
+    <category>Benchmarks</category>
+    <category>Steam Deck</category>
+    <category>Publishing</category>
+    <description>The reflected pond on Quiet Links hole two now draws less than half the geometry, and a hard putt that clips the cup rim kicks out instead of rolling on.</description>
+  </item>
+  <item>
+    <title>mac-bin Stops Stuck Backup Jobs From Hanging for Days</title>
+    <link>https://blog.remnantsecurity.com/mac-bin/2026-12-03/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/mac-bin/2026-12-03/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>mac-bin</category>
+    <category>Apple Platforms</category>
+    <description>My Mac rebuild kit now time-limits its file-server jobs, after four of them sat frozen for over a day waiting on prompts nobody saw.</description>
+  </item>
+  <item>
+    <title>AI Lab Finds Vulkan Writes Faster, ROCm Reads Faster</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-02/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-02/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Strix Halo</category>
+    <category>Graphics &amp; Vulkan</category>
+    <description>I measured three local AI models on one lab computer with two graphics drivers, and the winner depends on whether the job is reading or writing.</description>
+  </item>
+  <item>
+    <title>Bosgame M5 Gets Fast Presets for Inkling and GLM</title>
+    <link>https://blog.remnantsecurity.com/bosgame/2026-12-02/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/bosgame/2026-12-02/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Bosgame M5</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Graphics &amp; Vulkan</category>
+    <description>My two small AI computers now have one-click fast setups for two models, plus a first draft of a speed trick that guesses ahead.</description>
+  </item>
+</channel>
+</rss>
