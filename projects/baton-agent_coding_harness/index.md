@@ -1,0 +1,3 @@
+Baton is a command-line tool that gives a cloud AI assistant and a local coding model separate jobs. The cloud assistant plans and reviews, the local model writes the change, and nothing touches your code until you approve the exact patch and run a separate apply step. It's free, open source and runs on macOS and Linux with Python and Git.
+
+The first public release came on [17 December](/baton-agent_coding_harness/2026-12-17/): a single-file download with a scripted offline demo, a replayable guide and measured results from eight small bug fixes. It's built for small, well-scoped changes, and I haven't tested it against commercial cloud APIs or measured any cost savings.
