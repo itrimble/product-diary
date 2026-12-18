@@ -122,6 +122,7 @@
     "filelabel": "apps",
     "Flightdeck": "apps",
     "Plastic Front": "games",
-    "Fleet Orchestrator": "apps"
+    "Fleet Orchestrator": "apps",
+    "baton-agent_coding_harness": "ai-local-models"
   }
 }
