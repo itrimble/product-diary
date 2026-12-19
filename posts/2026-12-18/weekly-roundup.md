@@ -7,7 +7,7 @@ format: longform
 ---
 This was the week one paid copy of SnapDog finally sold, after many weeks of zeros, and the week Baton became something a stranger can download and try. Plastic Front, my toy soldier game, grew a moon level, upgrades you can see on the board, and a Mac app I can double-click. The diary itself was thinner than last week, partly because several nights couldn't read the MacBook. Traffic for the sales week is still blank.
 
-This roundup covers Friday 11 December through Thursday 17 December. The entry for Friday 18 December isn't written yet, so it isn't here, and the nightly run will write it after midnight. [Last published roundup](/weekly-roundup/2026-12-04/) covered 27 November to 3 December. Last week's roundup, covering 4 to 10 December, is still waiting for my approval.
+This roundup covers Friday 11 December through Thursday 17 December. Friday 18 December now has its own nightly entries, including [Stretchy Pants](/stretchy-pants/2026-12-18/), [Flightdeck's public site](/flightdeck/2026-12-18/) and [Baton 0.3.0](/baton/2026-12-18/); those belong to the next week and aren't retold here. [Last published roundup](/weekly-roundup/2026-12-04/) covered 27 November to 3 December. Last week's roundup, covering 4 to 10 December, is still waiting for my approval.
 
 ## The week in numbers
 
