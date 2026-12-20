@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 438" width="960" height="438" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">36 of 36, but who wrote the 36?</title>
+<desc id="chart-desc">Checks passed by the outside checker as the night went on</desc>
+<rect width="960" height="438" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">36 of 36, but who wrote the 36?</text>
+<text x="28" y="82" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="14">Checks passed by the outside checker as the night went on</text>
+<rect x="28" y="110" width="14" height="14" rx="3" fill="#8fd3ff"/>
+<text x="50" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Locked before the game</text>
+<rect x="213" y="110" width="14" height="14" rx="3" fill="#f29a7e"/>
+<text x="235" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Added by the builders</text>
+<line x1="28" y1="136" x2="932" y2="136" stroke="#2a2f37" stroke-width="1"/>
+<rect x="28" y="150" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="173" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">12:49 am</text>
+<text x="40" y="190" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">first all-pass</text>
+<rect x="223" y="160" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="160" width="138" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="170" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">locked 8</text>
+<rect x="223" y="179" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="179" width="17" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="189" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">added 1</text>
+<rect x="866" y="164" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="179" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">9/9</text>
+<rect x="28" y="208" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="231" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2:54 am</text>
+<rect x="223" y="218" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="218" width="138" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="228" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">locked 8</text>
+<rect x="223" y="237" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="237" width="225" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="247" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">added 13</text>
+<rect x="866" y="222" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="237" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">21/21</text>
+<rect x="28" y="266" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="289" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">4:44 am</text>
+<rect x="223" y="276" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="276" width="138" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="286" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">locked 8</text>
+<rect x="223" y="295" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="295" width="380" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="305" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">added 22</text>
+<rect x="866" y="280" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="295" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">30/30</text>
+<rect x="28" y="324" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="347" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">8:04 am</text>
+<text x="40" y="364" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">end of run</text>
+<rect x="223" y="334" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="334" width="138" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="344" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">locked 8</text>
+<rect x="223" y="353" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="353" width="484" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="363" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">added 28</text>
+<rect x="866" y="338" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="353" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">36/36</text>
+<line x1="28" y1="400" x2="932" y2="400" stroke="#2a2f37"/>
+<text x="28" y="423" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Checker log, 11 December 2026, Central time. Pill = passed / total.</text>
+</svg>
