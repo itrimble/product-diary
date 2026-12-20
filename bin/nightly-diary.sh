@@ -391,6 +391,16 @@ $(sed "s/YYYY-MM-DD/$DATE/g" "$REPO/bin/ENTRY-CONTRACT.md")"
   fi
 fi
 
+# One dropped connection left 16 December 2026 merged but not live. deploy.sh is safe to repeat.
+deploy_site() {
+  for try in 1 2 3; do
+    /bin/bash "$REPO/deploy.sh" && return 0
+    echo "warn: deploy attempt $try of 3 failed"
+    [ "$try" = 3 ] || sleep $(( ${DIARY_DEPLOY_RETRY_DELAY:-60} * try ))
+  done
+  return 1
+}
+
 # --- publish ----------------------------------------------------------------
 # posts/<date> is the day's entry; projects/ holds optional rolling per-project
 # pages the build also renders. Anything else in the tree is not this run's work.
@@ -422,6 +432,13 @@ else
   # through a pull request that CI has to pass, which is the whole point: a day
   # that is not signed by this machine cannot reach the site.
   command -v gh >/dev/null || fail "gh is required to publish (main is protected)"
+  # The required check rejects a project with no category or topic, so list new ones under the defaults.
+  if ! listed=$(node "$REPO/bin/list-new-projects.mjs" "$DATE"); then
+    echo "warn: could not check for new projects"; git checkout -- categories.json tags.json 2>/dev/null
+  elif [ -n "$listed" ]; then
+    echo "listed new projects: $listed"; PATHS+=(categories.json tags.json)
+    notify "Diary $DATE: new project listed" default label "$listed. Edit categories.json and tags.json if that is the wrong place."
+  fi
   BRANCH="diary/$DATE"
   git checkout -q -B "$BRANCH" || fail "could not switch to $BRANCH"
   git add -A -- "${PATHS[@]}"
@@ -467,7 +484,7 @@ else
   # reset above, never before, so the build is exactly what landed on main.
   if [ -n "${DIARY_NO_DEPLOY:-}" ]; then
     echo "DIARY_NO_DEPLOY set; $DATE is on main but the site was not rebuilt"
-  elif /bin/bash "$REPO/deploy.sh"; then
+  elif deploy_site; then
     echo "deployed $DATE to the site"
   else
     # The day is merged and safe; only the site is stale. That is still a
@@ -475,7 +492,7 @@ else
     # prevent - so it exits non-zero and says how to finish the job by hand.
     echo "ABORT: $DATE is published on main but deploy.sh failed; the site is"
     echo "       stale. Recover with: bash $REPO/deploy.sh"
-    notify "Diary $DATE merged, SITE STALE" high rotating_light "$DATE is on main but deploy.sh failed. Recover on the mini: bash $REPO/deploy.sh"
+    notify "Diary $DATE merged, SITE STALE" high rotating_light "$DATE is on main but deploy.sh failed three times. Recover on the mini: bash $REPO/deploy.sh"
     exit 1
   fi
 fi
