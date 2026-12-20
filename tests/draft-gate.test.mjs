@@ -133,7 +133,7 @@ test("a page may only hold ordinary elements and its own checked files", () => {
   for (const bad of ["<script>x()</script>", "<iframe src='https://example.com'></iframe>", "<img src=one.svg onerror=x()>", '<img src="one.svg" ONLOAD = "x()">', "[a](javascript:x)",
     "![a](https://example.com/tracker.png)", '<img src="//example.com/a.png">', "<video poster=https://example.com/a.png></video>", '<img srcset="https://example.com/a.png 2x">',
     '<img src="/assets/2026-12-01/one.svg">', "![a](two.svg)", '<div style="background:url(https://example.com/a.png)">x</div>', "<svg onload=x()>",
-    "<!--><script>x()</script>-->", "<!-- a --!><script>x()</script>", `<p title='"'x="><script>x()</script>">a</p>`, '<a "><script>x()</script>">a</a>', "<div>\n<p/onclick=x()>a</p>\n</div>", "<p <script>x()</script>", "<?x?>", "<![CDATA[x]]>"]) assert.ok(why(bad) > 0, bad);
+    "<!--><script>x()</script>-->", "<!-- a --!><script>x()</script>", `<p title='"'x="><script>x()</script>">a</p>`, '<a "><script>x()</script>">a</a>', "<div>\n<p/onclick=x()>a</p>\n</div>", "<p <script>x()</script>", "<?x?>", '<p style="color:red">x</p>', '<p style="background:u&#114;l(//example.com/a)">x</p>', '<table background="https://example.com/a.png"><tr><td>x</td></tr></table>', '<a href="https://example.com/" ping="https://example.com/p">x</a>', "<![CDATA[x]]>"]) assert.ok(why(bad) > 0, bad);
 });
 
 test("files nobody can look inside, and charts with code, always wait for a person", t => {
@@ -154,9 +154,9 @@ test("a draft cannot reach outside its own folder through a link", t => {
 
 test("charts may hold shapes and text, never code or anything loaded from outside", () => {
   const rules = (inside, head = "") => chartRules("c.svg", Buffer.from(`${head}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">${inside}</svg>`)).length;
-  for (const fine of ['<!-- note --><rect width="9" height="9" fill="url(#g)"/><text x="1">a &lt; b</text>', "<style>text { font: 12px sans-serif }</style>", '<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><use href="#g"/>']) assert.equal(rules(fine, '<?xml version="1.0" encoding="UTF-8"?>'), 0, fine);
+  for (const fine of ['<!-- note --><rect width="9" height="9" fill="url(#g)"/><text x="1">a &lt; b</text>', '<g transform="translate(4, 5) rotate(-90)"><path d="M0 0L9 9" stroke="rgba(0, 0, 0, .5)"/></g>', '<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><use href="#g"/>']) assert.equal(rules(fine, '<?xml version="1.0" encoding="UTF-8"?>'), 0, fine);
   for (const bad of ["<script>x()</script>", "<s:script xmlns:s='http://www.w3.org/2000/svg'>x()</s:script>", '<a href="java&#115;cript:x()"><text>a</text></a>', '<image href="https://example.com/a.png"/>', '<use href="data:x"/>',
-    '<set attributeName="onload" to="x()"/>', '<rect onclick="x()"/>', "<style>@import 'x'</style>", '<rect fill="url(https://example.com/a)"/>', "<![CDATA[x]]>"]) assert.ok(rules(bad) > 0, bad);
+    '<set attributeName="onload" to="x()"/>', '<rect onclick="x()"/>', "<style>@import 'x'</style>", '<rect fill="u&#114;l(https://example.com/a)"/>', '<rect fill="u\\72l(https://example.com/a)"/>', '<rect style="fill:image-set(x)"/>', '<rect cursor="url(https://example.com/a)"/>', '<rect fill="url(https://example.com/a)"/>', "<![CDATA[x]]>"]) assert.ok(rules(bad) > 0, bad);
   assert.ok(rules("", '<!DOCTYPE svg [<!ENTITY a "x">]>') > 0);
   assert.ok(chartRules("c.svg", Buffer.from("<svg></svg>", "utf16le")).length > 0);
 });
