@@ -23,7 +23,7 @@ const problems = post.includes("WRONG") ? [{ severity: "block", kind: "wrong", q
 say({ problems, pictures: mode === "lazy" ? [] : files.map(file => ({ file, shows: "a chart", private: mode === "private" ? ["a computer's name"] : [] })) });
 `);
 process.env.GATE_LOG = path.join(base, "calls.log");
-const { contentHash, fixedRules, judge, ocr, pageRules, privateText, referencedAssets, snapshot, Unavailable } = await import("../bin/draft-gate.mjs");
+const { chartRules, contentHash, fixedRules, judge, ocr, pageRules, privateText, referencedAssets, snapshot, Unavailable } = await import("../bin/draft-gate.mjs");
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>';
 const post = (body) => `---\nproject: Demo\ntitle: A demo post\nsummary: A summary\n---\n${body}\n\n## Sources\n\n- [a](https://example.com/a.html)\n`;
@@ -132,13 +132,14 @@ test("a page may only hold ordinary elements and its own checked files", () => {
     "```\n<iframe src=x>\n```", "[a](https://example.com/a) [b](/other/2026-12-01/) [c](#top)", "| a | b |\n|---|---|\n| 1 < 2 | 3 |"]) assert.equal(why(fine), 0, fine);
   for (const bad of ["<script>x()</script>", "<iframe src='https://example.com'></iframe>", "<img src=one.svg onerror=x()>", '<img src="one.svg" ONLOAD = "x()">', "[a](javascript:x)",
     "![a](https://example.com/tracker.png)", '<img src="//example.com/a.png">', "<video poster=https://example.com/a.png></video>", '<img srcset="https://example.com/a.png 2x">',
-    '<img src="/assets/2026-12-01/one.svg">', "![a](two.svg)", '<div style="background:url(https://example.com/a.png)">x</div>', "<svg onload=x()>"]) assert.ok(why(bad) > 0, bad);
+    '<img src="/assets/2026-12-01/one.svg">', "![a](two.svg)", '<div style="background:url(https://example.com/a.png)">x</div>', "<svg onload=x()>",
+    "<!--><script>x()</script>-->", "<!-- a --!><script>x()</script>", `<p title='"'x="><script>x()</script>">a</p>`, '<a "><script>x()</script>">a</a>', "<div>\n<p/onclick=x()>a</p>\n</div>", "<p <script>x()</script>", "<?x?>", "<![CDATA[x]]>"]) assert.ok(why(bad) > 0, bad);
 });
 
 test("files nobody can look inside, and charts with code, always wait for a person", t => {
   const dir = draft(t, '[a](#x)\n\n<a href="notes.zip">zip</a>\n\n![c](code.svg)', { "notes.zip": "PK", "code.svg": '<svg xmlns="http://www.w3.org/2000/svg"><script>x()</script></svg>' });
   const found = fixedRules(dir, { date: "2026-12-20", names: [] });
-  assert.deepEqual(found.map((p) => `${p.quote} ${p.unfixable}`).sort(), ["code.svg true", "notes.zip true"]);
+  assert.deepEqual([...new Set(found.map((p) => `${p.quote} ${p.unfixable}`))].sort(), ["code.svg true", "notes.zip true"]);
 });
 
 test("a draft cannot reach outside its own folder through a link", t => {
@@ -149,4 +150,19 @@ test("a draft cannot reach outside its own folder through a link", t => {
   fs.renameSync(path.join(dir, "assets"), path.join(dir, "real"));
   fs.symlinkSync(path.join(dir, "real"), path.join(dir, "assets"));
   assert.throws(() => snapshot(dir, into()), /is a link/);
+});
+
+test("charts may hold shapes and text, never code or anything loaded from outside", () => {
+  const rules = (inside, head = "") => chartRules("c.svg", Buffer.from(`${head}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">${inside}</svg>`)).length;
+  for (const fine of ['<!-- note --><rect width="9" height="9" fill="url(#g)"/><text x="1">a &lt; b</text>', "<style>text { font: 12px sans-serif }</style>", '<defs><linearGradient id="g"><stop offset="0"/></linearGradient></defs><use href="#g"/>']) assert.equal(rules(fine, '<?xml version="1.0" encoding="UTF-8"?>'), 0, fine);
+  for (const bad of ["<script>x()</script>", "<s:script xmlns:s='http://www.w3.org/2000/svg'>x()</s:script>", '<a href="java&#115;cript:x()"><text>a</text></a>', '<image href="https://example.com/a.png"/>', '<use href="data:x"/>',
+    '<set attributeName="onload" to="x()"/>', '<rect onclick="x()"/>', "<style>@import 'x'</style>", '<rect fill="url(https://example.com/a)"/>', "<![CDATA[x]]>"]) assert.ok(rules(bad) > 0, bad);
+  assert.ok(rules("", '<!DOCTYPE svg [<!ENTITY a "x">]>') > 0);
+  assert.ok(chartRules("c.svg", Buffer.from("<svg></svg>", "utf16le")).length > 0);
+});
+
+test("page code in the header is stopped too, because it is copied into the day's overview", t => {
+  const dir = draft(t, "![a](one.svg)", { "one.svg": SVG }), file = path.join(dir, "post.md"), text = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(file, text.replace("summary: A summary", "summary: A <img src=x onerror=x()> summary"));
+  assert.deepEqual(kinds(fixedRules(dir, { date: "2026-12-20", names: [] })), ["structure"]);
 });

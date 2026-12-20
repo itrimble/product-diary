@@ -68,12 +68,16 @@ export const isExcludedCopy = (root, names) => names.has(slugify(path.basename(p
 
 // Unattended, an agent reads a project's files and a draft from it can go live. Both are only safe for Ian's own work:
 // a downloaded repository could carry instructions, or a finished-looking draft, written by somebody else.
-export function isOwnWork(root, { owners, opened, roots = projectRoots() }) {
+export function isOwnWork(root, { owners, opened, roots = projectRoots(), hops = 3 }) {
   const git = (...args) => spawnSync("git", ["-C", root, ...args], { encoding: "utf8", timeout: 8000 }).stdout?.trim() || "";
   if (!fs.existsSync(path.join(root, ".git"))) return opened.has(root);
   const origin = git("remote", "get-url", "origin");
-  if (!origin) return opened.has(root) || git("log", "-1", "--format=%ae") === git("config", "--global", "user.email");
-  if (path.isAbsolute(origin)) return roots.some((r) => origin.startsWith(r + path.sep));
+  if (!origin) return opened.has(root);  // a commit's author name proves nothing; anyone can write it
+  if (path.isAbsolute(origin)) {
+    let source;
+    try { source = fs.realpathSync(origin); } catch { return false; }
+    return hops > 0 && roots.some((r) => source.startsWith(r + path.sep)) && isOwnWork(source, { owners, opened, roots, hops: hops - 1 });
+  }
   const owner = origin.match(/^(?:git@github\.com:|(?:https|ssh):\/\/(?:[^@/]+@)?github\.com\/)([^/]+)\//)?.[1];
   return Boolean(owner) && owners.map((o) => o.toLowerCase()).includes(owner.toLowerCase());
 }
@@ -81,5 +85,7 @@ export function isOwnWork(root, { owners, opened, roots = projectRoots() }) {
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = process.argv[2] && resolveProject(process.argv[2]);
   if (!root) process.exit(1);
-  console.log([root, path.basename(root), isExcluded(root) ? "excluded" : "ok"].join("\t"));
+  let allowed = false;
+  try { const names = excludedNames(undefined, { required: true }); allowed = !isExcluded(root, names) && !isExcludedCopy(root, names); } catch (error) { console.error(error.message); }
+  console.log([root, path.basename(root), allowed ? "ok" : "excluded"].join("\t"));
 }

@@ -50,7 +50,7 @@ test("projects listed as infra or do not promote stay out, with everything insid
 
 test("the session hook records the project without git, and leaves writing to the autopilot", t => {
   const dir = box(t), logs = path.join(dir, "logs"), projects = path.join(dir, "projects");
-  write(path.join(projects, "newthing/README.md"));
+  write(path.join(projects, "newthing/README.md")); write(path.join(projects, "PROJECTS.md"), "## infra\nnone");
   fs.mkdirSync(path.join(projects, "newthing/src/deep"), { recursive: true });
   write(path.join(dir, "autopilot.plist"));
   const run = (plist) => spawnSync("bash", [path.join(repo, "bin/diary-session-start.sh")], { encoding: "utf8", input: JSON.stringify({ cwd: path.join(projects, "newthing/src/deep") }),
@@ -154,14 +154,17 @@ test("overnight, a page that is already live beats tonight's version", t => {
 test("only Ian's own work is written up or published unattended", t => {
   const root = box(t), repoAt = (name, origin) => { const d = path.join(root, name); fs.mkdirSync(d); git(d, "init", "-q"); if (origin) git(d, "remote", "add", "origin", origin); return d; };
   const own = (dir, opened = []) => isOwnWork(dir, { owners: ["itrimble"], opened: new Set(opened), roots: [root] });
+  repoAt("other", "git@github.com:itrimble/other.git"); repoAt("theirs", "https://github.com/stranger/theirs.git");
   for (const [i, url] of ["git@github.com:itrimble/a.git", "https://github.com/ITrimble/a", "ssh://git@github.com/itrimble/a.git", path.join(root, "other")].entries()) assert.equal(own(repoAt(`yes${i}`, url)), true, url);
-  for (const [i, url] of ["https://github.com/stranger/a.git", "https://github.com/stranger/itrimble/", "https://evil.example/github.com/itrimble/a", "https://github.com.evil.example/itrimble/a", "/somewhere/else"].entries()) {
+  for (const [i, url] of ["https://github.com/stranger/a.git", "https://github.com/stranger/itrimble/", "https://evil.example/github.com/itrimble/a", "https://github.com.evil.example/itrimble/a", "/somewhere/else", path.join(root, "theirs"), path.join(root, "..", "x")].entries()) {
     const dir = repoAt(`no${i}`, url);
     assert.equal(own(dir, [dir]), false, `${url}, even after a session opened there`);
   }
   const plain = path.join(root, "download"); fs.mkdirSync(plain);
   assert.equal(own(plain), false);
   assert.equal(own(plain, [plain]), true, "a new folder counts once a session has opened in it");
+  const unsigned = repoAt("no-origin"); write(path.join(unsigned, "a")); git(unsigned, "add", "a"); git(unsigned, "commit", "-q", "-m", "x");
+  assert.equal(own(unsigned), false, "an author name on a commit is not proof");
   const stranger = repoAt("stranger", "https://github.com/stranger/a.git");
   for (let i = 0; i < 6; i += 1) at(path.join(stranger, `f${i}`), noon());
   assert.equal(pickProjects([stranger], { written: {} }, config, noon() + 3600000, new Set(), new Set([stranger])).length, 0);
