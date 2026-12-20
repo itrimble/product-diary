@@ -23,61 +23,26 @@ CWD=$(printf '%s' "$PAYLOAD" | python3 -c 'import json,sys; print(json.load(sys.
 [ -n "$CWD" ] || CWD="$PWD"
 [ -d "$CWD" ] || skip "cwd-missing"
 
-REAL_CWD=$(cd "$CWD" 2>/dev/null && pwd) || skip "cwd-unresolvable"
-MATCHED_ROOT=""
-if [ -n "${DIARY_PROJECTS_ROOT:-}" ]; then
-  REAL_ROOT=$(cd "$DIARY_PROJECTS_ROOT" 2>/dev/null && pwd) || skip "no-projects-root"
-  case "$REAL_CWD" in
-    "$REAL_ROOT"/*) MATCHED_ROOT="$REAL_ROOT" ;;
-    *) skip "outside-projects" ;;
-  esac
-else
-  for cand in "$HOME/projects" "/Volumes/nas/projects"; do
-    [ -d "$cand" ] || continue
-    REAL_CAND=$(cd "$cand" 2>/dev/null && pwd) || continue
-    case "$REAL_CWD" in
-      "$REAL_CAND"/*) MATCHED_ROOT="$REAL_CAND"; break ;;
-    esac
-  done
-  [ -n "$MATCHED_ROOT" ] || skip "outside-projects"
+# One resolver for every tool: the folder a session opens in is often not the project (static/icons, packages/tui,
+# even a draft's own folder).
+IFS=$'\t' read -r REAL_CWD PROJ_NAME ALLOWED < <(node "$DIARY_REPO/bin/project-root.mjs" "$CWD" 2>/dev/null) || true
+[ -n "${REAL_CWD:-}" ] || skip "outside-projects"
+[ "$ALLOWED" = "ok" ] || skip "excluded:$PROJ_NAME"
+
+# Where the autopilot is installed it writes the project up once the work goes quiet. Opening a session only
+# tells it where to look, which is also how projects on the network drive get found.
+mkdir -p "$LOG_DIR" 2>/dev/null || true
+printf '%s\t%s\n' "$(date -u '+%FT%TZ')" "$REAL_CWD" >> "$LOG_DIR/opened.log" 2>/dev/null || true
+if [ -f "${DIARY_AUTOPILOT_PLIST:-$HOME/Library/LaunchAgents/com.ian.product-diary-autopilot.plist}" ]; then
+  skip "autopilot:$PROJ_NAME"
 fi
 
-PROJ_NAME=$(basename "$REAL_CWD")
-[ "$PROJ_NAME" = "product-diary" ] && skip "product-diary"
-[ "$REAL_CWD" = "$DIARY_REPO" ] && skip "diary-repo"
-
-# Respect PROJECTS.md exclusions (infra / do not promote).
-PROJECTS_MD="$MATCHED_ROOT/PROJECTS.md"
-[ -f "$PROJECTS_MD" ] || PROJECTS_MD="$HOME/projects/PROJECTS.md"
-if [ -f "$PROJECTS_MD" ]; then
-  excluded=$(python3 - "$PROJECTS_MD" "$PROJ_NAME" <<'PY'
-import sys
-path, name = sys.argv[1], sys.argv[2].lower()
-items, active = set(), False
-for line in open(path, encoding='utf-8', errors='replace'):
-    s = line.strip()
-    if s.startswith('## '):
-        low = s.lower()
-        active = low.startswith('## infra') or low.startswith('## do not promote')
-        continue
-    if active and s and not s.startswith('#'):
-        for tok in s.split(','):
-            t = tok.strip().lower()
-            if t:
-                items.add(t)
-print('1' if name in items else '0')
-PY
-  )
-  [ "$excluded" = "1" ] && skip "excluded:$PROJ_NAME"
-fi
-
-git -C "$REAL_CWD" rev-parse --is-inside-work-tree >/dev/null 2>&1 || skip "not-a-git-repo:$PROJ_NAME"
-
-# Only launch when the project actually moved today: commits since midnight, or a dirty tree.
 HEAD_SHA=$(git -C "$REAL_CWD" rev-parse --short HEAD 2>/dev/null || echo none)
 COMMITS_TODAY=$(git -C "$REAL_CWD" log --since=midnight --oneline 2>/dev/null | head -1)
-DIRTY=$(git -C "$REAL_CWD" status --porcelain 2>/dev/null | head -1)
-if [ -z "$COMMITS_TODAY" ] && [ -z "$DIRTY" ]; then
+# A dirty tree is often last week's work. Only files changed today count.
+CHANGED_TODAY=$(find "$REAL_CWD" -maxdepth 4 -type f -newermt "$(date +%F) 00:00:00" -not -path '*/.*' -not -path '*/node_modules/*' \
+  -not -path '*/content/*' 2>/dev/null | head -5 | wc -l | tr -d ' ')
+if [ -z "$COMMITS_TODAY" ] && [ "${CHANGED_TODAY:-0}" -lt 5 ]; then
   skip "no-activity:$PROJ_NAME"
 fi
 

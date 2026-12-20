@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Writes up quiet projects and publishes drafts that pass every check. Installed by bin/install-autopilot.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.ian.product-diary-autopilot</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>/Users/ian/.local/share/product-diary-autopilot/bin/diary-autopilot.mjs</string>
+  </array>
+  <key>StartInterval</key><integer>1800</integer>
+  <key>RunAtLoad</key><false/>
+  <key>ProcessType</key><string>Background</string>
+  <key>LimitLoadToSessionType</key><string>Aqua</string>
+  <key>StandardOutPath</key><string>/Users/ian/Library/Logs/product-diary/autopilot.log</string>
+  <key>StandardErrorPath</key><string>/Users/ian/Library/Logs/product-diary/autopilot.log</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/Users/ian/.local/bin:/Users/ian/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+</dict>
+</plist>

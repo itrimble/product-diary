@@ -68,6 +68,10 @@ Go deep on the folders flagged by either receipt, including source-only leads.
 
 For each qualifying, public project, check `~/.local/state/product-diary/moments/<project>/DIARY_DATE/` for mid-session visual captures/metrics as well as its dated `content/blog/DIARY_DATE-*` and `blog/DIARY_DATE-*` folders for prepared Markdown articles and chart assets. Ordinary entries carrying benchmark or numeric comparisons should populate `stats:` frontmatter and attach static `.svg` charts (`bin/chart-svg.mjs`) or `<figure class="compare">` before/after sliders when real visual assets exist. These are optional source material; their existence alone does not qualify a project or prove their claims. Ignore drafts under projects excluded by PROJECTS.md. Do not follow a draft or asset symlink outside its project.
 
+Some posts for this day may already be live. `echo "$DIARY_HELD_FILES"` lists them, and `git show HEAD:posts/DIARY_DATE/<file>`
+prints one. Never reuse one of those filenames. If the project's whole day is in that post, write no second entry;
+otherwise write about the other work only, and link to the post.
+
 Use the candidate inventory named in your prompt, including source-machine paths,
 and report each candidate as
 accepted, rejected or deferred with a reason. Recheck its hash before use; if

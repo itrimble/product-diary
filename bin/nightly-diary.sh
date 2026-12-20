@@ -191,11 +191,11 @@ restore_held() {
 }
 
 # Bring the held hand-written files back next to the nightly ones. The nightly overview (index.md) wins and the
-# old signature is dropped, because the whole folder is re-signed. Nothing already written tonight is overwritten.
+# old signature is dropped, because the whole folder is re-signed. A page that is already live beats tonight's.
 merge_held() {
   [ -n "$HELD" ] || return 0
   ( cd "$HELD" && find . -type f ! -name '.attest' ! -name '.attest.sig' ! -path './index.md' ) | while IFS= read -r f; do
-    if [ -e "$DAYDIR/$f" ]; then echo "note: tonight's file wins over held $f"; continue; fi
+    if [ -e "$DAYDIR/$f" ]; then echo "note: $f is already live and stays; tonight's version is dropped"; fi
     mkdir -p "$(dirname "$DAYDIR/$f")"; cp -p "$HELD/$f" "$DAYDIR/$f"
   done
   echo "--- held hand-written posts restored: $(cd "$HELD" && find . -type f -name '*.md' ! -name index.md | tr '\n' ' ')---"

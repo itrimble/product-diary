@@ -201,7 +201,7 @@ test("diary-session-start.sh launches the drafter once per HEAD and stays silent
     ["quiet repo", run(quiet)],
     ["infra repo", run(infra)],
     ["product-diary itself", run(self)],
-    ["not a git repository", run(plain)],
+    ["a folder with no work today", run(plain)],
     ["outside the projects root", run(root)],
   ]) {
     assert.equal(res.status, 0, label + " should exit 0");
@@ -210,7 +210,7 @@ test("diary-session-start.sh launches the drafter once per HEAD and stays silent
 
   const log = fs.readFileSync(path.join(root, "state", "session-start.log"), "utf8");
   assert.match(log, /would-launch sample-app/);
-  for (const reason of ["kill-switch", "same-head:sample-app", "no-activity:quiet-app", "excluded:sample-infra", "product-diary", "not-a-git-repo:not-a-repo", "outside-projects"]) {
+  for (const reason of ["kill-switch", "same-head:sample-app", "no-activity:quiet-app", "excluded:sample-infra", "excluded:product-diary", "no-activity:not-a-repo", "outside-projects"]) {
     assert.match(log, new RegExp("skip " + reason.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "missing skip reason " + reason);
   }
 });
