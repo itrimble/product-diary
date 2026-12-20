@@ -150,7 +150,8 @@
         "Lectern",
         "Night Chorus",
         "filelabel",
-        "Stretchy Pants"
+        "Stretchy Pants",
+        "Hue Dunnit"
       ],
       "patterns": [
         "\\bswiftui\\b",
