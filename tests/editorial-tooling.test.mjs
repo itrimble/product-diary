@@ -182,6 +182,7 @@ test("diary-session-start.sh launches the drafter once per HEAD and stays silent
         DIARY_PROJECTS_ROOT: projects,
         DIARY_SCRIBE_LOG_DIR: path.join(root, "state"),
         DIARY_SCRIBE_DRY_RUN: "1",
+        DIARY_AUTOPILOT_PLIST: "/nonexistent",
         ...env,
       },
     });
@@ -222,6 +223,7 @@ test("diary-stop-hook.sh skips non-qualifying dirs and triggers dry-run on dated
   const proj = path.join(projects, "demo-app");
   const cache = path.join(root, "cache");
   fs.mkdirSync(proj, { recursive: true });
+  fs.writeFileSync(path.join(projects, "PROJECTS.md"), "## infra\nnone\n");
   spawnSync("git", ["init", "-q", "-b", "main"], { cwd: proj });
   fs.writeFileSync(path.join(proj, "app.txt"), "v1\n");
   spawnSync("git", ["add", "app.txt"], { cwd: proj });
@@ -231,7 +233,7 @@ test("diary-stop-hook.sh skips non-qualifying dirs and triggers dry-run on dated
   const skip = spawnSync("bash", [hook], {
     input: JSON.stringify({ cwd: "/tmp" }),
     encoding: "utf8",
-    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache, DIARY_STOP_HOOK_DRY_RUN: "1" },
+    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache, DIARY_STOP_HOOK_DRY_RUN: "1", DIARY_AUTOPILOT_PLIST: "/nonexistent" },
   });
   assert.equal(skip.status, 0);
   assert.equal(skip.stdout.trim(), "");
@@ -239,7 +241,7 @@ test("diary-stop-hook.sh skips non-qualifying dirs and triggers dry-run on dated
   const trig = spawnSync("bash", [hook], {
     input: JSON.stringify({ cwd: proj }),
     encoding: "utf8",
-    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache, DIARY_STOP_HOOK_DRY_RUN: "1" },
+    env: { ...process.env, DIARY_PROJECTS_ROOT: projects, XDG_CACHE_HOME: cache, DIARY_STOP_HOOK_DRY_RUN: "1", DIARY_AUTOPILOT_PLIST: "/nonexistent" },
   });
   assert.equal(trig.status, 0, trig.stderr);
   assert.match(trig.stdout, /DRY RUN OK/);

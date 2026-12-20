@@ -145,23 +145,46 @@ function livePictures(repo) {
 }
 const gitHash = (file) => { const d = fs.readFileSync(file); return crypto.createHash("sha1").update(`blob ${d.length}\0`).update(d).digest("hex"); };
 
-// Judged on the page as it will be built, so code samples do not count and odd quoting cannot hide anything.
-const TAGS = new Set(`p h1 h2 h3 h4 h5 h6 a em strong b i u s del code pre ul ol li table thead tbody tr th td hr br blockquote img input figure
-  figcaption video source div span sup sub kbd mark small details summary section time`.split(/\s+/));
-export function pageRules(body, assets, date) {
-  const problems = [], stop = (quote, why) => problems.push({ ...block("structure", quote.slice(0, 120), why, "A person has to look at this."), unfixable: true });
-  for (const [whole, tag, rest] of marked.parse(body).replace(/<!--[\s\S]*?-->/g, "").matchAll(/<([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>?/g)) {
-    if (!TAGS.has(tag.toLowerCase())) { stop(whole, `The post contains a <${tag}> element, which posts may not use.`); continue; }
-    for (const [, name, raw] of rest.matchAll(/([^\s=/"'>]+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g)) {
+// Judged on the page as it will be built, so code samples do not count. Anything that is not plainly written HTML is
+// refused: a browser repairs broken markup in its own way, and a guess at how is where a script gets past a filter.
+const words = (text) => new Set(text.trim().split(/\s+/));
+const TAGS = words(`p h1 h2 h3 h4 h5 h6 a em strong b i u s del code pre ul ol li table thead tbody tr th td hr br blockquote img input figure
+  figcaption video source div span sup sub kbd mark small details summary section time`);
+const CHART_TAGS = words(`svg g path rect circle ellipse line polyline polygon text tspan defs lineargradient radialgradient stop clippath mask
+  pattern marker symbol use title desc style filter fegaussianblur feoffset feflood fecomposite femerge femergenode fedropshadow`);
+const TAG = /<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:\s+[a-zA-Z_][\w:.-]*(?:\s*=\s*(?:"[^"<]*"|'[^'<]*'|[^\s"'=<>`]+))?)*)\s*\/?>/g;
+function* elements(html, tags, stop) {
+  const rest = html.replace(TAG, " ").match(/<[\s\S]{0,80}/);
+  if (rest) stop(rest[0], "Part of this is not plainly written HTML, so nobody can say how a browser would read it.");
+  for (const [whole, closing, tag, attributes] of html.matchAll(TAG)) {
+    if (!tags.has((closing || tag).toLowerCase())) stop(whole, `It contains a <${closing || tag}> element, which is not allowed.`);
+    for (const [, name, raw = ""] of (attributes || "").matchAll(/([a-zA-Z_][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g)) {
       const key = name.toLowerCase(), value = raw.replace(/^["']|["']$/g, "").trim();
-      if (key.startsWith("on") || key === "srcset" || (key === "style" && /url\s*\(|expression/i.test(value))) stop(whole, `The post uses ${key}, which can run code or load something unseen.`);
-      if (key === "href" && !/^(?:https?:\/\/|mailto:|#|\/(?!\/)|[\w.-]+(?:[/?#]|$))/i.test(value)) stop(whole, "This link does not go to an ordinary web page.");
-      if (["src", "poster"].includes(key)) {
-        const local = value.match(/^(?:\/assets\/(\d{4}-\d{2}-\d{2})\/)?([^/:?#&]+)$/);
-        if (!local || (local[1] && date && local[1] !== date) || !assets.includes(local[2])) stop(whole, "The post shows something that is not one of its own checked files.");
-      }
+      if (key.startsWith("on") || key === "srcset") stop(whole, `It uses ${key}, which can run code or load something unseen.`);
+      if (/url\s*\((?!\s*["']?#)|expression\s*\(|\\/i.test(key === "style" ? value : "")) stop(whole, "Its styling loads something unseen.");
+      yield { whole, key, value };
     }
   }
+}
+const stopper = (problems, name) => (quote, why) => problems.push({ ...block("structure", name || quote.slice(0, 120), why, "A person has to look at this."), unfixable: true });
+export function pageRules(body, assets, date) {
+  const problems = [], stop = stopper(problems);
+  for (const { whole, key, value } of elements(marked.parse(body), TAGS, stop)) {
+    if (key === "href" && !/^(?:https?:\/\/|mailto:|#|\/(?!\/)|[\w.-]+(?:[/?#]|$))/i.test(value)) stop(whole, "This link does not go to an ordinary web page.");
+    if (key !== "src" && key !== "poster") continue;
+    const local = value.match(/^(?:\/assets\/(\d{4}-\d{2}-\d{2})\/)?([^/:?#&]+)$/);
+    if (!local || (local[1] && date && local[1] !== date) || !assets.includes(local[2])) stop(whole, "The post shows something that is not one of its own checked files.");
+  }
+  return problems;
+}
+// A chart opened by its own address is a page too.
+export function chartRules(name, source) {
+  const problems = [], stop = stopper(problems, name);
+  const svg = source.toString("utf8");
+  if (Buffer.compare(Buffer.from(svg), source) !== 0) stop(name, "This chart is not plain UTF-8 text.");
+  const plain = svg.replace(/^\uFEFF?\s*<\?xml version="1\.[01]"(?: encoding="utf-8")?(?: standalone="(?:yes|no)")?\s*\?>/i, "").replace(/<!--(?:(?!--)[\s\S])*-->/g, "");
+  for (const { whole, key, value } of elements(plain, CHART_TAGS, stop)) if (/(?:^|:)href$/.test(key) && !value.startsWith("#")) stop(whole, "This chart links to something outside itself.");
+  if (/@import|url\s*\((?!\s*["']?#)/i.test(plain)) stop(name, "This chart loads something unseen.");
   return problems;
 }
 
@@ -171,6 +194,8 @@ export function fixedRules(dir, { live = new Map(), siblings = new Map(), date =
   const problems = [], seen = new Map();
   for (const key of ["project", "title", "summary"]) if (!meta[key]) problems.push(block("structure", key, `The post has no ${key}.`, `Add a ${key} line to the header.`));
   for (const hit of privateText(text, names)) problems.push(block("privacy", hit.found, `The text contains ${hit.what}.`, "Remove it or replace it with a general description."));
+  // The header is copied into the day's overview and the page's own tags.
+  for (const [key, value] of Object.entries(meta)) if (/<|\]\(|\]:/.test(value)) problems.push(block("structure", `${key}: ${value}`.slice(0, 120), "The header may hold plain words only, no page code or links.", "Say it in plain words."));
   problems.push(...pageRules(body, referencedAssets(text), date));
   const sources = body.search(/^##+\s*Sources/m);
   for (const name of referencedAssets(text)) {
@@ -184,7 +209,7 @@ export function fixedRules(dir, { live = new Map(), siblings = new Map(), date =
     if (seen.has(hash)) problems.push(block("repeat", name, `This is the same picture as ${seen.get(hash)}.`, "Keep one of them."));
     seen.set(hash, name);
     const words = RASTER.test(name) ? ocr(file) : /\.svg$/i.test(name) ? fs.readFileSync(file, "utf8") : "";
-    if (/\.svg$/i.test(name) && /<script|<foreignObject|\son\w+\s*=|javascript:/i.test(words)) problems.push({ ...block("structure", name, "This chart contains code.", "A person has to look at this."), unfixable: true });
+    if (/\.svg$/i.test(name)) problems.push(...chartRules(name, fs.readFileSync(file)));
     for (const hit of pictureText(words, names)) problems.push(block("privacy", name, `The picture shows ${hit.what}.`, "Remove this picture and its caption."));
   }
   return problems;
