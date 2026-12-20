@@ -151,17 +151,20 @@ const words = (text) => new Set(text.trim().split(/\s+/));
 const TAGS = words(`p h1 h2 h3 h4 h5 h6 a em strong b i u s del code pre ul ol li table thead tbody tr th td hr br blockquote img input figure
   figcaption video source div span sup sub kbd mark small details summary section time`);
 const CHART_TAGS = words(`svg g path rect circle ellipse line polyline polygon text tspan defs lineargradient radialgradient stop clippath mask
-  pattern marker symbol use title desc style filter fegaussianblur feoffset feflood fecomposite femerge femergenode fedropshadow`);
+  pattern marker symbol use title desc filter fegaussianblur feoffset feflood fecomposite femerge femergenode fedropshadow`);
+// Attributes are listed too. No post or chart has ever used styling, and it is the quietest way to load something.
+const ATTRIBUTES = /^(?:href|src|poster|alt|title|class|id|align|width|height|type|controls|preload|playsinline|muted|loop|open|start|checked|disabled|colspan|rowspan|datetime|loading|decoding|rel|target|role|aria-[a-z]+|data-[a-z-]+)$/;
+const CHART_ATTRIBUTES = /^(?:xmlns|xmlns:xlink|xlink:href|href|version|viewbox|width|height|role|aria-[a-z]+|id|class|[xyrd]|[xy][12]|[cdrf][xy]|points|transform|offset|orient|ref[xy]|markerwidth|markerheight|markerunits|marker-(?:start|mid|end)|fill(?:-opacity|-rule)?|stroke(?:-[a-z]+)?|opacity|stop-(?:color|opacity)|font-[a-z]+|letter-spacing|text-anchor|dominant-baseline|dx|dy|clip-path|mask|filter|stddeviation|in2?|result|flood-(?:color|opacity)|operator|gradientunits|gradienttransform|patternunits|preserveaspectratio|xml:space|textlength|lengthadjust)$/;
+const CHART_VALUE = /^(?:url\(#[\w-]+\)|[^&\\()]*|(?:(?:translate|rotate|scale|matrix|skewX|skewY|rgba?|hsla?)\([\d\s.,%-]*\)\s*)+)$/;
 const TAG = /<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:\s+[a-zA-Z_][\w:.-]*(?:\s*=\s*(?:"[^"<]*"|'[^'<]*'|[^\s"'=<>`]+))?)*)\s*\/?>/g;
-function* elements(html, tags, stop) {
+function* elements(html, tags, allowed, stop) {
   const rest = html.replace(TAG, " ").match(/<[\s\S]{0,80}/);
   if (rest) stop(rest[0], "Part of this is not plainly written HTML, so nobody can say how a browser would read it.");
   for (const [whole, closing, tag, attributes] of html.matchAll(TAG)) {
     if (!tags.has((closing || tag).toLowerCase())) stop(whole, `It contains a <${closing || tag}> element, which is not allowed.`);
     for (const [, name, raw = ""] of (attributes || "").matchAll(/([a-zA-Z_][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g)) {
       const key = name.toLowerCase(), value = raw.replace(/^["']|["']$/g, "").trim();
-      if (key.startsWith("on") || key === "srcset") stop(whole, `It uses ${key}, which can run code or load something unseen.`);
-      if (/url\s*\((?!\s*["']?#)|expression\s*\(|\\/i.test(key === "style" ? value : "")) stop(whole, "Its styling loads something unseen.");
+      if (!allowed.test(key)) stop(whole, `It uses ${key}, which is not allowed because it could run code or load something unseen.`);
       yield { whole, key, value };
     }
   }
@@ -169,7 +172,7 @@ function* elements(html, tags, stop) {
 const stopper = (problems, name) => (quote, why) => problems.push({ ...block("structure", name || quote.slice(0, 120), why, "A person has to look at this."), unfixable: true });
 export function pageRules(body, assets, date) {
   const problems = [], stop = stopper(problems);
-  for (const { whole, key, value } of elements(marked.parse(body), TAGS, stop)) {
+  for (const { whole, key, value } of elements(marked.parse(body), TAGS, ATTRIBUTES, stop)) {
     if (key === "href" && !/^(?:https?:\/\/|mailto:|#|\/(?!\/)|[\w.-]+(?:[/?#]|$))/i.test(value)) stop(whole, "This link does not go to an ordinary web page.");
     if (key !== "src" && key !== "poster") continue;
     const local = value.match(/^(?:\/assets\/(\d{4}-\d{2}-\d{2})\/)?([^/:?#&]+)$/);
@@ -183,8 +186,9 @@ export function chartRules(name, source) {
   const svg = source.toString("utf8");
   if (Buffer.compare(Buffer.from(svg), source) !== 0) stop(name, "This chart is not plain UTF-8 text.");
   const plain = svg.replace(/^\uFEFF?\s*<\?xml version="1\.[01]"(?: encoding="utf-8")?(?: standalone="(?:yes|no)")?\s*\?>/i, "").replace(/<!--(?:(?!--)[\s\S])*-->/g, "");
-  for (const { whole, key, value } of elements(plain, CHART_TAGS, stop)) if (/(?:^|:)href$/.test(key) && !value.startsWith("#")) stop(whole, "This chart links to something outside itself.");
-  if (/@import|url\s*\((?!\s*["']?#)/i.test(plain)) stop(name, "This chart loads something unseen.");
+  for (const { whole, key, value } of elements(plain, CHART_TAGS, CHART_ATTRIBUTES, stop)) {
+    if (/(?:^|:)href$/.test(key) ? !/^#[\w-]+$/.test(value) : !key.startsWith("aria-") && !CHART_VALUE.test(value)) stop(whole, "This chart points at something outside itself.");
+  }
   return problems;
 }
 
