@@ -1,5 +1,5 @@
 Flightdeck is a personal tool that shows every coding assistant session I have running, on every machine, in one place. It has a bar widget, a window with a card per project and its live terminal, and a terminal version, all over one background service.
 
-It started on an Omarchy Linux desktop. A Mac version with a menu bar item was written on [8 December](/flightdeck/2026-12-08/) but hasn't been built on a Mac yet, and nothing is released. A phone web page, reachable only from my own devices, arrived on [9 December](/flightdeck/2026-12-09/).
+It started on an Omarchy Linux desktop, and a Mac version with a menu bar item arrived on [8 December](/flightdeck/2026-12-08/), followed by a phone web page on [9 December](/flightdeck/2026-12-09/) and ghost-session fixes on [10 December](/flightdeck/2026-12-10/). The new website, terminal picker and offline retry button came on [18 December](/flightdeck/2026-12-18/).
 
-Duplicate ghost sessions and a self-restarting connection were fixed on [10 December](/flightdeck/2026-12-10/).
+On [19 December](/flightdeck/2026-12-19/) I spent the day hunting quiet failures: one finished terminal could stop a whole machine's list updating, the phone page gave up entirely without WebGL 2, the Mac installer deleted the working app before the update was proven, and the Linux package knew my home folder. By evening the Mac app was signed and notarized and the tour site offered a 0.2.0 preview with quick-start and offline guides. It remains in development; the preview is a preview, not a release.

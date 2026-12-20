@@ -1,0 +1,3 @@
+TintChord is a free Mac app that makes several displays agree on color. You pick the screen you like, take one phone photo of all of them with the app's gray cards on screen, and it brings the others closer to the reference by turning down red and green. Every change is previewed with a 30-second countdown, can be undone from the menu bar, and it leaves the original settings alone once paused.
+
+It shipped as version 1.0 on 19 December 2026, notarized, for macOS 14 or later ([the launch story](/tintchord/2026-12-19/)). It grew out of the shell-script color matching I had been using, and it has a built-in four-screen demo so you can try it without touching your own settings.
