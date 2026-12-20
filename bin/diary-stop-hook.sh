@@ -4,6 +4,8 @@
 set -uo pipefail
 
 [ -n "${DIARY_DISABLE_STOP_HOOK:-}" ] && exit 0
+# The autopilot writes projects up after they go quiet; two triggers drafted the same work up to five times a day.
+[ -f "${DIARY_AUTOPILOT_PLIST:-$HOME/Library/LaunchAgents/com.ian.product-diary-autopilot.plist}" ] && exit 0
 
 DIARY_REPO=$(cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/.." && pwd)
 # When installed via symlink in ~/.claude/hooks/, resolve back to ~/projects/product-diary
@@ -42,8 +44,8 @@ TODAY=$(date +%F)
 COMMITS_TODAY=$(git -C "$PROJ_DIR" log --no-merges --since="${TODAY} 00:00:00" --oneline 2>/dev/null | wc -l | tr -d ' ')
 [ "${COMMITS_TODAY:-0}" -ge 1 ] || exit 0
 
-# Skip if a dated draft directory already exists today
-if compgen -G "$PROJ_DIR/content/blog/${TODAY}-*" >/dev/null 2>&1 || compgen -G "$PROJ_DIR/blog/${TODAY}-*" >/dev/null 2>&1; then
+# Skip if a draft exists today. The folder alone is not a draft: a run that failed used to leave an empty one behind.
+if compgen -G "$PROJ_DIR/content/blog/${TODAY}-*/post.md" >/dev/null 2>&1 || compgen -G "$PROJ_DIR/blog/${TODAY}-*/post.md" >/dev/null 2>&1; then
   exit 0
 fi
 

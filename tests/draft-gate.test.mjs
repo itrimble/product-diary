@@ -1,0 +1,127 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+
+// Stand-ins for the checker and the reviewer; nothing here reaches the network or a model.
+const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "gate-")));
+test.after(() => fs.rmSync(base, { recursive: true, force: true }));
+const exe = (name, text) => { const f = path.join(base, name); fs.writeFileSync(f, text, { mode: 0o755 }); return f; };
+process.env.DIARY_BLOG_CHECKER = exe("checker.sh", `#!/bin/bash\nif [ -n "$GATE_LOCK" ] && [ ! -e "$GATE_LOCK" ]; then touch "$GATE_LOCK"; echo "error: cannot lock ref 'refs/remotes/origin/main'" >&2; exit 1; fi\ngrep -q BROKEN "$1" && { echo "FAIL no images"; exit 1; }\necho "PASS: ok"\n`);
+process.env.DIARY_CLAUDE_BIN = exe("claude.mjs", `#!/usr/bin/env node
+import fs from "node:fs";
+const a = process.argv, prompt = a[a.indexOf("-p") + 1];
+fs.appendFileSync(process.env.GATE_LOG, JSON.stringify({ args: a.slice(4), scribe: process.env.DIARY_SCRIBE }) + "\\n");
+const post = fs.readFileSync("post.md", "utf8"), mode = process.env.GATE_MODE;
+if (mode === "limit") { console.log("You've hit your 5-hour limit"); process.exit(1); }
+const say = (o) => { console.log(JSON.stringify({ is_error: false, result: "", structured_output: o })); };
+if (prompt.startsWith("Fix the problems")) { if (mode !== "stubborn") fs.writeFileSync("post.md", post.replace("WRONG", "right").replace(/BROKEN/, "")); say(null); process.exit(0); }
+const files = [...prompt.matchAll(/^- ((?:assets|_review)\\/\\S+)$/gm)].map(m => m[1]);
+const problems = post.includes("WRONG") ? [{ severity: "block", kind: "wrong", quote: "WRONG", why: "It is wrong.", fix: "Say right.", unfixable: mode === "unfixable" }] : [{ severity: "minor", kind: "style", quote: "x", why: "y", fix: "z", unfixable: false }];
+say({ problems, pictures: mode === "lazy" ? [] : files.map(file => ({ file, shows: "a chart", private: mode === "private" ? ["a computer's name"] : [] })) });
+`);
+process.env.GATE_LOG = path.join(base, "calls.log");
+const { contentHash, fixedRules, ocr, judge, privateText, referencedAssets, snapshot, Unavailable } = await import("../bin/draft-gate.mjs");
+
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>';
+const post = (body) => `---\nproject: Demo\ntitle: A demo post\nsummary: A summary\n---\n${body}\n\n## Sources\n\n- [a](https://example.com/a.html)\n`;
+function draft(t, body, assets = {}) {
+  const root = fs.mkdtempSync(path.join(base, "p-")), dir = path.join(root, "content/blog/2026-12-20-demo");
+  fs.mkdirSync(path.join(dir, "assets"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "post.md"), post(body));
+  for (const [name, text] of Object.entries(assets)) fs.writeFileSync(path.join(dir, "assets", name), text);
+  return dir;
+}
+function site() {
+  const repo = fs.mkdtempSync(path.join(base, "site-"));
+  fs.mkdirSync(path.join(repo, "posts/2026-12-01/assets"), { recursive: true });
+  fs.writeFileSync(path.join(repo, "posts/2026-12-01/assets/live.svg"), SVG + "<!--live-->");
+  fs.writeFileSync(path.join(repo, "posts/2026-12-01/demo.md"), "---\nproject: Demo\ntitle: Live\n---\nx\n");
+  const git = (...a) => execFileSync("git", ["-C", repo, "-c", "user.name=T", "-c", "user.email=t@example.com", ...a], { stdio: "pipe" });
+  git("init", "-q"); git("add", "-A"); git("commit", "-q", "-m", "x"); git("update-ref", "refs/remotes/origin/main", "HEAD");
+  return repo;
+}
+const repo = site();
+const run = (dir, mode = "ok", more = {}) => { process.env.GATE_MODE = mode; return judge(dir, { workRoot: base, repo, model: "test", ...more }); };
+const kinds = (problems) => problems.map((p) => p.kind);
+
+test("private details are caught in text and charts, and ordinary text is not", () => {
+  const names = ["Studio-Nine"];
+  for (const bad of ["me@gmail.com", "/Users/priya/projects", "192.168.12.66", "100.100.4.2", "nas.local", "box.tail1.ts.net", "ian@Studio-Nine", "StudioNine — zsh"]) assert.ok(privateText(bad, names).length, bad);
+  for (const fine of ["~/projects/app", "/Users/ian/projects", "/home/sample/app", "@itrimble", "user@example.com", "MacBook Pro with M4 Max", "10.5.2", "CleanShot 16.59.40@2"]) assert.deepEqual(privateText(fine, names), [], fine);
+});
+
+test("fixed rules find repeats, pictures after Sources and missing files", t => {
+  const dir = draft(t, "![a](one.svg)\n\n![b](two.svg)\n\n![c](gone.svg)\n\n![d](live.svg)", { "one.svg": SVG, "two.svg": SVG, "live.svg": SVG + "<!--live-->" });
+  fs.appendFileSync(path.join(dir, "post.md"), "\n![late](late.svg)\n"); fs.writeFileSync(path.join(dir, "assets/late.svg"), SVG + " ");
+  const live = new Map([[execFileSync("git", ["hash-object", path.join(dir, "assets/live.svg")], { encoding: "utf8" }).trim(), "posts/2026-12-01/assets/live.svg"]]);
+  const found = fixedRules(dir, { live, date: "2026-12-20", names: [] }).map((p) => `${p.kind} ${p.quote}`).sort();
+  assert.deepEqual(found, ["picture gone.svg", "repeat live.svg", "repeat two.svg", "structure late.svg"]);
+});
+
+test("only the files a post shows are copied, and links are refused", t => {
+  const dir = draft(t, '![a](one.svg)\n<video poster="/assets/2026-12-20/still.png"><source src="/assets/2026-12-20/clip.mp4"></video>', { "one.svg": SVG, "unused-private.png": "x", "still.png": "s" });
+  fs.symlinkSync("/etc/hosts", path.join(dir, "assets/clip.mp4"));
+  assert.deepEqual(referencedAssets(fs.readFileSync(path.join(dir, "post.md"), "utf8")), ["clip.mp4", "one.svg", "still.png"]);
+  const copy = snapshot(dir, fs.mkdtempSync(path.join(base, "s-")));
+  assert.deepEqual(fs.readdirSync(path.join(copy, "assets")).sort(), ["one.svg", "still.png"]);
+  const before = contentHash(copy);
+  fs.writeFileSync(path.join(copy, "assets/one.svg"), "changed");
+  assert.notEqual(contentHash(copy), before);
+});
+
+test("a clean draft passes; minor notes do not hold it; reviewers get no shell and start no scribe", async t => {
+  fs.writeFileSync(process.env.GATE_LOG, "");
+  const result = await run(draft(t, "All good."));
+  assert.equal(result.verdict, "pass");
+  assert.equal(result.hash, contentHash(result.dir));
+  const calls = fs.readFileSync(process.env.GATE_LOG, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(calls.length, 2);
+  for (const c of calls) { assert.equal(c.scribe, "0"); assert.equal(c.args[c.args.indexOf("--tools") + 1], "Read,Glob,Grep"); assert.ok(!c.args.includes("Bash")); }
+});
+
+test("a fixable problem is repaired in the copy, judged again, and the project's draft is untouched", async t => {
+  const dir = draft(t, "This is WRONG. BROKEN"), before = contentHash(dir);
+  const result = await run(dir);
+  assert.deepEqual([result.verdict, contentHash(dir)], ["pass", before]);
+  assert.ok(result.repairs >= 1);
+  assert.match(fs.readFileSync(path.join(result.dir, "post.md"), "utf8"), /This is right/);
+});
+
+test("problems that cannot be fixed, or are not fixed, hold the draft", async t => {
+  for (const mode of ["unfixable", "stubborn"]) assert.equal((await run(draft(t, "This is WRONG."), mode)).verdict, "hold", mode);
+  assert.equal((await run(draft(t, "This is WRONG."), "ok", { repairs: 0 })).verdict, "hold");
+});
+
+test("when the reviewer cannot answer, nothing is approved", async t => {
+  await assert.rejects(run(draft(t, "All good."), "limit"), Unavailable);
+});
+
+test("another run updating the same clone is waited out, not held against the draft", async t => {
+  process.env.GATE_LOCK = path.join(base, "locked-once");
+  t.after(() => { delete process.env.GATE_LOCK; });
+  assert.equal((await run(draft(t, "All good."))).verdict, "pass");
+  assert.ok(fs.existsSync(process.env.GATE_LOCK));
+});
+
+const canDraw = (process.env.PATH || "").split(":").some((d) => fs.existsSync(path.join(d, "rsvg-convert")));
+test("a picture the reviewer skipped, or marked private, is never approved", { skip: !canDraw && "needs rsvg-convert" }, async t => {
+  await assert.rejects(run(draft(t, "![a](one.svg)", { "one.svg": SVG }), "lazy"), /did not report on/);
+  const result = await run(draft(t, "![a](one.svg)", { "one.svg": SVG }), "private", { repairs: 0 });
+  assert.deepEqual([result.verdict, kinds(result.problems)], ["hold", ["privacy"]]);
+});
+
+const canRead = ["magick", "tesseract"].every((tool) => (process.env.PATH || "").split(":").some((d) => fs.existsSync(path.join(d, tool))));
+test("a computer's name in a faint window title is found", { skip: !canRead && "needs ImageMagick and Tesseract" }, t => {
+  const font = ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc"].find((f) => fs.existsSync(f));
+  if (!font) return t.skip("needs a Mac system font");
+  for (const [bar, ink] of [["#24282b", "#66696c"], ["#f6f6f6", "#b4b4b4"]]) {
+    const dir = draft(t, "![a](shot.png)", {}), file = path.join(dir, "assets/shot.png");
+    execFileSync("magick", ["-size", "1400x300", `xc:#2b2f3c`, "-fill", bar, "-draw", "rectangle 0,0 1400,62", "-font", font, "-pointsize", "26", "-fill", ink,
+      "-annotate", "+200+41", "~ — priya@Studio-Nine — ~ — -zsh — 131x24", file]);
+    assert.match(ocr(file), /Studio-?Nine/, bar);
+    assert.deepEqual(kinds(fixedRules(dir, { names: [] })), ["privacy"], `${bar}, a machine nobody listed`);
+  }
+});

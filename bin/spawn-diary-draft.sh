@@ -67,6 +67,8 @@ if [ ! -d "$PROJECT" ]; then
   exit 1
 fi
 PROJECT=$(cd "$PROJECT" && pwd)
+# Agents pass "$PWD", which is often a folder deep inside the project.
+if RESOLVED=$(node "$DIARY_REPO/bin/project-root.mjs" "$PROJECT" 2>/dev/null); then PROJECT=${RESOLVED%%$'\t'*}; fi
 PROJ_NAME=$(basename "$PROJECT")
 
 if [ "$PROJ_NAME" = "product-diary" ] || [ "$PROJECT" = "$DIARY_REPO" ]; then
@@ -209,7 +211,7 @@ ${STATUS_SUMMARY:-"(clean)"}
 \`\`\`
 
 ## Instructions (follow in order)
-1. Read \`$DIARY_REPO/STYLE-GUIDE.md\`, \`$DIARY_REPO/bin/ENTRY-CONTRACT.md\`, and \`$HOME/.agents/skills/product-diary-blog/SKILL.md\`.
+1. Read \`$DIARY_REPO/STYLE-GUIDE.md\`, \`$DIARY_REPO/bin/ENTRY-CONTRACT.md\`, \`$HOME/.agents/skills/product-diary-blog/SKILL.md\`, and \`$HOME/.agents/skills/x-thread-preview/SKILL.md\`.
 2. Inspect the real code, tests, docs, and any existing screenshots/assets in \`$PROJECT\`. Never invent claims, numbers, or sources.
 3. **Visuals (Tier 1 Screenshots, Charts & Tier 2 Motion):**
    - Check the central moment ledger first (\`${DIARY_MOMENTS_ROOT:-$HOME/.local/state/product-diary/moments}/$PROJ_NAME/$DATE/moments.jsonl\` and earlier dates for multi-day \`--scene\` progressions).
@@ -224,9 +226,10 @@ ${STATUS_SUMMARY:-"(clean)"}
 5. Run \`bash $HOME/.agents/skills/product-diary-blog/scripts/blog-check.sh "$TARGET_DIR/post.md" "$TARGET_DIR/assets" "$DATE"\` in a loop until it prints \`PASS:\`.
 6. Write \`$TARGET_DIR/manifest.json\` containing JSON with keys:
    \`version\` (1), \`date\` ("$DATE"), \`project\` ("$PROJ_NAME"), \`commit\` ("${HEAD_SHA:-}"), \`slug\` ("$SLUG"), \`post\` ("post.md"), \`assets\` (array of asset filenames), \`blog_check\` ("PASS"), \`generated_at\` (ISO-8601 UTC), \`backend\` ("$CHOSEN_BACKEND").
-7. Write the X draft as JSON with lane, posts, blog_url, link_reply and a takeaway field: one sentence of 12 to 200 characters, no URL, stating the rule the reader can steal, and that same sentence must appear inside the thread (Gate 7 rejects a draft whose takeaway is never said). Validate with node "$DIARY_REPO/bin/x-publish.mjs" --dry-run <draft.json> until it passes, then queue it with node "$DIARY_REPO/bin/x-queue.mjs" add <draft.json>.
+7. Build the 5-part X thread following \`$HOME/.agents/skills/x-thread-preview/SKILL.md\` (1: Hook + Visual Proof, 0 URLs -> 2: Proof & Numbers -> 3: Surprise / Head-to-Head + Stealable Takeaway -> 4: Real Workflow / UX -> 5: Honest Caveats + Link + Question). Keep Post 1 free of URLs, attach 1 uncropped full-width landscape PNG or native H.264/yuv420p MP4 per post (never 2 wide screenshots in a 2-up 7:8 grid, never raw .svg), tag 2–4 earned ecosystem handles only when tested/used, and include a verbatim \`takeaway\` field (12–200 chars, no URL) in the JSON (Gate 7). Run \`node $HOME/.agents/skills/x-thread-preview/scripts/render-x-preview.mjs --input <preview.json> --out "$PROJECT/content/x/preview" --strict --expect-parts 5\` AND \`node "$DIARY_REPO/bin/x-publish.mjs" --dry-run <draft.json>\` until both pass, then queue with \`node "$DIARY_REPO/bin/x-queue.mjs" add <draft.json>\`.
 8. **Publishing:** Unless DIARY_SCRIBE_PUBLISH is 0, use only the ID returned by the add command to publish this milestone once with: X_PUBLISH_AUTO=1 node "$DIARY_REPO/bin/x-queue.mjs" run --auto --id <queue-id>. The seven gates decide; a draft that fails any gate stays pending and must never be forced or posted by another route. When DIARY_SCRIBE_PUBLISH=0, leave everything pending.
-9. **Boundaries:** Do NOT commit, push, open PRs, run deploy.sh, edit $DIARY_REPO/posts/, or post to X by any route other than bin/x-queue.mjs. Leave the verified draft package on disk and exit.
+9. **Finish line:** write \`manifest.json\` last. On Ian's Mac, \`bin/diary-autopilot.mjs\` then judges the draft on a frozen copy and publishes it if it passes; it looks for private details in pictures, captions the picture contradicts, claims the project's files don't support, wording that is already out of date, repeated pictures and pictures after Sources. If nothing today is worth a reader's time, write no files and say why.
+10. **Boundaries:** Do NOT commit, push, open PRs, run deploy.sh, edit $DIARY_REPO/posts/, or post to X by any route other than bin/x-queue.mjs. Leave the verified draft package on disk and exit.
 EOF
 
 if [ "$DRY_RUN" -eq 1 ]; then
@@ -253,7 +256,7 @@ fi
 
 run_worker() {
   trap 'rm -rf "$LOCK_DIR"' EXIT
-  export DIARY_DISABLE_STOP_HOOK=1
+  export DIARY_DISABLE_STOP_HOOK=1 DIARY_SCRIBE=0
   mkdir -p "$TARGET_DIR/assets"
   local prompt
   prompt=$(cat "$PROMPT_FILE")
@@ -270,6 +273,7 @@ run_worker() {
       ;;
   esac
   local rc=$?
+  rmdir "$TARGET_DIR/assets" "$TARGET_DIR" 2>/dev/null  # nothing written: leave no empty draft behind
   echo "=== sidecar finished rc=$rc $(date '+%F %T %Z') ==="
   return $rc
 }
@@ -282,7 +286,7 @@ fi
 export DIARY_REPO PROJECT PROJ_NAME DATE SLUG HEAD_SHA TARGET_DIR LOCK_DIR PROMPT_FILE LOG_FILE CHOSEN_BACKEND
 nohup /bin/bash -c '
   trap "rm -rf \"$LOCK_DIR\"" EXIT
-  export DIARY_DISABLE_STOP_HOOK=1
+  export DIARY_DISABLE_STOP_HOOK=1 DIARY_SCRIBE=0
   mkdir -p "$TARGET_DIR/assets"
   prompt=$(cat "$PROMPT_FILE")
   echo "=== sidecar start $(date "+%F %T %Z") project=$PROJ_NAME backend=$CHOSEN_BACKEND target=$TARGET_DIR ==="
@@ -298,6 +302,7 @@ nohup /bin/bash -c '
       ;;
   esac
   rc=$?
+  rmdir "$TARGET_DIR/assets" "$TARGET_DIR" 2>/dev/null  # nothing written: leave no empty draft behind
   echo "=== sidecar finished rc=$rc $(date "+%F %T %Z") ==="
   exit $rc
 ' > "$LOG_FILE" 2>&1 < /dev/null &
