@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { activity, draftFolders, knownProjects, notReady, pickProjects } from "../bin/diary-autopilot.mjs";
 import { commitTitle, overnightBusy, pageSlug, place, publish } from "../bin/draft-publish.mjs";
-import { excludedNames, isExcluded, projectKey, resolveProject } from "../bin/project-root.mjs";
+import { excludedNames, isExcluded, isExcludedCopy, isOwnWork, projectKey, resolveProject } from "../bin/project-root.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 function box(t) {
@@ -78,7 +78,7 @@ test("only files changed that day count as that day's work", t => {
 test("a project is written up once a day, after it goes quiet, and only once per repository", t => {
   const root = box(t), a = path.join(root, "a"), clone = path.join(root, "a-copy"), now = noon() + 3600000;
   for (const dir of [a, clone]) {
-    fs.mkdirSync(dir); git(dir, "init", "-q"); git(dir, "remote", "add", "origin", "git@github.com:someone/a.git");
+    fs.mkdirSync(dir); git(dir, "init", "-q"); git(dir, "remote", "add", "origin", "git@github.com:itrimble/a.git");
     for (let i = 0; i < 6; i += 1) at(path.join(dir, `f${i}`), noon());
   }
   assert.equal(projectKey(a), projectKey(clone));
@@ -149,4 +149,36 @@ test("overnight, a page that is already live beats tonight's version", t => {
   execFileSync("bash", ["-c", `HELD=${dir}/held DAYDIR=${dir}/day\n${merge}\nmerge_held`]);
   const read = (f) => fs.readFileSync(path.join(dir, "day", f), "utf8");
   assert.deepEqual([read("hue.md"), read("index.md"), read("other.md")], ["live", "new", "o"]);
+});
+
+test("only Ian's own work is written up or published unattended", t => {
+  const root = box(t), repoAt = (name, origin) => { const d = path.join(root, name); fs.mkdirSync(d); git(d, "init", "-q"); if (origin) git(d, "remote", "add", "origin", origin); return d; };
+  const own = (dir, opened = []) => isOwnWork(dir, { owners: ["itrimble"], opened: new Set(opened), roots: [root] });
+  for (const [i, url] of ["git@github.com:itrimble/a.git", "https://github.com/ITrimble/a", "ssh://git@github.com/itrimble/a.git", path.join(root, "other")].entries()) assert.equal(own(repoAt(`yes${i}`, url)), true, url);
+  for (const [i, url] of ["https://github.com/stranger/a.git", "https://github.com/stranger/itrimble/", "https://evil.example/github.com/itrimble/a", "https://github.com.evil.example/itrimble/a", "/somewhere/else"].entries()) {
+    const dir = repoAt(`no${i}`, url);
+    assert.equal(own(dir, [dir]), false, `${url}, even after a session opened there`);
+  }
+  const plain = path.join(root, "download"); fs.mkdirSync(plain);
+  assert.equal(own(plain), false);
+  assert.equal(own(plain, [plain]), true, "a new folder counts once a session has opened in it");
+  const stranger = repoAt("stranger", "https://github.com/stranger/a.git");
+  for (let i = 0; i < 6; i += 1) at(path.join(stranger, `f${i}`), noon());
+  assert.equal(pickProjects([stranger], { written: {} }, config, noon() + 3600000, new Set(), new Set([stranger])).length, 0);
+});
+
+test("a private project stays private under another folder name, and without the list nothing runs", t => {
+  const root = box(t), dir = path.join(root, "copy-for-testing");
+  fs.mkdirSync(dir); git(dir, "init", "-q"); git(dir, "remote", "add", "origin", "git@github.com:itrimble/secret_game.git");
+  assert.equal(isExcludedCopy(dir, new Set(["secret-game"])), true);
+  assert.equal(isExcludedCopy(dir, new Set(["other"])), false);
+  const home = process.env.HOME; process.env.HOME = root; t.after(() => { process.env.HOME = home; });
+  assert.throws(() => excludedNames([root], { required: true }), /PROJECTS.md was not found/);
+});
+
+test("the drafter refuses an excluded project however its name is spelled", t => {
+  const root = box(t);
+  write(path.join(root, "PROJECTS.md"), "## do not promote\nSecret Game"); write(path.join(root, "secret_game/src/a.js"));
+  const run = spawnSync("bash", [path.join(repo, "bin/spawn-diary-draft.sh"), "--project", path.join(root, "secret_game/src"), "--dry-run"], { encoding: "utf8", env: { ...process.env, DIARY_PROJECTS_ROOT: root } });
+  assert.match(run.stdout, /excluded by PROJECTS.md/); assert.equal(run.status, 0);
 });

@@ -23,7 +23,7 @@ const problems = post.includes("WRONG") ? [{ severity: "block", kind: "wrong", q
 say({ problems, pictures: mode === "lazy" ? [] : files.map(file => ({ file, shows: "a chart", private: mode === "private" ? ["a computer's name"] : [] })) });
 `);
 process.env.GATE_LOG = path.join(base, "calls.log");
-const { contentHash, fixedRules, ocr, judge, privateText, referencedAssets, snapshot, Unavailable } = await import("../bin/draft-gate.mjs");
+const { contentHash, fixedRules, judge, ocr, pageRules, privateText, referencedAssets, snapshot, Unavailable } = await import("../bin/draft-gate.mjs");
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>';
 const post = (body) => `---\nproject: Demo\ntitle: A demo post\nsummary: A summary\n---\n${body}\n\n## Sources\n\n- [a](https://example.com/a.html)\n`;
@@ -79,7 +79,7 @@ test("a clean draft passes; minor notes do not hold it; reviewers get no shell a
   assert.equal(result.hash, contentHash(result.dir));
   const calls = fs.readFileSync(process.env.GATE_LOG, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   assert.equal(calls.length, 2);
-  for (const c of calls) { assert.equal(c.scribe, "0"); assert.equal(c.args[c.args.indexOf("--tools") + 1], "Read,Glob,Grep"); assert.ok(!c.args.includes("Bash")); }
+  for (const c of calls) { assert.equal(c.scribe, "0"); assert.equal(c.args[c.args.indexOf("--tools") + 1], "Read,Glob,Grep"); assert.ok(!c.args.includes("Bash")); assert.ok(!c.args.includes("--allowedTools")); }
 });
 
 test("a fixable problem is repaired in the copy, judged again, and the project's draft is untouched", async t => {
@@ -124,4 +124,29 @@ test("a computer's name in a faint window title is found", { skip: !canRead && "
     assert.match(ocr(file), /Studio-?Nine/, bar);
     assert.deepEqual(kinds(fixedRules(dir, { names: [] })), ["privacy"], `${bar}, a machine nobody listed`);
   }
+});
+
+test("a page may only hold ordinary elements and its own checked files", () => {
+  const why = (body, assets = ["one.svg"]) => pageRules(body, assets, "2026-12-20").length;
+  for (const fine of ["![a](one.svg)", '<figure><img src="/assets/2026-12-20/one.svg" alt="x > y"><figcaption>c</figcaption></figure>', "`<script>alert(1)</script>`",
+    "```\n<iframe src=x>\n```", "[a](https://example.com/a) [b](/other/2026-12-01/) [c](#top)", "| a | b |\n|---|---|\n| 1 < 2 | 3 |"]) assert.equal(why(fine), 0, fine);
+  for (const bad of ["<script>x()</script>", "<iframe src='https://example.com'></iframe>", "<img src=one.svg onerror=x()>", '<img src="one.svg" ONLOAD = "x()">', "[a](javascript:x)",
+    "![a](https://example.com/tracker.png)", '<img src="//example.com/a.png">', "<video poster=https://example.com/a.png></video>", '<img srcset="https://example.com/a.png 2x">',
+    '<img src="/assets/2026-12-01/one.svg">', "![a](two.svg)", '<div style="background:url(https://example.com/a.png)">x</div>', "<svg onload=x()>"]) assert.ok(why(bad) > 0, bad);
+});
+
+test("files nobody can look inside, and charts with code, always wait for a person", t => {
+  const dir = draft(t, '[a](#x)\n\n<a href="notes.zip">zip</a>\n\n![c](code.svg)', { "notes.zip": "PK", "code.svg": '<svg xmlns="http://www.w3.org/2000/svg"><script>x()</script></svg>' });
+  const found = fixedRules(dir, { date: "2026-12-20", names: [] });
+  assert.deepEqual(found.map((p) => `${p.quote} ${p.unfixable}`).sort(), ["code.svg true", "notes.zip true"]);
+});
+
+test("a draft cannot reach outside its own folder through a link", t => {
+  const dir = draft(t, "![a](one.svg)", { "one.svg": SVG }), into = () => fs.mkdtempSync(path.join(base, "l-"));
+  const alias = path.join(path.dirname(dir), "2026-12-20-alias");
+  fs.symlinkSync(dir, alias);
+  assert.throws(() => snapshot(alias, into()), /is a link/);
+  fs.renameSync(path.join(dir, "assets"), path.join(dir, "real"));
+  fs.symlinkSync(path.join(dir, "real"), path.join(dir, "assets"));
+  assert.throws(() => snapshot(dir, into()), /is a link/);
 });

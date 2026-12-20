@@ -17,14 +17,14 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { childEnv, contentHash, frontmatter, judge, Unavailable } from "./draft-gate.mjs";
 import { deploy, freshClone, isLive, overnightBusy, publish } from "./draft-publish.mjs";
-import { excludedNames, isExcluded, looksLikeProject, projectKey, projectRoots, resolveProject, slugify } from "./project-root.mjs";
+import { excludedNames, isExcluded, isExcludedCopy, isOwnWork, looksLikeProject, projectKey, projectRoots, resolveProject, slugify } from "./project-root.mjs";
 
 const BIN = path.dirname(fileURLToPath(import.meta.url));
 const HOME = os.homedir();
 const STATE_DIR = process.env.DIARY_AUTOPILOT_DIR || path.join(HOME, ".local/state/product-diary/autopilot");
 const CONFIG = process.env.DIARY_AUTOPILOT_CONFIG || path.join(HOME, ".config/product-diary/autopilot.json");
 const OPENED = process.env.DIARY_OPENED_LOG || path.join(HOME, ".local/state/product-diary/opened.log");
-const DEFAULTS = { enabled: true, since: "", exclude: [], quietMinutes: 45, maxDraftsPerDay: 3, maxPostsPerDay: 2 };
+const DEFAULTS = { enabled: true, since: "", exclude: [], owners: ["itrimble"], quietMinutes: 45, maxDraftsPerDay: 3, maxPostsPerDay: 2 };
 const SKIP_DIRS = new Set(["node_modules", "vendor", "dist", "build", "DerivedData", "Pods", "target", "__pycache__", "content", "blog", "logs"]);
 const dayOf = (ms = Date.now()) => new Date(ms).toLocaleDateString("en-CA");
 const say = (text) => console.log(`${new Date().toLocaleString("sv-SE")} ${text}`);
@@ -166,13 +166,15 @@ async function publishStage(state, config, projects) {
     saveState(state);
     if (!item.live) alertOnce(state, `missing:${item.url}`, "A published post is not live", item.url);
   }
-  const repo = path.join(STATE_DIR, "repo"), names = excludedNames(), held = new Set(config.exclude.map(slugify));
+  const repo = path.join(STATE_DIR, "repo"), names = excludedNames(undefined, { required: true }), held = new Set(config.exclude.map(slugify));
   const busy = overnightBusy(freshClone(repo));
   if (busy) return say(`not publishing: ${busy}`);
   const drafts = projects.filter((p) => !isExcluded(p, names) && !held.has(slugify(path.basename(p)))).flatMap((p) => draftFolders(p, config.since));
   for (const draft of drafts.sort((a, b) => path.basename(a).localeCompare(path.basename(b)))) {
     if (count(state.drafts, "day") >= config.maxPostsPerDay) return say("today's post limit is reached");
     if (notReady(draft, config)) continue;
+    const project = resolveProject(draft);
+    if (!project || isExcludedCopy(project, names) || isExcludedCopy(project, held) || !isOwnWork(project, { owners: config.owners, opened: openedProjects() })) continue;
     const before = state.drafts[draft];
     if (before && (before.status === "published" || before.hash === contentHash(draft))) continue;
     try { await handleDraft(draft, state); return; } catch (error) {
@@ -199,8 +201,8 @@ export function pickProjects(projects, state, config, now = Date.now(), names = 
       break;
     }
   }
-  const best = new Map();
-  for (const row of rows) if (!best.has(row.id) || best.get(row.id).last < row.last) best.set(row.id, row);
+  const best = new Map(), owners = config.owners || DEFAULTS.owners;
+  for (const row of rows.filter((r) => !isExcludedCopy(r.root, names) && !isExcludedCopy(r.root, held) && isOwnWork(r.root, { owners, opened }))) if (!best.has(row.id) || best.get(row.id).last < row.last) best.set(row.id, row);
   // Commits and an opened session say someone worked here. Thousands of new files usually mean something was unpacked.
   const weight = (r) => r.commits * 5 + Math.min(r.files, 40) + (opened.has(r.root) ? 40 : 0);
   return [...best.values()].sort((a, b) => weight(b) - weight(a));
@@ -208,7 +210,7 @@ export function pickProjects(projects, state, config, now = Date.now(), names = 
 
 function draftStage(state, config, projects) {
   if (count(state.written, "on") >= config.maxDraftsPerDay) return say("today's drafting limit is reached");
-  const [next] = pickProjects(projects, state, config);
+  const [next] = pickProjects(projects, state, config, Date.now(), excludedNames(undefined, { required: true }));
   if (!next) return say("no project has gone quiet with new work");
   say(`writing up ${path.basename(next.root)} for ${next.day} (${next.commits} commits, ${next.files} files)`);
   const brief = `The project went quiet after a working day on ${next.day}: ${next.commits} commits, ${next.files} files changed. Find the one change a reader would care about and write about that. If nothing is ready to show, write no post and say why.`;

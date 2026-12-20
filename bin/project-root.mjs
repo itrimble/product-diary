@@ -38,8 +38,9 @@ export function resolveProject(dir, roots = projectRoots()) {
   return null;
 }
 
-export function excludedNames(roots = projectRoots()) {
+export function excludedNames(roots = projectRoots(), { required = false } = {}) {
   const file = [...roots, path.join(os.homedir(), "projects")].map((r) => path.join(r, "PROJECTS.md")).find((f) => fs.existsSync(f));
+  if (!file && required) throw new Error("PROJECTS.md was not found, so what must stay private is unknown");
   const names = new Set(["product-diary"]);
   let active = false;
   for (const line of file ? fs.readFileSync(file, "utf8").split("\n") : []) {
@@ -60,6 +61,21 @@ export function projectKey(root) {
   if (origin) return origin.replace(/^.*github\.com[:/]/, "").replace(/\.git$/, "").toLowerCase();
   const common = git("rev-parse", "--path-format=absolute", "--git-common-dir");
   return common ? path.dirname(common) : root;
+}
+
+// A clone or worktree under another folder name is still the excluded project.
+export const isExcludedCopy = (root, names) => names.has(slugify(path.basename(projectKey(root))));
+
+// Unattended, an agent reads a project's files and a draft from it can go live. Both are only safe for Ian's own work:
+// a downloaded repository could carry instructions, or a finished-looking draft, written by somebody else.
+export function isOwnWork(root, { owners, opened, roots = projectRoots() }) {
+  const git = (...args) => spawnSync("git", ["-C", root, ...args], { encoding: "utf8", timeout: 8000 }).stdout?.trim() || "";
+  if (!fs.existsSync(path.join(root, ".git"))) return opened.has(root);
+  const origin = git("remote", "get-url", "origin");
+  if (!origin) return opened.has(root) || git("log", "-1", "--format=%ae") === git("config", "--global", "user.email");
+  if (path.isAbsolute(origin)) return roots.some((r) => origin.startsWith(r + path.sep));
+  const owner = origin.match(/^(?:git@github\.com:|(?:https|ssh):\/\/(?:[^@/]+@)?github\.com\/)([^/]+)\//)?.[1];
+  return Boolean(owner) && owners.map((o) => o.toLowerCase()).includes(owner.toLowerCase());
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

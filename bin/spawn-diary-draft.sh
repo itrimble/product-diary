@@ -68,7 +68,10 @@ if [ ! -d "$PROJECT" ]; then
 fi
 PROJECT=$(cd "$PROJECT" && pwd)
 # Agents pass "$PWD", which is often a folder deep inside the project.
-if RESOLVED=$(node "$DIARY_REPO/bin/project-root.mjs" "$PROJECT" 2>/dev/null); then PROJECT=${RESOLVED%%$'\t'*}; fi
+if RESOLVED=$(node "$DIARY_REPO/bin/project-root.mjs" "$PROJECT" 2>/dev/null); then
+  PROJECT=${RESOLVED%%$'\t'*}
+  if [ "${RESOLVED##*$'\t'}" = excluded ]; then echo "skip: $(basename "$PROJECT") is excluded by PROJECTS.md"; exit 0; fi
+fi
 PROJ_NAME=$(basename "$PROJECT")
 
 if [ "$PROJ_NAME" = "product-diary" ] || [ "$PROJECT" = "$DIARY_REPO" ]; then
