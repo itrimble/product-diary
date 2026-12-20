@@ -1,0 +1,3 @@
+Loose Ends is a Mac panel that reads the handover notes, status files and to-do lists already sitting in my project folders, works out what I left unfinished, and picks three things to do next. It opens a coding assistant in the right folder with the goal already written from my own notes, and it never edits the notes themselves. Every state has its own shape as well as its own colour, because I don't see red and green well.
+
+It was built in a single day, 19 December 2026, and stands at version 0.10 ([that day's story](/loose-ends/2026-12-19/)). It needs a Mac with Apple silicon and macOS 26, and it isn't out yet. There's an illustrated guide at [the project's website](https://loose-ends.remnantsecurity.com/).
