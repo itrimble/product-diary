@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { marked } from "marked";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { resolveProject, slugify } from "./project-root.mjs";
@@ -54,7 +55,8 @@ export function contentHash(dir) {
 // Copy the post and only the files it shows. Links are refused: a draft must not be able to pull in other files.
 export function snapshot(source, dest) {
   fs.mkdirSync(path.join(dest, "assets"), { recursive: true });
-  const post = path.join(source, "post.md");
+  const post = path.join(source, "post.md"), assets = fs.lstatSync(path.join(source, "assets"), { throwIfNoEntry: false });
+  if (fs.lstatSync(source).isSymbolicLink() || (assets && !assets.isDirectory())) throw new Error("the draft folder or its assets folder is a link");
   if (!fs.lstatSync(post).isFile()) throw new Error("post.md is not a plain file");
   const text = fs.readFileSync(post, "utf8");
   fs.writeFileSync(path.join(dest, "post.md"), text);
@@ -130,7 +132,7 @@ function renderForReview(dir, names) {
         if (!fs.existsSync(path.join(out, frame))) throw new Unavailable(`could not take a frame from ${name}`);
         shown.push(`_review/${frame}`);
       }
-    }
+    } else throw new Unavailable(`${name} cannot be shown to the reviewer`);
   }
   return shown;
 }
@@ -143,16 +145,38 @@ function livePictures(repo) {
 }
 const gitHash = (file) => { const d = fs.readFileSync(file); return crypto.createHash("sha1").update(`blob ${d.length}\0`).update(d).digest("hex"); };
 
+// Judged on the page as it will be built, so code samples do not count and odd quoting cannot hide anything.
+const TAGS = new Set(`p h1 h2 h3 h4 h5 h6 a em strong b i u s del code pre ul ol li table thead tbody tr th td hr br blockquote img input figure
+  figcaption video source div span sup sub kbd mark small details summary section time`.split(/\s+/));
+export function pageRules(body, assets, date) {
+  const problems = [], stop = (quote, why) => problems.push({ ...block("structure", quote.slice(0, 120), why, "A person has to look at this."), unfixable: true });
+  for (const [whole, tag, rest] of marked.parse(body).replace(/<!--[\s\S]*?-->/g, "").matchAll(/<([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>?/g)) {
+    if (!TAGS.has(tag.toLowerCase())) { stop(whole, `The post contains a <${tag}> element, which posts may not use.`); continue; }
+    for (const [, name, raw] of rest.matchAll(/([^\s=/"'>]+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g)) {
+      const key = name.toLowerCase(), value = raw.replace(/^["']|["']$/g, "").trim();
+      if (key.startsWith("on") || key === "srcset" || (key === "style" && /url\s*\(|expression/i.test(value))) stop(whole, `The post uses ${key}, which can run code or load something unseen.`);
+      if (key === "href" && !/^(?:https?:\/\/|mailto:|#|\/(?!\/)|[\w.-]+(?:[/?#]|$))/i.test(value)) stop(whole, "This link does not go to an ordinary web page.");
+      if (["src", "poster"].includes(key)) {
+        const local = value.match(/^(?:\/assets\/(\d{4}-\d{2}-\d{2})\/)?([^/:?#&]+)$/);
+        if (!local || (local[1] && date && local[1] !== date) || !assets.includes(local[2])) stop(whole, "The post shows something that is not one of its own checked files.");
+      }
+    }
+  }
+  return problems;
+}
+
 export function fixedRules(dir, { live = new Map(), siblings = new Map(), date = "", names } = {}) {
   const text = fs.readFileSync(path.join(dir, "post.md"), "utf8");
   const { meta, body } = frontmatter(text);
   const problems = [], seen = new Map();
   for (const key of ["project", "title", "summary"]) if (!meta[key]) problems.push(block("structure", key, `The post has no ${key}.`, `Add a ${key} line to the header.`));
   for (const hit of privateText(text, names)) problems.push(block("privacy", hit.found, `The text contains ${hit.what}.`, "Remove it or replace it with a general description."));
+  problems.push(...pageRules(body, referencedAssets(text), date));
   const sources = body.search(/^##+\s*Sources/m);
   for (const name of referencedAssets(text)) {
     const file = path.join(dir, "assets", name);
     if (!fs.existsSync(file)) { problems.push(block("picture", name, "The post shows a file that is not there.", "Remove the reference.")); continue; }
+    if (![RASTER, VIDEO, /\.svg$/i].some((type) => type.test(name))) { problems.push({ ...block("picture", name, "Nothing here can look inside this kind of file.", "A person has to check it."), unfixable: true }); continue; }
     if (sources >= 0 && body.lastIndexOf(name) > sources) problems.push(block("structure", name, "This picture comes after the Sources section, where nobody will connect it to the story.", "Move it, with its caption, beside the paragraph it proves."));
     const hash = gitHash(file), before = live.get(hash), sibling = siblings.get(hash);
     if (before && !before.startsWith(`posts/${date}/`)) problems.push(block("repeat", name, `The same picture is already live in ${before}.`, "Remove it, or use one that shows this post's work."));
@@ -160,6 +184,7 @@ export function fixedRules(dir, { live = new Map(), siblings = new Map(), date =
     if (seen.has(hash)) problems.push(block("repeat", name, `This is the same picture as ${seen.get(hash)}.`, "Keep one of them."));
     seen.set(hash, name);
     const words = RASTER.test(name) ? ocr(file) : /\.svg$/i.test(name) ? fs.readFileSync(file, "utf8") : "";
+    if (/\.svg$/i.test(name) && /<script|<foreignObject|\son\w+\s*=|javascript:/i.test(words)) problems.push({ ...block("structure", name, "This chart contains code.", "A person has to look at this."), unfixable: true });
     for (const hit of pictureText(words, names)) problems.push(block("privacy", name, `The picture shows ${hit.what}.`, "Remove this picture and its caption."));
   }
   return problems;
@@ -190,7 +215,7 @@ const SCHEMA = JSON.stringify({ type: "object", required: ["problems", "pictures
 // No shell, no network, no connectors, and none of this Mac's own instructions or hooks.
 function askClaude(prompt, { cwd, project, repo = REPO, tools, model, schema, minutes = 15 }) {
   const args = ["-p", prompt, "--model", model, "--output-format", "json", "--setting-sources", "", "--strict-mcp-config",
-    "--no-session-persistence", "--tools", tools, "--allowedTools", ...(tools.includes("Edit") ? ["Read", "Glob", "Grep", "Edit(./post.md)"] : ["Read", "Glob", "Grep"]),
+    "--no-session-persistence", "--tools", tools, ...(tools.includes("Edit") ? ["--allowedTools", "Edit(./post.md)"] : []),  // reading is allowed in these folders only
     "--disallowedTools", "Read(**/.env*)", "Read(**/auth.json)", "Read(**/*.pem)", "--add-dir", project, path.dirname(CATALOG), REPO, repo];
   if (schema) args.push("--json-schema", schema);
   return new Promise((resolve, reject) => {
