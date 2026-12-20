@@ -1,3 +1,3 @@
-I'm colourblind, so I made a set of terminal colours I can tell apart and put them on GitHub for free. The write-up covers the clash that surprised me, which was green against yellow, and the small thing the new colours give up in return.
+Two projects landed write-ups on Saturday: [Hue Dunnit](/hue-dunnit/2026-12-19/), a free set of colourblind-friendly terminal themes that moves green and yellow apart, and [StrixLive](/strixlive/2026-12-19/), which reached 61 frames a second locally alongside eighty-one tools, twenty-one connectors, hardware webcam sliders, and a touch-first mobile layout.
 
-This page covers one project so far. The rest of Saturday's work gets its usual look overnight.
+*Written up across [Hue Dunnit](/hue-dunnit/2026-12-19/) and [StrixLive](/strixlive/2026-12-19/).*
