@@ -154,7 +154,8 @@
         "Stretchy Pants",
         "Hue Dunnit",
         "Loose Ends",
-        "Remnant Video Studio"
+        "Remnant Video Studio",
+        "Conductor"
       ],
       "patterns": [
         "\\bswiftui\\b",
