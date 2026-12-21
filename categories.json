@@ -132,6 +132,9 @@
     "Remnant Video Studio": "apps",
     "strixlive": "apps",
     "TintChord": "apps",
-    "Conductor": "apps"
+    "Conductor": "apps",
+    "AI Router": "ai-local-models",
+    "Product Diary": "web",
+    "TI-85 Calculator": "apps"
   }
 }
