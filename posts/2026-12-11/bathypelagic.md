@@ -10,7 +10,7 @@ stats: Checks at the end = 36 of 36 | Locked before the game = 8 | Unit tests = 
 ---
 Bathypelagic is a deep-sea survival game that a local AI model wrote overnight on two small computers in my house. By 12:49 in the morning it passed every check it had been given. Then Claude, which was supervising, opened the picture, and the creature you're supposed to be had shrunk to a speck.
 
-You can't play it. It isn't available anywhere, the animals are boxes and no person has had hands on the controls. I like the idea, though. You're a small predator between 1,000 and 4,000 metres down, finding food by light, water movement, electricity and smell. Everything costs energy, including your own lamp. Eat eight meals and you've made the dive, with anglerfish and siphonophores hunting you while you try.
+You can't play it. It isn't available anywhere, and when the overnight run ended on 11 December the animals were boxes and no person had had hands on the controls. I like the idea, though. You're a small predator between 1,000 and 4,000 metres down, finding food by light, water movement, electricity and smell. Everything costs energy, including your own lamp. Eat eight meals and you've made the dive, with anglerfish and siphonophores hunting you while you try.
 
 ## A spec, eight locked checks and two builders
 
@@ -38,28 +38,23 @@ Claude ran all nine again with a fresh copy of the checker, got the same answer,
 
 *Nine of nine checks green. Seed 42, tick 600, drawn in software by the game's own screenshot mode at about 12:50 a.m. Central on 11 December 2026. The whale skeleton is easy to find. The creature you play isn't.*
 
-There's a whale fall, a green sense marker, a health bar that's bright red at full health (a separate bug, fixed later) and no hero. We'd asked to see the other animals. The builder's answer was a new camera standing 55 metres back, which by its own later arithmetic drew a 1.2 metre creature at about 9 by 8 pixels.
+There's a whale fall, a green sense marker, a health bar that's bright red at full health (a separate bug, fixed later) and no hero. We'd asked to see the other animals. The builder's answer was a new camera standing 55 metres back, which, by the builder's own later note, shrank a 1.2 metre creature to a four pixel speck.
 
 Claude added this to the next set of instructions:
 
 > Someone looked at the screenshot of 00:50: the whale fall, snow and HUD show, but the player's own creature cannot be seen anywhere, and no other animal can be recognised. Fix both first and add a test that fails while the player is not drawn.
 
-By 1:33 the builder had pulled the camera in over the shoulder, set a minimum size for drawing creatures, and written a check that counts the player's blue pixels. Run against the saved frames today, that check finds 10 of them in the 12:50 picture and 1,083 in the 3:14 one. It wants at least 150.
+By 1:33 the builder had pulled the camera in over the shoulder, set a minimum size for drawing creatures, and written a check that counts the player's blue pixels. Run against the saved frames on 11 December, that check found 10 of them in the 12:50 picture and 1,083 in the 3:14 one. It wants at least 150.
 
-## Four pictures of the same dive
+## Three more pictures of the same dive
 
-All four come from the same seed and the same 600 ticks, with nobody touching the controls. Only the code changed.
+These three and the 12:50 picture above come from the same seed and the same 600 ticks, with nobody touching the controls. Only the code changed.
 
 <div class="evolution-strip">
   <figure class="evo-card">
     <span class="evo-date">11:32 pm</span>
     <img src="bathypelagic-first-window-2332.png" alt="A large blue cube on a flat brown floor under a black sky">
     <figcaption>First window, 10 December 2026. A cube, a floor and three readouts.</figcaption>
-  </figure>
-  <figure class="evo-card">
-    <span class="evo-date">12:50 am</span>
-    <img src="bathypelagic-all-checks-pass-no-player-0050.png" alt="A whale skeleton seen from far away with no visible player">
-    <figcaption>All checks pass, 11 December 2026. The hero has gone missing.</figcaption>
   </figure>
   <figure class="evo-card">
     <span class="evo-date">3:14 am</span>
@@ -73,7 +68,7 @@ All four come from the same seed and the same 600 ticks, with nobody touching th
   </figure>
 </div>
 
-By morning there's drifting marine snow, a seafloor with some grain to it, meat under the whale's ribs and a depth gauge. It looks like somewhere now, even if that somewhere is built out of blocks.
+By morning there was drifting marine snow, a seafloor with some grain to it, meat under the whale's ribs and a depth gauge. By 8 a.m. it looked like somewhere, even if that somewhere was built out of blocks.
 
 The simulation went further than the pictures did. One of its last additions was blood in the water: take a bite from an anglerfish and you leave a trail it can smell until you heal. You can't see that trail yet.
 
@@ -95,15 +90,15 @@ So what did two unattended builders get up to all night? A scan of their logs fo
 
 ![A dark red box with a glowing yellow lamp on a stalk, floating among specks](bathypelagic-anglerfish-box-with-lure.png)
 
-*That's the anglerfish. The yellow bit is the lure. Seed 42, the game's species view, committed at 5:27 a.m. on 11 December 2026.*
+*That was the anglerfish at the end of the overnight run. The yellow bit is the lure. Seed 42, the game's species view, committed at 5:27 a.m. on 11 December 2026. Later rounds on 11 December replaced the box with a rounded body, a tail and a bigger lure.*
 
-It's a lot for one night: about 8,900 lines of C++ in the game and 7,800 more in tests. It's also a long way from something I'd hand you. The creatures are boxes with a lure or a fin bolted on. The four music tracks are labelled placeholders, since the graphics chips that might have generated real ones were busy writing the code. Nobody has heard any sound at all, because that box has no audio device.
+It's a lot for one night: about 8,900 lines of C++ in the game and 7,800 more in tests. It's also a long way from something I'd hand you. When the night ended, the creatures were boxes with a lure or a fin bolted on. Later rounds on 11 December replaced them with curved bodies. The four music tracks are labelled placeholders, since the graphics chips that might have generated real ones were busy writing the code. Nobody has heard any sound at all, because that box has no audio device.
 
 Every picture here was drawn in software on Linux. I don't know how it runs on a real graphics chip or on a Mac, and no controller has been plugged in. It wasn't hands-off either. Claude stepped in over the missing libraries, again over the invisible hero, and restarted the drivers early on so leftover processes wouldn't pile up.
 
-## Where the next night goes
+## What the art rounds changed
 
-If it gets another night, I'd spend it on art, with a person judging the pictures as they come in. The checks were good at pushing the builders toward correct behaviour, and they had nothing to say about whether a box looks like a fish. Before that there's a job for me. I need to get it onto a machine with a real graphics chip and speakers, play one dive from start to finish, and find out whether it's any fun, which none of the 36 checks asks.
+Later on 11 December the builders went back to work on the art, with the same local model scoring the pictures. Over about 17 rounds the average went from 2.0 to 4.4 out of 10, short of the 6 I wanted. The checks were good at pushing the builders toward correct behaviour, and they had nothing to say about whether a box looks like a fish. There's still a job for me. I need to get it onto a machine with a real graphics chip and speakers, play one dive from start to finish, and find out whether it's any fun, which none of the 36 checks asks.
 
 ## Sources
 
