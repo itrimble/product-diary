@@ -4,8 +4,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { activity, draftFolders, knownProjects, notReady, pickProjects } from "../bin/diary-autopilot.mjs";
-import { commitTitle, overnightBusy, pageSlug, place, publish } from "../bin/draft-publish.mjs";
+import { activity, draftFolders, knownProjects, notReady, pickProjects, settled } from "../bin/diary-autopilot.mjs";
+import { commitTitle, overnightBusy, pageSlug, place, publish, run } from "../bin/draft-publish.mjs";
 import { excludedNames, isExcluded, isExcludedCopy, isOwnWork, projectKey, resolveProject } from "../bin/project-root.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
@@ -184,4 +184,19 @@ test("the drafter refuses an excluded project however its name is spelled", t =>
   write(path.join(root, "PROJECTS.md"), "## do not promote\nSecret Game"); write(path.join(root, "secret_game/src/a.js"));
   const run = spawnSync("bash", [path.join(repo, "bin/spawn-diary-draft.sh"), "--project", path.join(root, "secret_game/src"), "--dry-run"], { encoding: "utf8", env: { ...process.env, DIARY_PROJECTS_ROOT: root } });
   assert.match(run.stdout, /excluded by PROJECTS.md/); assert.equal(run.status, 0);
+});
+
+test("a post that failed for some other reason is tried again later, a few times", () => {
+  const now = Date.parse("2026-12-20T12:00:00Z"), hoursAgo = (h) => new Date(now - h * 3600000).toISOString();
+  assert.equal(settled({ status: "published", hash: "a", at: hoursAgo(9) }, "b", now), true);
+  assert.equal(settled({ status: "held", hash: "a", at: hoursAgo(9) }, "a", now), true);
+  assert.equal(settled({ status: "held", hash: "a", at: hoursAgo(9) }, "b", now), false);
+  assert.equal(settled({ status: "failed", hash: "a", attempts: 1, at: hoursAgo(1) }, "a", now), true);
+  assert.equal(settled({ status: "failed", hash: "a", attempts: 1, at: hoursAgo(3) }, "a", now), false);
+  assert.equal(settled({ status: "failed", hash: "a", attempts: 3, at: hoursAgo(9) }, "a", now), true);
+  assert.equal(settled(undefined, "a", now), false);
+});
+
+test("a step that runs out of time says so", () => {
+  assert.throws(() => run("sleep", ["5"], { minutes: 0.005 }), /sleep 5 timed out after 0\.3 s/);
 });
