@@ -124,6 +124,16 @@ export function notReady(draft, { quietMinutes, locks = path.join(HOME, ".cache/
   return busy ? "a drafter is still working on this project" : "";
 }
 
+// A draft is left alone once it is published, or once the reviewers held this exact version. A failure anywhere else
+// (a slow disk, the network, a red check) says nothing about the post, so it gets two more tries, two hours apart.
+export function settled(before, hash, now = Date.now()) {
+  if (!before) return false;
+  if (before.status === "published") return true;
+  if (before.hash !== hash) return false;
+  if (before.status !== "failed") return true;
+  return (before.attempts || 1) >= 3 || now - Date.parse(before.at) < 2 * 3600000;
+}
+
 const count = (rows, key) => Object.values(rows).filter((r) => r[key] === dayOf()).length;
 const remember = (state, draft, hash, entry) => { state.drafts[draft] = { hash, at: new Date().toISOString(), ...entry }; saveState(state); };
 
@@ -176,12 +186,13 @@ async function publishStage(state, config, projects) {
     const project = resolveProject(draft);
     if (!project || isExcludedCopy(project, names) || isExcludedCopy(project, held) || !isOwnWork(project, { owners: config.owners, opened: openedProjects() })) continue;
     const before = state.drafts[draft];
-    if (before && (before.status === "published" || before.hash === contentHash(draft))) continue;
+    if (settled(before, contentHash(draft))) continue;
     try { await handleDraft(draft, state); return; } catch (error) {
       say(`could not finish ${path.basename(draft)}: ${error.message}`);
       // Unavailable means nothing was judged (usage limit, sign-in, timeout). Try again later and never publish on a guess.
       if (error instanceof Unavailable) return alertOnce(state, "judge", "Blog checks cannot run", error.message);
-      remember(state, draft, contentHash(draft), { status: "held", why: [error.message] });
+      const attempts = (before?.status === "failed" && before.hash === contentHash(draft) ? before.attempts || 1 : 0) + 1;
+      remember(state, draft, contentHash(draft), { status: "failed", attempts, why: [error.message, attempts < 3 ? "It will be tried again in two hours." : "Tried three times; change the draft or publish it by hand."] });
       alertOnce(state, `failed:${draft}`, `Could not publish ${path.basename(draft)}`, error.message);
     }
   }

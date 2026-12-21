@@ -13,7 +13,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function run(cmd, args, { cwd, env, minutes = 10, allow = false } = {}) {
   const done = spawnSync(cmd, args, { cwd, env: { ...process.env, ...env }, encoding: "utf8", timeout: minutes * 60000, maxBuffer: 1 << 26, input: "" });
-  if (done.status !== 0 && !allow) throw new Error(`${cmd} ${args.slice(0, 2).join(" ")} failed: ${((done.stderr || "") + (done.stdout || "")).trim().slice(-400)}`);
+  const what = `${cmd} ${args.slice(0, 2).join(" ")}`, limit = minutes < 1 ? `${+(minutes * 60).toFixed(1)} s` : `${minutes} minutes`;
+  // A step killed for taking too long has nothing to say for itself, so say it here: a blank reason helps nobody.
+  if (done.error?.code === "ETIMEDOUT" && !allow) throw new Error(`${what} timed out after ${limit}`);
+  if (done.status !== 0 && !allow) throw new Error(`${what} failed: ${((done.stderr || "") + (done.stdout || "")).trim().slice(-400)}`);
   return { ok: done.status === 0, out: (done.stdout || "").trim() };
 }
 
