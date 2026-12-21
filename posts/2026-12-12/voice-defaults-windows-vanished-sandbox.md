@@ -75,7 +75,7 @@ The sandbox isn't a checkbox that makes an app safer while everything else stays
 
 The lesson I keep coming back to is about evidence. The unit tests said the app worked. The signed build said the app was running. Only a screenshot of the installed build showed that the windows were missing. A build you haven't looked at isn't verified, especially when the thing that changed is the environment around it.
 
-On 12 December, three things were still open: the last two permissions, a real dictation through the notarized app, and a model update inside the sandbox, which needs the network entitlement and the container to work together. Two days later, version 0.2.5 was signed, notarized and stapled. Its notes still listed a spoken sentence reaching another app as unchecked, and I can't find a record of that check being done since.
+On 12 December, three things were still open: the last two permissions, a real dictation through the notarized app, and a model update inside the sandbox, which needs the network entitlement and the container to work together. Two days later, version 0.2.5 was signed, notarized and stapled, and that evening version 0.3.0 went out as a [free download](https://apps.remnantsecurity.com/voice-by-default/). The 0.2.5 notes still listed a spoken sentence reaching another app as unchecked, and I can't find a record of that check being done since.
 
 ## Sources
 
