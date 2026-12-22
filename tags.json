@@ -155,7 +155,8 @@
         "Hue Dunnit",
         "Loose Ends",
         "Remnant Video Studio",
-        "Conductor"
+        "Conductor",
+        "MacbookPro"
       ],
       "patterns": [
         "\\bswiftui\\b",
