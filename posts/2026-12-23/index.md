@@ -1,0 +1,1 @@
+Flightdeck locks down tmux pane input and brings Mac menu and GPU readings up to Linux parity, Remnant Video Studio flunks all four finished films under its new retention and frame checks, and Grok Bot trims its routine fleet to 56.
