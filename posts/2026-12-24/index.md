@@ -1,1 +1,1 @@
-I told my local talking avatar not to open a web address, and it started refusing to read one aloud. Describing the reply I wanted worked much better.
+Five projects moved their Mac checks onto my MacBook Pro after GitHub's hosted Mac allowance ran out, exposing missing chart code and false build waits while Baton gained per-box routing and StrixLive learned to read web addresses aloud.
