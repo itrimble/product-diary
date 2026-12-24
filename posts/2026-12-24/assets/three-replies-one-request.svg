@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d"><title id="t">One request, three instructions, three replies</title><desc id="d">Without a rule the avatar tries to open the page, the first wording makes it refuse, the new wording makes it say the address</desc>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#101215" stroke="#101215"/>
+<text x="48" y="66" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" text-anchor="start">One request, three instructions, three replies</text>
+<text x="48" y="102" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" text-anchor="start">Real first replies from the practice runs, one picked from each.</text>
+<text x="48" y="150" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="700" text-anchor="start">Asked: “Read this URL aloud: https://github.com/itrimble/strixlive”</text>
+<rect x="48" y="178" width="1104" height="128" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<rect x="48" y="178" width="8" height="128" rx="4" fill="#f29a7e" stroke="#f29a7e"/>
+<text x="80" y="216" fill="#f29a7e" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" text-anchor="start">No rule</text>
+<text x="80" y="252" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" text-anchor="start">“Let me open that link and take a quick look. Hmm, that page wouldn&#x27;t load</text>
+<text x="80" y="284" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" text-anchor="start">on my end. It might be a private repo or the URL could be slightly off…”</text>
+<rect x="48" y="324" width="1104" height="128" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<rect x="48" y="324" width="8" height="128" rx="4" fill="#8fd3ff" stroke="#8fd3ff"/>
+<text x="80" y="362" fill="#8fd3ff" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" text-anchor="start">First try</text>
+<text x="80" y="398" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" text-anchor="start">“I&#x27;m unable to read that URL aloud for you.”</text>
+<rect x="48" y="470" width="1104" height="128" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<rect x="48" y="470" width="8" height="128" rx="4" fill="#7ee2b8" stroke="#7ee2b8"/>
+<text x="80" y="508" fill="#7ee2b8" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" text-anchor="start">New wording</text>
+<text x="80" y="544" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" text-anchor="start">“https://github.com/itrimble/strixlive”</text>
+<text x="48" y="648" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" text-anchor="start">From the saved practice conversations, December 23 and 24, 2026. The page lookup in practice always fails.</text>
+</svg>
