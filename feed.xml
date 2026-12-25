@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Product Diary</title>
+  <link>https://blog.remnantsecurity.com/</link>
+  <atom:link href="https://blog.remnantsecurity.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>What changed across the projects, day by day.</description>
+  <language>en</language>
+  <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Baton Gains Milestones, Two-Coder Mode, and Honest Stats</title>
+    <link>https://blog.remnantsecurity.com/baton-milestones/2026-12-25/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton-milestones/2026-12-25/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>baton-agent_coding_harness</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <category>Security</category>
+    <description>Fourteen commits across seven branches gave Baton multi-milestone runs, two-coder modes, a 200,000-character review cap, and a lab-router API fix.</description>
+  </item>
+  <item>
+    <title>Two Local Models Build a Game While Baton Learns Milestones</title>
+    <link>https://blog.remnantsecurity.com/remnant-shrugged-two-models-baton-milestones/2026-12-25/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/remnant-shrugged-two-models-baton-milestones/2026-12-25/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <category>Graphics &amp; Vulkan</category>
+    <category>Homelab</category>
+    <description>Two local AI models each built a five-milestone browser immersive sim under Baton while Baton gained multi-milestone runs, two-coder mode, and a router fix.</description>
+  </item>
+  <item>
+    <title>Grok Bot Logs Steady Fleet and Six MacBook-Only Folders</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-25/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-25/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>The December 25 morning checks found 33 unchanged profiles, 56 routines, seven online tailnet peers, and six new folders on the MacBook Pro.</description>
+  </item>
+  <item>
+    <title>Two Local Models Build a Playable Browser Game End to End</title>
+    <link>https://blog.remnantsecurity.com/remnant-shrugged/2026-12-25/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/remnant-shrugged/2026-12-25/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Remnant Shrugged</category>
+    <category>Local AI</category>
+    <category>Graphics &amp; Vulkan</category>
+    <description>Two local AI models each built a five-milestone browser immersive sim under Baton, both passing all 18 automated play checks at 60 frames a second.</description>
+  </item>
+  <item>
+    <title>Baton Switches Coding Models Between Lab Machines</title>
+    <link>https://blog.remnantsecurity.com/baton-machine-switching/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton-machine-switching/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>baton-agent_coding_harness</category>
+    <category>Agent Workflows</category>
+    <category>Local AI</category>
+    <description>Baton now lets you pin its coding model to a specific lab machine mid-session, backed by a matching router header and 22 passing terminal tests.</description>
+  </item>
+  <item>
+    <title>Baton Named the Wrong AI, and Now It Has a Clock</title>
+    <link>https://blog.remnantsecurity.com/baton-wrong-ai-label-and-clock/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton-wrong-ai-label-and-clock/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>baton-agent_coding_harness</category>
+    <category>Agent Workflows</category>
+    <description>My coding app said one AI was working when it was another, and never said for how long. Now it gets both right, and on one real job most of the wait was the coding.</description>
+  </item>
+  <item>
+    <title>Build Fleet Clears False Waits and Ranks Workers</title>
+    <link>https://blog.remnantsecurity.com/build-orchestration/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-orchestration/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <description>Build Fleet stops mistaking Swift script apps for active builds, reports unchecked tools, and adds ordered machine placement on a feature branch.</description>
+  </item>
+  <item>
+    <title>Self-Hosted Mac Runners Expose Hidden Bugs Across Five Apps</title>
+    <link>https://blog.remnantsecurity.com/self-hosted-mac-runners-lab-routing-fixes/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/self-hosted-mac-runners-lab-routing-fixes/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <category>Apple Platforms</category>
+    <category>Homelab</category>
+    <description>Moving Mac checks onto my own MacBook Pro caught missing chart code and script hazards, while Build Fleet and Baton tightened multi-box routing.</description>
+  </item>
+  <item>
+    <title>Filelabel Moves Mac Tests Home and Gains a Menu Bar App</title>
+    <link>https://blog.remnantsecurity.com/filelabel/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/filelabel/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>filelabel</category>
+    <category>Apple Platforms</category>
+    <description>Filelabel now runs its Mac test suite on my MacBook Pro and adds a compiled Swift menu bar app on a feature branch to watch local AI jobs.</description>
+  </item>
+  <item>
+    <title>Grok Bot Daily Refresh Logs Clean Audits and Two Offline Peers</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>The December 24 fleet check confirmed 33 unchanged profiles, 56 routines, 17 matched skills, a morning box reboot, and six online tailnet peers.</description>
+  </item>
+  <item>
+    <title>StrixLive Wouldn&#39;t Read a Web Address Until I Reworded One Rule</title>
+    <link>https://blog.remnantsecurity.com/strixlive-wouldnt-read-web-address-until-i-reworded/2026-12-24/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/strixlive-wouldnt-read-web-address-until-i-reworded/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>strixlive</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <description>I told my local talking avatar not to open a web address, and it started refusing to read one aloud. Describing the reply I wanted worked much better.</description>
+  </item>
+  <item>
+    <title>Baton Froze When the AI Changed More Than One File</title>
+    <link>https://blog.remnantsecurity.com/baton-froze-when-ai-changed-more-than-one/2026-12-23/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton-froze-when-ai-changed-more-than-one/2026-12-23/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>baton-agent_coding_harness</category>
+    <category>Agent Workflows</category>
+    <description>My coding app locked up while showing an AI&#39;s changes, and the model sat idle for about half an hour. The cause was a loop that couldn&#39;t step past one line.</description>
+  </item>
+  <item>
+    <title>Conductor Built Fine on My Mac mini and Died on My MacBook</title>
+    <link>https://blog.remnantsecurity.com/build-orchestration-macos-version/2026-12-23/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-orchestration-macos-version/2026-12-23/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <description>My Mac mini runs newer system software than my MacBook, and an app it built wouldn&#39;t start here. A new check can refuse builds like that.</description>
+  </item>
+  <item>
+    <title>Flightdeck Locks Down Panes as Video Studio Flunks Four Films</title>
+    <link>https://blog.remnantsecurity.com/flightdeck-pane-safety-video-studio-retention/2026-12-23/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck-pane-safety-video-studio-retention/2026-12-23/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <description>Flightdeck stops typing into replaced or mirrored panes and brings Mac telemetry to Linux parity, while Video Studio&#39;s new checks fail four films.</description>
+  </item>
+  <item>
+    <title>Flightdeck Locks Down Panes and Catches Mac Up to Linux</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-23/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-23/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <description>Nine updates stop keystrokes from hitting replaced or mirrored panes, add Mac GPU and load readings, and match the Mac menu to Omarchy.</description>
+  </item>
+  <item>
+    <title>Routine Fleet Trimmed to 56 After Holiday Trackers Retire</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-23/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-23/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>Morning refresh drops two finished order trackers, pauses the weekly AI Bench routine, and confirms zero profile regressions after a box reboot.</description>
+  </item>
+  <item>
+    <title>Remnant Video Studio Flunks Four Finished Films</title>
+    <link>https://blog.remnantsecurity.com/remnant-video-studio/2026-12-23/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/remnant-video-studio/2026-12-23/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Remnant Video Studio</category>
+    <category>Apple Platforms</category>
+    <category>Local AI</category>
+    <description>An opt-in retention contract and frame-by-frame caption check now stop bad renders early, failing all four finished films and exposing a checker bug.</description>
+  </item>
+  <item>
+    <title>Build Fleet Kept Telling Me to Close Its Own AI</title>
+    <link>https://blog.remnantsecurity.com/build-fleet-kept-telling-me-close-its-own/2026-12-22/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-fleet-kept-telling-me-close-its-own/2026-12-22/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <category>Security</category>
+    <description>A job waiting for memory on my Mac mini came with a helpful tip. Following it would have shut down the AI that decides where my jobs run.</description>
+  </item>
+  <item>
+    <title>Build Fleet&#39;s Bad Memory Tip and My Bloated Photo Converter</title>
+    <link>https://blog.remnantsecurity.com/build-fleet-memory-tip-photo-converter-grok-bot/2026-12-22/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-fleet-memory-tip-photo-converter-grok-bot/2026-12-22/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Security</category>
+    <description>Build Fleet told me to close its own AI, my MacBook photo converter made files seven times too big, and Grok Bot&#39;s notes fixed my error.</description>
+  </item>
+  <item>
+    <title>Grok Bot Notes Fix a Schedule Error I Blamed on Monday</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-22/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-22/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>The Tuesday refresh of my assistant fleet notes found the mini healthy and 58 routines, and corrected a delivery schedule I had misreported.</description>
+  </item>
+  <item>
+    <title>My MacBook Turned 76 MB of iPhone Photos Into 549 MB</title>
+    <link>https://blog.remnantsecurity.com/macbook-turned-76-mb-iphone-photos-into-549/2026-12-22/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/macbook-turned-76-mb-iphone-photos-into-549/2026-12-22/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>MacbookPro</category>
+    <category>Apple Platforms</category>
+    <description>My laptop converts the phone photos I send it, and the copies were seven times bigger than the originals. I shrank them without losing a pixel, then gave up and switched format.</description>
+  </item>
+  <item>
+    <title>Build Fleet Lets a Small AI Model Suggest Where a Job Runs</title>
+    <link>https://blog.remnantsecurity.com/build-orchestration/2026-12-21/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-orchestration/2026-12-21/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <description>Build Fleet now lets a small AI model suggest which of my computers should run a job, while hard checks keep the final say on every placement.</description>
+  </item>
+  <item>
+    <title>Build Fleet Lets an AI Suggest Placements as Mac Mini Returns</title>
+    <link>https://blog.remnantsecurity.com/build-fleet-ai-placement-grok-bot-mini/2026-12-21/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-fleet-ai-placement-grok-bot-mini/2026-12-21/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <description>Build Fleet can now ask a small AI model where a job should run, with strict checks on top, while my Mac mini finally answered Grok Bot&#39;s refresh.</description>
+  </item>
+  <item>
+    <title>Grok Bot Notes Record the Mini&#39;s Return and a Schedule Change</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-21/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-21/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>The December 21 refresh of my assistant fleet notes found my Mac mini reachable again, 58 routines, and one assistant&#39;s check now running twice a day.</description>
+  </item>
+  <item>
+    <title>Build Fleet Can Now Put a Lost Job Back in the Queue</title>
+    <link>https://blog.remnantsecurity.com/build-orchestration/2026-12-20/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-orchestration/2026-12-20/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <category>Apple Platforms</category>
+    <description>A six-second job went missing twice and took 13 minutes. Build Fleet can now prove a job never started, and only then send it out again.</description>
+  </item>
+  <item>
+    <title>Conductor and the Build That Waited 21 Hours</title>
+    <link>https://blog.remnantsecurity.com/conductor-the-21-hour-wait/2026-12-20/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/conductor-the-21-hour-wait/2026-12-20/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Conductor</category>
+    <category>Apple Platforms</category>
+    <description>A job that took 51 seconds sat in line for 21 hours, so I went through a week of requests to see why my spare computers couldn&#39;t help.</description>
+  </item>
+  <item>
+    <title>Build Fleet Retries Lost Jobs, Flightdeck Opens Codex</title>
+    <link>https://blog.remnantsecurity.com/build-fleet-lost-job-flightdeck-codex-conductor/2026-12-20/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-fleet-lost-job-flightdeck-codex-conductor/2026-12-20/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <description>Build Fleet learned to requeue a job it can prove never started, Flightdeck stopped opening the wrong terminal, and Conductor explained a 21-hour wait.</description>
+  </item>
+  <item>
+    <title>Flightdeck Now Opens the Coding Terminal You Clicked</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-20/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-20/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <description>Clicking a coding session could open the wrong terminal, one slow save could freeze every screen, and the settings ignored my keyboard. All three are fixed.</description>
+  </item>
+  <item>
+    <title>Build Fleet Buried My Mac mini in Xcode Installers</title>
+    <link>https://blog.remnantsecurity.com/build-orchestration/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-orchestration/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Homelab and Hardware</category>
+    <category>Build Fleet</category>
+    <category>Homelab</category>
+    <category>Apple Platforms</category>
+    <description>My Mac mini stopped answering on Friday night and I blamed the network. It was full of stuck Xcode installers, and my own software had been starting them.</description>
+  </item>
+  <item>
+    <title>Build Fleet Buried My Mac mini, and TintChord Shipped Free</title>
+    <link>https://blog.remnantsecurity.com/build-fleet-installers-tintchord-loose-ends/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/build-fleet-installers-tintchord-loose-ends/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Local AI</category>
+    <category>Agent Workflows</category>
+    <category>Apple Platforms</category>
+    <description>My Mac mini stopped taking work, and my own fleet software was to blame: 2,302 stuck installers. TintChord 1.0 also shipped free.</description>
+  </item>
+  <item>
+    <title>Flightdeck Stops One Dead Terminal From Hiding the Rest</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <category>Apple Platforms</category>
+    <description>My dashboard for coding sessions could stop updating a whole computer over one finished terminal, or show the wrong assistant&#39;s conversation. I fixed both.</description>
+  </item>
+  <item>
+    <title>I&#39;m Colourblind, So I Made Terminal Colours I Can Tell Apart</title>
+    <link>https://blog.remnantsecurity.com/hue-dunnit/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/hue-dunnit/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Hue Dunnit</category>
+    <category>Apple Platforms</category>
+    <description>I&#39;m colourblind, so I made nine free themes for the Mac&#39;s terminal windows. The worst clash I measured in the standard colours was green against yellow.</description>
+  </item>
+  <item>
+    <title>Loose Ends Finds My Unfinished Projects and Picks Three</title>
+    <link>https://blog.remnantsecurity.com/loose-ends/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/loose-ends/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Loose Ends</category>
+    <category>Apple Platforms</category>
+    <category>Local AI</category>
+    <category>Agent Workflows</category>
+    <description>I built a Mac panel that reads my project notes, finds what I left unfinished and picks three things to do next. It isn&#39;t released yet.</description>
+  </item>
+  <item>
+    <title>Remind Me Coder Polishes Its Coding-Agent Bridges</title>
+    <link>https://blog.remnantsecurity.com/remindmecoder/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/remindmecoder/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Remind Me Coder</category>
+    <category>Local AI</category>
+    <category>Agent Workflows</category>
+    <description>The local tool that makes my coding agents end every reply with a status recap got fresh bridges, installer work and tests.</description>
+  </item>
+  <item>
+    <title>Remnant Video Studio Gets a Desktop Launcher</title>
+    <link>https://blog.remnantsecurity.com/remnant-video-studio/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/remnant-video-studio/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Remnant Video Studio</category>
+    <category>Apple Platforms</category>
+    <description>My offline video production kit became its own project today, learned to spread its rendering across my computers, and gained a desktop launcher.</description>
+  </item>
+  <item>
+    <title>SnapDog 1.3.0 Learns to Search Inside Your Recordings</title>
+    <link>https://blog.remnantsecurity.com/snapdog/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/snapdog/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>SnapDog</category>
+    <category>Apple Platforms</category>
+    <description>SnapDog&#39;s next update can find text inside a recording and jump straight to that moment, and a companion app now reviews recorded calls.</description>
+  </item>
+  <item>
+    <title>StrixLive Hits 61 FPS, 81 Tools, and a Touch-First Mobile Studio</title>
+    <link>https://blog.remnantsecurity.com/strixlive/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/strixlive/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>strixlive</category>
+    <category>Strix Halo</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Agent Workflows</category>
+    <description>Cutting video steps pushed my local talking avatar to 61 frames a second on one mini desktop, sped up speech output by 14.4 percent, and added 21 connectors, hardware camera sliders and a phone layout.</description>
+  </item>
+  <item>
+    <title>Why TintChord looks for a darker shade of gray</title>
+    <link>https://blog.remnantsecurity.com/tintchord/2026-12-19/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/tintchord/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>TintChord</category>
+    <category>Apple Platforms</category>
+    <description>I built a Mac app to help four displays agree on color. In three phone photos, only the darker gray squares gave me usable readings.</description>
+  </item>
+  <item>
+    <title>Baton Tags v0.3.0 With Live Stats, Markdown, and Hardening</title>
+    <link>https://blog.remnantsecurity.com/baton/2026-12-18/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton/2026-12-18/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>baton-agent_coding_harness</category>
+    <category>Agent Workflows</category>
+    <category>Security</category>
+    <description>Ten pull requests in one afternoon took Baton to version 0.3.0 with collapsible panes, prompt history, live local meters, and tighter safety.</description>
+  </item>
+  <item>
+    <title>Stretchy Pants Starts, Flightdeck Goes Live, Baton Hits 0.3</title>
+    <link>https://blog.remnantsecurity.com/stretchy-pants-flightdeck-site-baton-v030/2026-12-18/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/stretchy-pants-flightdeck-site-baton-v030/2026-12-18/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Homelab</category>
+    <description>Friday brought a new Mac disk-offload app from scratch, a public website for Flightdeck, and ten pull requests that took Baton to version 0.3.0.</description>
+  </item>
+  <item>
+    <title>Flightdeck Launches Its Site and Fixes Offline Fleet Retries</title>
+    <link>https://blog.remnantsecurity.com/flightdeck/2026-12-18/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/flightdeck/2026-12-18/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Flightdeck</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <description>Flightdeck published its public tour and user guide while tightening terminal targeting, offline machine retries, and Linux packaging.</description>
+  </item>
+  <item>
+    <title>Grok Bot Logs a Clean Friday Audit Before a Mini SSH Snag</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-18/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-18/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <category>Homelab</category>
+    <description>The assistant fleet dropped to 58 scheduled routines with a clean Friday audit before an evening SSH failure shifted scans to the MacBook.</description>
+  </item>
+  <item>
+    <title>Stretchy Pants Ships Its First Working macOS Offload Engine</title>
+    <link>https://blog.remnantsecurity.com/stretchy-pants/2026-12-18/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/stretchy-pants/2026-12-18/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Apps</category>
+    <category>Stretchy Pants</category>
+    <category>Apple Platforms</category>
+    <description>A new Mac menu bar app and command-line tool move idle project folders to an external drive under fixed safety rules, with real window tests.</description>
+  </item>
+  <item>
+    <title>Baton&#39;s First Release Lets a Local Model Fix Code</title>
+    <link>https://blog.remnantsecurity.com/baton/2026-12-17/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton/2026-12-17/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>baton-agent_coding_harness</category>
+    <category>Agent Workflows</category>
+    <description>Baton, my tool that has a cloud assistant direct a local coding model, shipped its first public release with a try-it-offline demo and eight recorded fixes.</description>
+  </item>
+  <item>
+    <title>Baton Ships Its First Release as Plastic Front Gets a Mac App</title>
+    <link>https://blog.remnantsecurity.com/baton-first-release-plastic-front-mac-app/2026-12-17/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/baton-first-release-plastic-front-mac-app/2026-12-17/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Daily Stories</category>
+    <category>Daily Story</category>
+    <category>Game Dev</category>
+    <category>Security</category>
+    <description>Baton, my tool that lets a cloud AI direct a local coding model, shipped its first release, and my toy soldier game Plastic Front became a Mac app.</description>
+  </item>
+  <item>
+    <title>Grok Bot Notes Log a Quiet Refresh and One Finished Task</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-17/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-17/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <description>The notes on my fleet of assistants recorded a quiet morning refresh, a one-off posting task that finished, and a count of 59 scheduled routines.</description>
+  </item>
+  <item>
+    <title>Plastic Front Gets a Native Mac Build and Icon</title>
+    <link>https://blog.remnantsecurity.com/armymen/2026-12-17/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/armymen/2026-12-17/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Games</category>
+    <category>Plastic Front</category>
+    <category>Game Dev</category>
+    <category>Security</category>
+    <category>Publishing</category>
+    <description>My toy soldier game&#39;s upgrade art and Mac app were merged into the main line, with a proper app icon and a full set of passing checks.</description>
+  </item>
+  <item>
+    <title>Grok Bot Notes Add a Weekly GPU Price Checker</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-16/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-16/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <category>Strix Halo</category>
+    <description>The notes on my fleet of assistants gained a new helper that checks street prices for high-memory graphics cards, and three missing machines came back.</description>
+  </item>
+  <item>
+    <title>AI Benchmark Suite Router Fix Gives Each Helper Its Own Box</title>
+    <link>https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-15/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/aibenchmarksuite/2026-12-15/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>AI Benchmark Suite</category>
+    <category>Local AI</category>
+    <category>Benchmarks</category>
+    <category>Strix Halo</category>
+    <description>Two coding helpers kept landing on one of my two AI computers while the other sat idle, so I changed the router to wait a moment before seating a newcomer.</description>
+  </item>
+  <item>
+    <title>Grok Bot Notes Log a New Test Assistant and Machines Offline</title>
+    <link>https://blog.remnantsecurity.com/grokbot/2026-12-15/</link>
+    <guid isPermaLink="true">https://blog.remnantsecurity.com/grokbot/2026-12-15/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <category>AI and Local Models</category>
+    <category>Grok Bot</category>
+    <category>Agent Workflows</category>
+    <category>Strix Halo</category>
+    <description>The notes on my fleet of assistants recorded a new test assistant, three machines vanishing together from my private network, and another server box reboot.</description>
+  </item>
+</channel>
+</rss>

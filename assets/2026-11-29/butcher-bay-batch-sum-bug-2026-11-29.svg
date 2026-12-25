@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Why summing GPU pass averages faked a 0.52 ms cost</title>
+<desc id="chart-desc">Captured 29 Nov 2026 · Shadow frame-time claims removed until per-frame GPU timers land</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8fd3ff"/></marker></defs>
+<rect width="960" height="270" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">ESCAPE FROM BUTCHER BAY · RETRACTION</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Why summing GPU pass averages faked a 0.52 ms cost</text>
+<rect x="28" y="100" width="194" height="88" rx="10" fill="#181b20" stroke="#2a2f37" stroke-width="1.5"/>
+<text x="125" y="138" text-anchor="middle" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">GPU pass averages</text>
+<text x="125" y="160" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">measured per batch</text>
+<rect x="264" y="100" width="194" height="88" rx="10" fill="#181b20" stroke="#2a2f37" stroke-width="1.5"/>
+<text x="361" y="138" text-anchor="middle" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Summed as 1 frame</text>
+<text x="361" y="160" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">4.37 ms vs 4.89 ms</text>
+<rect x="500" y="100" width="194" height="88" rx="10" fill="#181b20" stroke="#2a2f37" stroke-width="1.5"/>
+<text x="597" y="138" text-anchor="middle" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Invalid premise</text>
+<text x="597" y="160" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">passes != 1x per frame</text>
+<rect x="736" y="100" width="194" height="88" rx="10" fill="#181b20" stroke="#f29a7e" stroke-width="1.5"/>
+<text x="833" y="138" text-anchor="middle" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">0.52 ms claim pulled</text>
+<text x="833" y="160" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">retracted 29 Nov 2026</text>
+<line x1="222" y1="144" x2="262" y2="144" stroke="#8fd3ff" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="242" y="134" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="10">sum</text>
+<line x1="458" y1="144" x2="498" y2="144" stroke="#8fd3ff" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="478" y="134" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="10">audit</text>
+<line x1="694" y1="144" x2="734" y2="144" stroke="#8fd3ff" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="714" y="134" text-anchor="middle" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="10">fix</text>
+<text x="28" y="254" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Captured 29 Nov 2026 · Shadow frame-time claims removed until per-frame GPU timers land</text>
+</svg>
