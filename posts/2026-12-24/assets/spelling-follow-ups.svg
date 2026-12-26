@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d"><title id="t">It read the address, then got asked how to spell it</title><desc id="d">Three follow-up answers, two of them wrong</desc>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#101215" stroke="#101215"/>
+<text x="48" y="66" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" text-anchor="start">It read the address, then got asked how to spell it</text>
+<text x="48" y="102" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" text-anchor="start">Second replies with the new wording, after a correct first reply.</text>
+<rect x="48" y="140" width="1104" height="140" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<text x="72" y="184" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" text-anchor="start">Is that “itrimble” with two l&#x27;s or just one?</text>
+<text x="72" y="236" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" text-anchor="start">“That&#x27;s itrimble with two l&#x27;s.”</text>
+<text x="1128" y="236" fill="#f29a7e" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" text-anchor="end">Wrong: one l</text>
+<rect x="48" y="298" width="1104" height="140" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<text x="72" y="342" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" text-anchor="start">Is that “strixlive” with one x or two?</text>
+<text x="72" y="394" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" text-anchor="start">“It&#x27;s spelled with two x&#x27;s — strixlive.”</text>
+<text x="1128" y="394" fill="#f29a7e" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" text-anchor="end">Wrong: one x</text>
+<rect x="48" y="456" width="1104" height="140" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<text x="72" y="500" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" text-anchor="start">Wait, is it strixlive or strix-live?</text>
+<text x="72" y="552" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" text-anchor="start">“It&#x27;s strixlive, no hyphen.”</text>
+<text x="1128" y="552" fill="#7ee2b8" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" text-anchor="end">Right</text>
+<text x="48" y="648" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" text-anchor="start">Three of 12 reading conversations, December 24, 2026. Both flat-out wrong spellings are shown.</text>
+</svg>

@@ -124,6 +124,19 @@
     "Plastic Front": "games",
     "Fleet Orchestrator": "apps",
     "baton-agent_coding_harness": "ai-local-models",
-    "Stretchy Pants": "apps"
+    "Stretchy Pants": "apps",
+    "Hue Dunnit": "apps",
+    "Loose Ends": "apps",
+    "Bathypelagic": "games",
+    "Remind Me Coder": "apps",
+    "Remnant Video Studio": "apps",
+    "strixlive": "apps",
+    "TintChord": "apps",
+    "Conductor": "apps",
+    "AI Router": "ai-local-models",
+    "Product Diary": "web",
+    "TI-85 Calculator": "apps",
+    "MacbookPro": "homelab-hardware",
+    "Remnant Shrugged": "games"
   }
 }

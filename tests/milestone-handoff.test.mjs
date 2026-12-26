@@ -8,6 +8,24 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// A tiny stand-in for the site: build.mjs writes the same search.json fields the real build does.
+function writeListFixture(dir, day) {
+  fs.writeFileSync(path.join(dir, "categories.json"), JSON.stringify({ default: "apps",
+    categories: [{ slug: "apps", name: "Apps" }, { slug: "games", name: "Games" }], projects: { Known: "apps" } }, null, 2) + "\n");
+  fs.writeFileSync(path.join(dir, "tags.json"), JSON.stringify({ default: "apple-platforms",
+    tags: [{ slug: "apple-platforms", projects: ["Known"] }, { slug: "game-dev", projects: [] }] }, null, 2) + "\n");
+  fs.writeFileSync(path.join(dir, "build.mjs"), `import fs from "node:fs";
+const tags = JSON.parse(fs.readFileSync("tags.json")).tags;
+const of = (p, own = []) => [...own, ...tags.filter(t => t.projects.includes(p)).map(t => t.slug)];
+fs.mkdirSync("dist", { recursive: true });
+fs.writeFileSync("dist/search.json", JSON.stringify([
+  { p: "Known", c: "Apps", g: of("Known"), d: "${day}" },
+  { p: "Brand New", c: "Apps", g: of("Brand New"), d: "${day}" },
+  { p: "Own Category", c: "Games", g: of("Own Category", ["game-dev"]), d: "${day}" },
+  { p: "Another Day", c: "Apps", g: [], d: "2000-01-01" },
+]));\n`);
+}
+
 const collector = path.join(repo, "bin/collect-milestone-drafts.mjs");
 
 test("historical correction binds both receipts and discloses incomplete coverage", t => {
@@ -140,8 +158,14 @@ test("marked standalone dry run inventories drafts and never signs or deploys", 
   assert.equal(fs.existsSync(path.join(dir, "signed-unexpectedly")), false);
 });
 
-for (const skipDeploy of [false, true]) {
-  test(`publication path ${skipDeploy ? "honors DIARY_NO_DEPLOY" : "deploys once"}`, t => {
+for (const { name, skipDeploy = false, failures = 0, deploys = 1, ok = true, newProject = false } of [
+  { name: "deploys once" },
+  { name: "honors DIARY_NO_DEPLOY", skipDeploy: true, deploys: 0 },
+  { name: "retries an upload that fails once", failures: 1, deploys: 2 },
+  { name: "gives up after three failed uploads", failures: 9, deploys: 3, ok: false },
+  { name: "lists a new project before committing", newProject: true },
+]) {
+  test(`publication path ${name}`, t => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "diary-publish-fixture-"));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const dir = path.join(root, "repo");
@@ -158,14 +182,18 @@ for (const skipDeploy of [false, true]) {
     fs.writeFileSync(path.join(dir, "bin/survey-day.sh"), '#!/bin/bash\nmkdir -p logs/surveys\nprintf "example\\tcommits:1\\n" > logs/surveys/"$1".tsv\n');
     fs.writeFileSync(path.join(dir, "bin/validate-entries.mjs"), 'console.log("fixture validation passed");\n');
     fs.writeFileSync(path.join(dir, "bin/attest-day.sh"), '#!/bin/bash\nexit 0\n');
-    fs.writeFileSync(path.join(dir, "deploy.sh"), '#!/bin/bash\nprintf "deploy\\n" >> "$FIXTURE_DEPLOY_LOG"\n');
+    fs.writeFileSync(path.join(dir, "deploy.sh"), '#!/bin/bash\nprintf "deploy\\n" >> "$FIXTURE_DEPLOY_LOG"\n[ "$(wc -l < "$FIXTURE_DEPLOY_LOG")" -gt "$FIXTURE_DEPLOY_FAILURES" ]\n');
+    if (newProject) {
+      fs.copyFileSync(path.join(repo, "bin/list-new-projects.mjs"), path.join(dir, "bin/list-new-projects.mjs"));
+      writeListFixture(dir, "2099-01-01");
+    }
     fs.writeFileSync(path.join(home, "bin/ssh"), '#!/bin/bash\ncat >/dev/null\nprintf \'{"date":"2099-01-01","timezone":"America/Chicago","roots":[{"root":"/fixture/projects","projects":[],"errors":[]}]}\'\n');
     fs.chmodSync(path.join(home, "bin/ssh"), 0o755);
     const agent = path.join(root, "agent");
     fs.writeFileSync(agent, '#!/bin/bash\nmkdir -p posts/2099-01-01\nprintf "Example entry\\n" > posts/2099-01-01/index.md\n');
     fs.chmodSync(agent, 0o755);
     const git = path.join(home, "bin/git");
-    fs.writeFileSync(git, '#!/bin/bash\ncase "$1" in\n rev-parse) if [ "$2" = "--abbrev-ref" ]; then echo main; else exit 1; fi;;\n status) echo " M posts/2099-01-01/index.md";;\n config) echo fixture;;\nesac\nexit 0\n');
+    fs.writeFileSync(git, '#!/bin/bash\ncase "$1" in\n add) echo "$*" >> "$FIXTURE_GIT_LOG";;\n rev-parse) if [ "$2" = "--abbrev-ref" ]; then echo main; else exit 1; fi;;\n status) echo " M posts/2099-01-01/index.md";;\n config) echo fixture;;\nesac\nexit 0\n');
     fs.chmodSync(git, 0o755);
     const gh = path.join(home, "bin/gh");
     fs.writeFileSync(gh, '#!/bin/bash\ncase "$1 $2" in "pr list"|"pr view") echo 1;; esac\nexit 0\n');
@@ -175,15 +203,19 @@ for (const skipDeploy of [false, true]) {
     fs.chmodSync(npm, 0o755);
     const log = path.join(root, "deploy.log");
     const env = { ...process.env, HOME: home, DIARY_SKIP_STORY: "1", DIARY_PROJECTS_DIR: projects,
-      DIARY_CLAUDE_BIN: agent, TEST_TOKEN: "fixture", DIARY_ENV_FILE: path.join(root, "absent"), FIXTURE_DEPLOY_LOG: log };
+      DIARY_CLAUDE_BIN: agent, TEST_TOKEN: "fixture", DIARY_ENV_FILE: path.join(root, "absent"), FIXTURE_DEPLOY_LOG: log,
+      FIXTURE_DEPLOY_FAILURES: String(failures), DIARY_DEPLOY_RETRY_DELAY: "0", FIXTURE_GIT_LOG: path.join(root, "git.log") };
     delete env.DIARY_DRY_RUN;
     if (skipDeploy) env.DIARY_NO_DEPLOY = "1"; else delete env.DIARY_NO_DEPLOY;
     const result = spawnSync("bash", [path.join(dir, "bin/nightly-diary.sh"), "2099-01-01"], {
       cwd: dir, encoding: "utf8", timeout: 30000, env
     });
-    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.equal(result.status === 0, ok, result.stdout + result.stderr);
     const lines = fs.existsSync(log) ? fs.readFileSync(log, "utf8").trim().split("\n") : [];
-    assert.deepEqual(lines, skipDeploy ? [] : ["deploy"]);
+    assert.deepEqual(lines, Array(deploys).fill("deploy"));
+    const added = fs.readFileSync(path.join(root, "git.log"), "utf8");
+    assert.equal(/categories\.json tags\.json/.test(added), newProject);
+    if (newProject) assert.match(result.stdout, /Brand New: category apps, topic apple-platforms/);
   });
 }
 
@@ -315,3 +347,41 @@ test("inventory discovers named Markdown drafts and attaches manifest metadata",
   assert.equal(receipt.candidates[0].commit, "abc1234");
   assert.match(receipt.candidates[0].manifest_path, /manifest\.json$/);
 });
+
+test("new projects are listed under a category and topic, and only once", t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diary-list-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "bin"));
+  fs.copyFileSync(path.join(repo, "bin/list-new-projects.mjs"), path.join(dir, "bin/list-new-projects.mjs"));
+  writeListFixture(dir, "2099-01-01");
+  const run = () => spawnSync(process.execPath, [path.join(dir, "bin/list-new-projects.mjs"), "2099-01-01"], { encoding: "utf8" });
+  const first = run();
+  assert.equal(first.status, 0, first.stderr);
+  assert.deepEqual(first.stdout.trim().split("\n"),
+    ["Brand New: category apps, topic apple-platforms", "Own Category: category games"]);
+  const read = file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+  assert.deepEqual(read("categories.json").projects, { Known: "apps", "Brand New": "apps", "Own Category": "games" });
+  assert.deepEqual(read("tags.json").tags[0].projects, ["Known", "Brand New"]);
+  const second = run();
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(second.stdout, "");
+});
+
+for (const { name, mine, warns } of [{ name: "plenty of room", mine: 600, warns: false }, { name: "nearly full", mine: 1900, warns: true }]) {
+  test(`watchdog pre-flight with ${name} for new programs`, t => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "diary-watchdog-"));
+    t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+    fs.mkdirSync(path.join(home, "bin"));
+    const stub = (file, body) => fs.writeFileSync(path.join(home, "bin", file), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
+    stub("ps", `case "$*" in *comm=*) printf '/x/leaky\\n/x/leaky\\n/x/other\\n';; *-U*) seq 1 ${mine};; *) seq 1 ${mine + 300};; esac`);
+    stub("sysctl", 'case "$2" in kern.maxprocperuid) echo 2666;; *) echo 4000;; esac');
+    stub("launchctl", "echo 'job state = exited'");
+    stub("curl", "exit 0");
+    stub("notify.sh", `printf '%s\\n' "$@" >> "${home}/sent"`);
+    const result = spawnSync("bash", [path.join(repo, "bin/diary-watchdog.sh"), "canary"], { encoding: "utf8", timeout: 60000,
+      env: { ...process.env, HOME: home, WATCHDOG_NO_HEAL: "1", WATCHDOG_DATE: "2099-01-01", DIARY_REPO_DIR: home } });
+    assert.match(result.stdout, new RegExp(`programs running: ${mine} of `));
+    const sent = fs.existsSync(path.join(home, "sent")) ? fs.readFileSync(path.join(home, "sent"), "utf8") : "";
+    assert.equal(/limit for running programs.*leaky \(2\)/.test(sent), warns, result.stdout + sent);
+  });
+}

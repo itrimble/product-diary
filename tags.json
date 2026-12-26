@@ -1,5 +1,6 @@
 {
   "maxTagsPerEntry": 4,
+  "default": "apple-platforms",
   "tags": [
     {
       "slug": "strix-halo",
@@ -150,7 +151,12 @@
         "Lectern",
         "Night Chorus",
         "filelabel",
-        "Stretchy Pants"
+        "Stretchy Pants",
+        "Hue Dunnit",
+        "Loose Ends",
+        "Remnant Video Studio",
+        "Conductor",
+        "MacbookPro"
       ],
       "patterns": [
         "\\bswiftui\\b",
