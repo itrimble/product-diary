@@ -33,6 +33,11 @@ test('automatic runs respect the kill switch for both pending and approved items
   }
   const manual = await runQueue({ ...queue, scribePublish: '0', dryRun: true, skipUrlCheck: true });
   assert.equal(manual.ran && manual.ok, true);
+  // Without --auto an approved item could still go out; the publisher itself must refuse before touching the network.
+  const live = await runQueue({ ...queue, scribePublish: '0', skipUrlCheck: true, fetchFn: () => assert.fail('must not reach X') });
+  assert.equal(live.ok, false);
+  assert.match(live.result.error, /DIARY_SCRIBE_PUBLISH=0/);
+  assert.equal(existsSync(queue.ledgerPath), false);
 });
 
 test('payoff must be readable and appear in one post, including for non-English text', async () => {
@@ -95,4 +100,16 @@ test('a scribe targets its own queued draft without selecting older backlog', as
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /--id requires/);
   assert.equal(listQueue(queue).find(i => i.id === old.id).status, 'pending');
+});
+
+test('a thread queued by a drafter that read private messages waits for approval in every later run', async t => {
+  const dir = tempDir(t);
+  const queue = { queueDir: path.join(dir, 'queue'), ledgerPath: path.join(dir, 'ledger.json') };
+  const auto = { ...queue, auto: true, envAuto: '1', scribePublish: '1', dryRun: true, skipUrlCheck: true };
+  await addToQueue([buildXDraftSpec(base)], { ...queue, skipUrlCheck: true, scribePublish: '0' });
+  assert.equal((await runQueue(auto)).ran, false);
+  await addToQueue([buildXDraftSpec(base)], { ...queue, skipUrlCheck: true, scribePublish: '1' });
+  assert.equal((await runQueue(auto)).ran, false, 'queueing it again must not clear the mark');
+  setQueueItemStatus(listQueue(queue)[0], 'approved');
+  assert.equal((await runQueue(auto)).ran, true);
 });

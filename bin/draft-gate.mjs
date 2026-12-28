@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { wordsFor } from "./ian-words.mjs";
 import { marked } from "marked";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -242,10 +243,10 @@ const SCHEMA = JSON.stringify({ type: "object", required: ["problems", "pictures
     file: { type: "string" }, shows: { type: "string" }, private: { type: "array", items: { type: "string" } } } } } } });
 
 // No shell, no network, no connectors, and none of this Mac's own instructions or hooks.
-function askClaude(prompt, { cwd, project, repo = REPO, tools, model, schema, minutes = 15 }) {
+function askClaude(prompt, { cwd, project, words, repo = REPO, tools, model, schema, minutes = 15 }) {
   const args = ["-p", prompt, "--model", model, "--output-format", "json", "--setting-sources", "", "--strict-mcp-config",
     "--no-session-persistence", "--tools", tools, ...(tools.includes("Edit") ? ["--allowedTools", "Edit(./post.md)"] : []),  // reading is allowed in these folders only
-    "--disallowedTools", "Read(**/.env*)", "Read(**/auth.json)", "Read(**/*.pem)", "--add-dir", project, path.dirname(CATALOG), REPO, repo];
+    "--disallowedTools", "Read(**/.env*)", "Read(**/auth.json)", "Read(**/*.pem)", "--add-dir", project, path.dirname(CATALOG), REPO, repo, ...(words ? [words.dir] : [])];
   if (schema) args.push("--json-schema", schema);
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.DIARY_CLAUDE_BIN || "claude", args, { cwd, env: childEnv(), stdio: ["ignore", "pipe", "pipe"], detached: true });
@@ -267,11 +268,13 @@ function askClaude(prompt, { cwd, project, repo = REPO, tools, model, schema, mi
 const fill = (text, values) => text.replace(/\{\{([A-Z]+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`no value for ${key}`); return values[key]; });
 const today = () => new Date().toLocaleDateString("en-CA");
 
+const said = (words) => words ? `\`${words.file}\`` : "(no record for this day)";
+
 async function review(dir, context, shown) {
   const [head, pictures, words] = fs.readFileSync(path.join(BIN, "review-prompt.md"), "utf8").split(/<<(?:PICTURES|WORDS)>>\n/);
-  const values = { TODAY: today(), DATE: context.date, PROJECT: context.project, CATALOG, LIVE: context.livePosts || "(none)", PICTURES: shown.map((f) => `- ${f}`).join("\n") };
+  const values = { TODAY: today(), DATE: context.date, PROJECT: context.project, CATALOG, SAID: said(context.words), LIVE: context.livePosts || "(none)", PICTURES: shown.map((f) => `- ${f}`).join("\n") };
   const ask = async (focus) => {
-    const reply = await askClaude(fill(head, { ...values, FOCUS: fill(focus, values) }), { cwd: dir, project: context.project, repo: context.repo, tools: "Read,Glob,Grep", model: context.model, schema: SCHEMA });
+    const reply = await askClaude(fill(head, { ...values, FOCUS: fill(focus, values) }), { cwd: dir, project: context.project, words: context.words, repo: context.repo, tools: "Read,Glob,Grep", model: context.model, schema: SCHEMA });
     const answer = reply.structured_output;
     if (!answer || !Array.isArray(answer.problems) || !Array.isArray(answer.pictures)) throw new Unavailable("the reviewer's answer was incomplete");
     return answer;
@@ -318,7 +321,8 @@ export async function judge(draftDir, { workRoot, repo = REPO, repairs = 2, mode
   const dir = snapshot(draftDir, fs.mkdtempSync(path.join(workRoot, "review-")));
   const original = fs.readFileSync(path.join(dir, "post.md"), "utf8");
   const { meta } = frontmatter(original);
-  const context = { date, project, repo, model, livePosts: livePostsFor(repo, meta, project, skipTitle) };
+  const words = await wordsFor(project, date, { warn: (m) => log(`skipped ${m}`) }).catch((e) => { log(`no record of what Ian typed: ${e.message}`); return null; });
+  const context = { date, project, words, repo, model, livePosts: livePostsFor(repo, meta, project, skipTitle) };
   const rules = { live: livePictures(repo), siblings: siblingPictures(draftDir), date };
   for (let round = 0; ; round += 1) {
     let problems = fixedRules(dir, rules);
@@ -338,9 +342,9 @@ export async function judge(draftDir, { workRoot, repo = REPO, repairs = 2, mode
     if (!blocking.length) return { verdict: "pass", ...result };
     if (round >= repairs || blocking.some((p) => p.unfixable)) return { verdict: "hold", ...result };
     const before = contentHash(dir);
-    const values = { TODAY: today(), DATE: date, PROJECT: project, CONTRACT: path.join(REPO, "bin/ENTRY-CONTRACT.md"), STYLE: path.join(REPO, "STYLE-GUIDE.md"),
+    const values = { TODAY: today(), DATE: date, PROJECT: project, SAID: said(words), CONTRACT: path.join(REPO, "bin/ENTRY-CONTRACT.md"), STYLE: path.join(REPO, "STYLE-GUIDE.md"),
       PROBLEMS: blocking.map((p, i) => `${i + 1}. [${p.kind}] ${p.quote}\n   Why: ${p.why}\n   Fix: ${p.fix}`).join("\n") };
-    await askClaude(fill(fs.readFileSync(path.join(BIN, "repair-prompt.md"), "utf8"), values), { cwd: dir, project, tools: "Read,Glob,Grep,Edit", model });
+    await askClaude(fill(fs.readFileSync(path.join(BIN, "repair-prompt.md"), "utf8"), values), { cwd: dir, project, words, tools: "Read,Glob,Grep,Edit", model });
     if (contentHash(dir) === before) return { verdict: "hold", ...result };
   }
 }

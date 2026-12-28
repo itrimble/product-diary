@@ -10,6 +10,7 @@ const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "gate-")));
 test.after(() => fs.rmSync(base, { recursive: true, force: true }));
 const exe = (name, text) => { const f = path.join(base, name); fs.writeFileSync(f, text, { mode: 0o755 }); return f; };
 process.env.DIARY_BLOG_CHECKER = exe("checker.sh", `#!/bin/bash\nif [ -n "$GATE_LOCK" ] && [ ! -e "$GATE_LOCK" ]; then touch "$GATE_LOCK"; echo "error: cannot lock ref 'refs/remotes/origin/main'" >&2; exit 1; fi\ngrep -q BROKEN "$1" && { echo "FAIL no images"; exit 1; }\necho "PASS: ok"\n`);
+process.env.DIARY_WORDS_HOME = path.join(base, "no-logs");
 process.env.DIARY_CLAUDE_BIN = exe("claude.mjs", `#!/usr/bin/env node
 import fs from "node:fs";
 const a = process.argv, prompt = a[a.indexOf("-p") + 1];
