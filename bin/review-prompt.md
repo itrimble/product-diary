@@ -36,6 +36,9 @@ For each one fill in a `pictures` row: what it really shows, and every private t
 <<WORDS>>
 Your job is the words. Read `post.md` in full, then check it against the project's own files: README, changelog, git
 history files, test output, data and notes. Block when:
+- it repeats something private from the record of what Ian typed: people, money, accounts, health, customers, machines' names
+  or unannounced plans. Also block a mention of that record, or a long quote from it. A question or complaint there shows
+  what Ian thought, not that the thing happened. Your answer is sent as an alert, so never copy the record's text into it.
 - a number, date, result, feature or quote is contradicted by the project's files, or is a strong claim ("fastest",
   "fixed", "shipped", "works on") that nothing in the project or the Sources supports. Say which file you compared.
 - it is out of date as of today: "today", "tomorrow", "next I will" or "still broken" for something that has since
@@ -47,8 +50,8 @@ history files, test output, data and notes. Block when:
 {{LIVE}}
 - the first paragraph would lose someone who does not write software, or the post reads as a list of changes rather
   than a story: no reason to care, no order, headings that say nothing.
-- it puts words or work in Ian's mouth. For each "I", "my" and "me", ask what in the project's files shows that Ian did it,
-  said it, decided it or owns it. Block an action the files show an AI did, and any feeling, joke about himself, motive or
+- it puts words or work in Ian's mouth. For each "I", "my" and "me", ask what in the project's files, or in the private
+  record of what Ian typed that day at {{SAID}}, shows that Ian did it, said it, decided it or owns it. Block an action the files show an AI did, and any feeling, joke about himself, motive or
   admission of fault with no record behind it. The fix is to name who did it, state the fact without a person, or cut it.
 - it reads like a machine wrote it: several stamped "not verified" lines, slogans as endings, a dry
   one-liner closing most sections, tools described as people, the same sentence shape over and over. One clumsy sentence is `minor`.
