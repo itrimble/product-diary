@@ -20,8 +20,8 @@ decided it or owns it. A commit under his name is not evidence of who did the wo
 - **Nobody recorded who did it:** write it without a person. *"The count came to 55 of 67."*
 - **Feelings, motives, jokes about himself and admissions of fault** need Ian's own words. No words, no feeling. Never have him
   take blame, claim credit or be "embarrassed" to make a paragraph land.
-- **On Ian's Mac, his own words are the evidence.** `bin/ian-words.mjs` collects what he typed about the project that day, from
-  each coding tool. Use what he asked for, noticed or complained about. Quote a few words at most, only about the product, and
+- **On Ian's Mac, his own words are the evidence.** `bin/ian-words.mjs` collects what he typed in the project's folder that day,
+  from each coding tool. It's sorted by folder, not by subject, so use only the lines that are clearly about this project. Use what he asked for, noticed or complained about. Quote a few words at most, only about the product, and
   never mention the record. Text he accepted from an AI's suggestion shows a decision, not his wording.
 - **Don't invent a scene** ("I went back to the logs", "from my chair") to carry a fact.
 

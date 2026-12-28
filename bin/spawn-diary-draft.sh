@@ -186,7 +186,7 @@ if [ -z "$CHOSEN_BACKEND" ]; then
   fi
 fi
 
-# What Ian typed about this project that day. Private, so only the Claude drafter gets it; it is never copied into the
+# What Ian typed in this project's folder that day. Private, so only the Claude drafter gets it; it is never copied into the
 # prompt, the log or the draft folder. A drafter that has read it may not post to X: the blog post gets a second reader
 # before it goes out, the thread does not. Its thread waits in the queue for Ian.
 WORDS_FILE=""

@@ -53,6 +53,8 @@ history files, test output, data and notes. Block when:
 - it puts words or work in Ian's mouth. For each "I", "my" and "me", ask what in the project's files, or in the private
   record of what Ian typed that day at {{SAID}}, shows that Ian did it, said it, decided it or owns it. Block an action the files show an AI did, and any feeling, joke about himself, motive or
   admission of fault with no record behind it. The fix is to name who did it, state the fact without a person, or cut it.
+  That record is sorted by folder, not by subject: a line in it that is about another project supports nothing here, and a
+  post that repeats one is always blocked, because the other project may be private.
 - it reads like a machine wrote it: several stamped "not verified" lines, slogans as endings, a dry
   one-liner closing most sections, tools described as people, the same sentence shape over and over. One clumsy sentence is `minor`.
 Leave `pictures` empty.
