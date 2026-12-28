@@ -101,3 +101,15 @@ test('a scribe targets its own queued draft without selecting older backlog', as
   assert.match(missing.stderr, /--id requires/);
   assert.equal(listQueue(queue).find(i => i.id === old.id).status, 'pending');
 });
+
+test('a thread queued by a drafter that read private messages waits for approval in every later run', async t => {
+  const dir = tempDir(t);
+  const queue = { queueDir: path.join(dir, 'queue'), ledgerPath: path.join(dir, 'ledger.json') };
+  const auto = { ...queue, auto: true, envAuto: '1', scribePublish: '1', dryRun: true, skipUrlCheck: true };
+  await addToQueue([buildXDraftSpec(base)], { ...queue, skipUrlCheck: true, scribePublish: '0' });
+  assert.equal((await runQueue(auto)).ran, false);
+  await addToQueue([buildXDraftSpec(base)], { ...queue, skipUrlCheck: true, scribePublish: '1' });
+  assert.equal((await runQueue(auto)).ran, false, 'queueing it again must not clear the mark');
+  setQueueItemStatus(listQueue(queue)[0], 'approved');
+  assert.equal((await runQueue(auto)).ran, true);
+});

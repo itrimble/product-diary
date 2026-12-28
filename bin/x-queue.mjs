@@ -43,9 +43,13 @@ export async function addToQueue(drafts, options = {}) {
     const id = safeId(draft.id, check.hash);
     const filePath = path.join(queueDir, `${id}.json`);
     const now = new Date().toISOString();
+    // Queued by a drafter that had read Ian's private messages: only Ian's approval may release it, in any later session.
+    const needsIan = (options.scribePublish ?? process.env.DIARY_SCRIBE_PUBLISH) === '0'
+      || listQueue({ queueDir }).some((item) => item.id === id && item.needsIan);
     const record = {
       id,
       status: 'pending',
+      ...(needsIan ? { needsIan: true } : {}),
       hash: check.hash,
       baseDir: path.resolve(options.baseDir || process.cwd()),
       createdAt: now,
@@ -109,7 +113,7 @@ export async function runQueue(options = {}) {
   const allowAutoPending = Boolean(options.auto && envAuto);
 
   const eligible = items.find(
-    (item) => item.status === 'approved' || (allowAutoPending && item.status === 'pending'),
+    (item) => item.status === 'approved' || (allowAutoPending && item.status === 'pending' && !item.needsIan),
   );
   if (!eligible) {
     const pendingCount = items.filter((i) => i.status === 'pending').length;
