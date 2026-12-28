@@ -33,6 +33,11 @@ test('automatic runs respect the kill switch for both pending and approved items
   }
   const manual = await runQueue({ ...queue, scribePublish: '0', dryRun: true, skipUrlCheck: true });
   assert.equal(manual.ran && manual.ok, true);
+  // Without --auto an approved item could still go out; the publisher itself must refuse before touching the network.
+  const live = await runQueue({ ...queue, scribePublish: '0', skipUrlCheck: true, fetchFn: () => assert.fail('must not reach X') });
+  assert.equal(live.ok, false);
+  assert.match(live.result.error, /DIARY_SCRIBE_PUBLISH=0/);
+  assert.equal(existsSync(queue.ledgerPath), false);
 });
 
 test('payoff must be readable and appear in one post, including for non-English text', async () => {

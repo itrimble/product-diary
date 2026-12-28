@@ -1176,6 +1176,10 @@ function publishViaBird(draft, linkReplyText, baseDir) {
  * Validate and publish (or dry-run) an X draft using X API v2 OAuth 1.0a with bird fallback.
  */
 export async function publishDraft(draft, options = {}) {
+  // The one door every live post goes through. A drafter that has read Ian's private messages runs with this set to 0.
+  if (!options.dryRun && (options.scribePublish ?? process.env.DIARY_SCRIBE_PUBLISH) === '0') {
+    return { ok: false, dryRun: false, error: 'Posting to X is disabled by DIARY_SCRIBE_PUBLISH=0' };
+  }
   const baseDir = options.baseDir || process.cwd();
   const ledgerPath = options.ledgerPath || DEFAULT_LEDGER_PATH;
   const validation = await validateXDraft(draft, { ...options, baseDir, ledgerPath });

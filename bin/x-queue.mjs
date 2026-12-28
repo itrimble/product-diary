@@ -125,6 +125,7 @@ export async function runQueue(options = {}) {
 
   const res = await publishDraft(eligible.draft, {
     dryRun: Boolean(options.dryRun),
+    scribePublish: options.scribePublish,
     skipUrlCheck: Boolean(options.skipUrlCheck),
     allowDuplicate: Boolean(options.allowDuplicate),
     transport: options.transport || 'auto',
