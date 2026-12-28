@@ -245,11 +245,12 @@ day folder. Spend the time on the project entries and their pictures.
 Do not build, commit, push, or deploy — the runner script does all of that after
 you exit. Just leave the markdown and any images on disk, then stop.
 
-Write as Ian, in the first person, the way MacStories or Thurrott.com would
-cover a week of his own apps: candid and hands-on, with natural contractions
-(`didn't`, `won't`, `don't`), varied sentence rhythm, a plain opinion, and an
-occasional dry aside. Tell what changed for the person using it, what went
-wrong, and how it was found. Past tense. No marketing, no banned AI words, no
+Read "Who Is Talking" in `STYLE-GUIDE.md` before writing. Use "I" only for what
+the sources show Ian did, said, decided or owns. Name the AI that did the work, or
+state the fact without a person. Never invent his feelings, opinions, jokes or
+admissions of fault. Use natural contractions (`didn't`, `won't`, `don't`) and
+varied sentence rhythm. Tell what changed for the person using it. If little
+changed, write little. Past tense. No marketing, no banned AI words, no
 `## What I would tell you` aphorism closers, and no stamped `"Not verified:"`
 checklists at the end — weave what wasn't tested into the story where it belongs.
 Do not name private/do-not-promote project folders (`leaving_kentucky`,

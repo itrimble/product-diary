@@ -323,3 +323,18 @@ test('policy documents and the code that enforces them cannot drift apart', () =
     assert.match(fs.readFileSync(checker, 'utf8'), /html_imgs/, 'blog-check.sh must count HTML images');
   }
 });
+
+test('every writing prompt keeps the narrator honest', () => {
+  const read = (f) => fs.readFileSync(path.join(repo, f), 'utf8');
+  const style = read('STYLE-GUIDE.md');
+  assert.match(style, /^## 1\. Who Is Talking/m);
+  assert.match(style, /"I" means Ian, and only what Ian did/);
+  assert.match(style, /need Ian's own words/);
+  for (const f of ['bin/diary-prompt.md', 'bin/story-prompt.md', 'bin/spawn-diary-draft.sh', 'bin/ENTRY-CONTRACT.md']) {
+    assert.match(read(f), /Who Is Talking/, `${f} must point at the narrator rule`);
+    assert.match(read(f), /Never invent his\s+(actions, )?feelings/, `${f} must forbid invented feelings`);
+  }
+  assert.match(read('bin/review-prompt.md'), /puts words or work in Ian's mouth/, 'the last reader must block a fake narrator');
+  assert.match(read('bin/repair-prompt.md'), /Never swap in a different feeling/);
+  assert.doesNotMatch(read('bin/story-prompt.md'), /End with a real closing section/, 'the closing-section template must not come back');
+});

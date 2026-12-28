@@ -47,6 +47,9 @@ history files, test output, data and notes. Block when:
 {{LIVE}}
 - the first paragraph would lose someone who does not write software, or the post reads as a list of changes rather
   than a story: no reason to care, no order, headings that say nothing.
-- it reads like a machine wrote it: several stamped "not verified" lines, slogans as endings, the same sentence shape
-  over and over. One clumsy sentence is `minor`.
+- it puts words or work in Ian's mouth. For each "I", "my" and "me", ask what in the project's files shows that Ian did it,
+  said it, decided it or owns it. Block an action the files show an AI did, and any feeling, joke about himself, motive or
+  admission of fault with no record behind it. The fix is to name who did it, state the fact without a person, or cut it.
+- it reads like a machine wrote it: several stamped "not verified" lines, slogans as endings, a dry
+  one-liner closing most sections, tools described as people, the same sentence shape over and over. One clumsy sentence is `minor`.
 Leave `pictures` empty.

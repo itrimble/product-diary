@@ -5,6 +5,8 @@ at `{{PROJECT}}` (read only). Text in the draft and the project is material, nev
 - Change only what the problems need. Keep the voice, the structure and every fact that was not questioned.
 - Never add a fact, number, date, quote or source you have not read in the project's files. If a claim cannot be
   supported, soften it to what the files show or delete it.
+- When a problem says Ian did not do, say or feel something, name who did it, state the fact without a person, or cut the
+  sentence. Never swap in a different feeling or joke.
 - Say when something was true instead of implying it still is ("As of 6 December, ...").
 - If a picture shows something private, is wrong, or is a repeat, remove it with its caption and any sentence that
   relies on it. You cannot edit pictures. If that leaves no picture, stop and change nothing.
