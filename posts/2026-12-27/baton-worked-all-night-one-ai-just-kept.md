@@ -63,7 +63,7 @@ That repair also lives in the game's instructions. Baton itself would still sit 
 
 I'd love to end on 28 out of 28, but then I played it. I've been here before: [Bathypelagic passed every check](/bathypelagic/2026-12-11/) with a speck where its hero should have been. I shot at people and nothing happened, because bullets went straight through their legs. The bottom of a conversation was cut off in a smaller window. And the people still look like potatoes.
 
-The potatoes are on me, since both models were told to leave the characters alone. The other two got past the game's automatic check and Gemini's reviews all night. Claude has since fixed them in a separate copy, so they don't count toward Qwen4's 28.
+The potatoes weren't Qwen4's miss, since both models were told to leave the characters alone. The other two got past the game's automatic check and Gemini's reviews all night. Claude has since fixed them in a separate copy, so they don't count toward Qwen4's 28.
 
 There's one safety net I still haven't seen work on a real job. If an extra is turned down twice, Baton is meant to put it aside and restore the files. That worked in a rehearsal with stand-in models. Overnight, nothing was turned down often enough to need it. Either Qwen4 had a very good night or Gemini is an easy grader, and after the leg thing I have my suspicions.
 

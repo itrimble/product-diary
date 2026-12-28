@@ -54,7 +54,7 @@ The repair lives in the game's instructions, not in Baton, which would sit and w
 
 ## Approved overnight, broken by noon
 
-I'd love to report 28 for 28, but I played the game, and playing is a different kind of test. Bullets went straight through people's legs. The bottom of a conversation was cut off in a smaller window. The characters still look like potatoes, though that one's on me, since both models were told to leave them alone. The first two slipped past the game's automatic check and Gemini's reviews all night. Claude has since fixed them in a separate copy, so they don't count toward Qwen4's 28.
+I'd love to report 28 for 28, but I played the game, and playing is a different kind of test. Bullets went straight through people's legs. The bottom of a conversation was cut off in a smaller window. The characters still look like potatoes, though that one wasn't Qwen4's miss, since both models were told to leave them alone. The first two slipped past the game's automatic check and Gemini's reviews all night. Claude has since fixed them in a separate copy, so they don't count toward Qwen4's 28.
 
 This has happened before. [Bathypelagic passed every check on 11 December](/bathypelagic/2026-12-11/) with a speck where its hero should have been. Overnight autonomy multiplies that risk: more hours, more saves, nobody watching. The safety net I'd want behind all of it is the one I still haven't seen fire on a real job. If an extra is turned down twice, Baton is meant to set it aside and restore the files; that worked in a rehearsal with stand-in models, but overnight nothing was rejected twice. Either Qwen4 had a genuinely good night or Gemini is an easy grader, and after the leg thing I have my suspicions.
 
