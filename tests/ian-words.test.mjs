@@ -51,6 +51,15 @@ test("collects only what Ian typed, about this project, on this day, from every 
   assert.deepEqual(rows.filter((r) => r.accepted).map((r) => r.text), ["yes, ship the red kite"]);
 });
 
+test("the record says it is sorted by folder, and every reader of it is told to skip other subjects", async () => {
+  const record = render(await collect(kite, DAY), "kite", DAY);
+  assert.match(record, /^# What Ian typed in the kite folder on 2026-12-02\n/);
+  assert.match(record, /by the folder he was working in, not by subject\. Use only the lines that are clearly about kite;/);
+  for (const file of ["STYLE-GUIDE.md", "bin/review-prompt.md", "bin/repair-prompt.md"]) {
+    assert.match(fs.readFileSync(path.join(repo, file), "utf8").replace(/\s+/g, " "), /sorted by folder, not by subject/, file);
+  }
+});
+
 test("a project that must stay private gives nothing", async () => {
   assert.deepEqual(await collect(secret, DAY), []);
   assert.equal(await wordsFor(secret, DAY), null);
