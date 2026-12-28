@@ -10,7 +10,7 @@ Curious people who do not write software (the first paragraph is written for the
 Editorial, in the family of a tech news site: Thurrott.com's structure (category bar, a lead story, a dense list of latest stories, a sidebar) with a calmer, more modern surface. The reader is here to read, so structure serves comprehension first.
 
 ## Voice
-Candid, hands-on, specific. First person for the long reads. Notes-to-self for the nightly entries. No marketing language; every claim has a number or a link.
+Candid, hands-on, specific. "I" only for what Ian did, said, decided or owns; the AI that did the work is named. Notes-to-self for the nightly entries. No marketing language; every claim has a number or a link.
 
 ## Anti-references
 Marketing landing pages, card grids of identical icon-heading-text blocks, stock hero images, autoplay anything, tracking, popups, third-party requests.

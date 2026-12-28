@@ -5,7 +5,7 @@ Public build log for Remnant Security at `https://blog.remnantsecurity.com`, bui
 
 ## Key Documents
 - `PRODUCT.md` — Audience, editorial register, and non-goals.
-- `STYLE-GUIDE.md` — Canonical MacStories / Thurrott.com craft standards and anti-AI voice checklist.
+- `STYLE-GUIDE.md` — Who "I" is in a post, craft standards and the anti-AI checklist.
 - `bin/ENTRY-CONTRACT.md` — Normative schema, SEO constraints, and media rules enforced by `bin/validate-entries.mjs`.
 - `README.md` — Nightly Mac mini runner (`~/diary/product-diary`), attestation, and deployment details.
 
