@@ -58,7 +58,8 @@ false". Say "the app forgot your progress when you quit", not "no persistence
 layer". If a technical thing has to be named, say what it does instead.
 
 Paragraphs after the first may be as technical as the work deserves. That is
-where files, commands, numbers and causes belong. A reader who stops after the
+where files, commands, causes and the few numbers that matter belong ("Leave most of it out" in
+`STYLE-GUIDE.md`). A reader who stops after the
 first paragraph should still have learned something true and complete.
 
 - **80-450 words.** Below 80 it is a changelog line, not an entry; above 450 it

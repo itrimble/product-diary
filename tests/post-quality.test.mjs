@@ -324,6 +324,20 @@ test('policy documents and the code that enforces them cannot drift apart', () =
   }
 });
 
+test('every writing prompt says to keep only the numbers that matter, without hiding any', () => {
+  const read = (f) => fs.readFileSync(path.join(repo, f), 'utf8').replace(/\s+/g, ' ');
+  const style = read('STYLE-GUIDE.md');
+  assert.match(style, /Keep the number that changes what the reader thinks and drop the rest/);
+  assert.match(style, /Never hide or round away a figure the story depends on/);
+  for (const f of ['bin/diary-prompt.md', 'bin/story-prompt.md', 'bin/spawn-diary-draft.sh']) {
+    assert.match(read(f), /Keep a number only if it changes what the reader thinks/, `${f} must ask for fewer numbers`);
+    assert.match(read(f), /never hide (one|a figure) the story depends on/i, `${f} must protect the numbers that matter`);
+  }
+  assert.match(read('bin/ENTRY-CONTRACT.md'), /the few numbers that matter/);
+  assert.match(read('bin/review-prompt.md'), /never ask to drop a result the story depends on/);
+  assert.doesNotMatch(read('bin/diary-prompt.md'), /Put the numbers in running text/, 'the old advice to fill the text with numbers must not come back');
+});
+
 test('every writing prompt keeps the narrator honest', () => {
   const read = (f) => fs.readFileSync(path.join(repo, f), 'utf8');
   const style = read('STYLE-GUIDE.md');

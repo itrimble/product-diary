@@ -136,7 +136,7 @@ entry is for them: what changed from the point of view of someone using the
 thing, and why it matters. No code, no filenames, no camelCase, no acronyms.
 
 Then go as deep as the work deserves. The rest of the entry is where the file
-names, causes and numbers belong, and it should not be watered down.
+names, causes and the few numbers that matter belong, and it should not be watered down.
 
 The test: if someone read only the first paragraph, would they have learned
 something true and complete? The validator enforces this on the first paragraph
@@ -259,7 +259,8 @@ ask yourself what still sounds AI-written in each entry and rewrite those lines 
 
 - Lead with the human consequence, not the commit. Do not quote commit hashes or
   list file paths; name a file only when it is the cause of something the reader
-  should know. Put the numbers in running text (a count, a time, a version).
+  should know. Keep a number only if it changes what the reader thinks, and
+  drop the rest ("Leave most of it out" in `STYLE-GUIDE.md`). Never hide one the story depends on.
 - Say what you did not verify and what failed naturally in context (a build you
   did not run, a screen you have not tested on real hardware). That honesty is
   the point of the diary.
