@@ -334,6 +334,7 @@ test('every writing prompt keeps the narrator honest', () => {
     assert.match(read(f), /Who Is Talking/, `${f} must point at the narrator rule`);
     assert.match(read(f), /Never invent his\s+(actions, )?feelings/, `${f} must forbid invented feelings`);
   }
+  assert.match(read('bin/sync-editor-rules.py'), /Who Is Talking[\s\S]*never invent his feelings/, 'every coding tool gets the same rule');
   assert.match(read('bin/review-prompt.md'), /puts words or work in Ian's mouth/, 'the last reader must block a fake narrator');
   assert.match(read('bin/repair-prompt.md'), /Never swap in a different feeling/);
   assert.doesNotMatch(read('bin/story-prompt.md'), /End with a real closing section/, 'the closing-section template must not come back');
