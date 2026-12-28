@@ -57,4 +57,6 @@ history files, test output, data and notes. Block when:
   post that repeats one is always blocked, because the other project may be private.
 - it reads like a machine wrote it: several stamped "not verified" lines, slogans as endings, a dry
   one-liner closing most sections, tools described as people, the same sentence shape over and over. One clumsy sentence is `minor`.
+  So is a paragraph crowded with counts, times and versions that change nothing for the reader: name the ones to drop, but
+  never ask to drop a result the story depends on or one that makes the work look worse.
 Leave `pictures` empty.

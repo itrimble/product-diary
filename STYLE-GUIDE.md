@@ -33,6 +33,12 @@ honest ending is "the work was hard" or "a check caught it", write a short entry
 **Leave most of it out.** Fifteen MacStories articles measured the same day used about 11 numbers per thousand words; December's long
 posts used about 52. Keep the number that changes what the reader thinks and drop the rest. One caveat, where it matters, beats six.
 
+- Name a version or build once, then call it something plain: *"the morning build"*, not *"the 10:03 build"* six times.
+- Clock times, version numbers and capture dates go in captions, or nowhere, unless the time is the story.
+- A comparison with several figures goes in a table or a chart, not in a sentence.
+- About 11 per thousand words is a guide, not a quota. A benchmark needs its results. Never hide or round away a figure the
+  story depends on, and never drop the one that makes the work look worse.
+
 **Vary the shape.** These were fixes once and are now the template. Don't reach for any of them by default:
 
 - the plot where a tool said everything was fine, something caught it, and the lesson is to check your instruments
@@ -95,7 +101,7 @@ Don't obscure ordinary tools behind generic circumlocutions to dodge technical j
    - Tell someone who doesn't write software what changed, why someone using the thing would care, and what's still rough.
    - Zero backticks, zero filenames (`foo.swift`), zero raw code camelCase (`handleTouchEvent`), and zero dev acronyms (`API`, `CLI`, `SDK`, `JSON`, `HTTP`, `SQL`, `SHA`). Everyday consumer/brand names (`MacBook`, `iPhone`, `GitHub`, `SteamOS`) are fine.
 2. **Evidence & cross-links:**
-   - Every major claim gets a number, command, screenshot, or source link.
+   - Every major claim gets one piece of evidence: a number, command, screenshot, or source link. One is enough.
    - **The file on disk wins when it disagrees with an agent's chat summary:** state the disagreement plainly in one line instead of averaging or softening it, and treat an unrun turn or export function in source as unrun until a save file or log proves it ran.
    - Link earlier entries naturally inline (`/<slug>/<date>/`) when a post continues, fixes, or retracts earlier work. Do not repeat background an earlier post already explained — link it and move forward.
    - **Never copy project-entry paragraphs verbatim into the Daily Story.** The Daily Story synthesizes the day's arc, connects themes across projects, and points readers to the individual entries for raw diffs.
