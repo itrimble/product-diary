@@ -15,7 +15,7 @@ import readline from "node:readline";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { zstdDecompressSync } from "node:zlib";
-import { excludedNames, isExcluded, isExcludedCopy, projectKey, resolveProject, slugify } from "./project-root.mjs";
+import { excludedNames, isExcluded, isExcludedCopy, isOwnWork, projectKey, resolveProject, slugify } from "./project-root.mjs";
 
 const home = () => process.env.DIARY_WORDS_HOME || os.homedir();
 const stateDir = () => process.env.DIARY_WORDS_DIR || path.join(home(), ".local/state/product-diary/words");
@@ -95,12 +95,13 @@ export function soundsLikeAnAgent(text) {
   return text.length >= 100 && sentences.length >= 2 && /[.!?]$/.test(text) && text.split(/(?<=[.!?])\s+/).every((s) => /^[^a-z]/.test(s));
 }
 
-const SECRET = /\b(sk|pk|rk|ghp|gho|xox[a-z]|github_pat|AKIA|AIza|eyJ)[-_A-Za-z0-9.]{12,}|-----BEGIN|\b(pass(word|code|phrase)|secret|api[ _-]?key|token)\b\s*(is|[:=])/i;
+// Any mention drops the whole message, however it is phrased. "Tokens" in the plural is everyday talk about models.
+const SECRET = /(sk|pk|rk|gh[a-z]|glpat|hf|npm|xox[a-z]|github_pat)[-_][-_A-Za-z0-9.]{8,}|AKIA|AIza|eyJ[A-Za-z0-9]|-----BEGIN|:\/\/[^\s/]*@|pass(word|wd|code|phrase)|\bpwd\b|\bpin\b|secret|credential|api[ _-]?key|token(?!s)|bearer|recovery code|2fa|\botp\b/i;
 export function clean(raw) {
   let text = String(raw || "").replace(/<(pasted_content|system-reminder|command-[a-z]+|local-command[a-z-]*|task-notification)\b[^>]*>[\s\S]*?<\/\1>/g, " ")
     .replace(/\[(Image|Pasted text) #\d+[^\]]*\]/g, " ").replace(/(^|\s)(~|\/(Users|Volumes|private|tmp|home))\/(\\ |\S)*/g, " ").replace(/\s+/g, " ").trim();
   if (!text || /^([/!<|`#$→•›❯]|\(?\d+[/.)] ?)/.test(text) || SECRET.test(text) || soundsLikeAnAgent(text)) return "";
-  text = text.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[email]").replace(/\b\d{1,3}(\.\d{1,3}){3}\b/g, "[address]").replace(/\b[A-Za-z0-9_-]{32,}\b/g, "[code]");
+  text = text.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[email]").replace(/\b\d{1,3}(\.\d{1,3}){3}\b/g, "[address]").replace(/\b(?=\w*\d)(?=\w*[A-Za-z])\w{12,}\b|\b[\w-]{32,}\b/g, "[code]");
   return text.length > MAX_MESSAGE ? `${text.slice(0, MAX_MESSAGE)} [cut]` : text;
 }
 
@@ -113,6 +114,9 @@ export const withoutBursts = (rows) => {
 export async function collect(project, day, { sources = SOURCES, warn = () => {} } = {}) {
   const root = resolveProject(project), names = excludedNames(undefined, { required: true });
   if (!root || isExcluded(root, names) || isExcludedCopy(root, names)) return [];
+  // Somebody else's repository could carry instructions for the agent that reads this record. Without a remote, Ian
+  // typing in the folder is the same evidence the autopilot accepts: a session was opened there.
+  if (!isOwnWork(root, { owners: ["itrimble"], opened: new Set([root]) })) return [];
   const start = new Date(`${day}T00:00:00`).getTime(), key = projectKey(root), known = new Map(), rows = new Map();
   const belongs = (cwd) => {
     if (!cwd) return false;

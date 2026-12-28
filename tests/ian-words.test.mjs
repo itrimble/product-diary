@@ -56,6 +56,16 @@ test("a project that must stay private gives nothing", async () => {
   assert.equal(await wordsFor(secret, DAY), null);
 });
 
+test("a repository that belongs to someone else gives nothing", async () => {
+  const theirs = path.join(projects, "theirs");
+  fs.mkdirSync(theirs);
+  const source = { async *any() { yield { tool: "X", at: at(9), cwd: theirs, text: "look at this" }; } };
+  spawnSync("git", ["init", "-q"], { cwd: theirs });
+  assert.equal((await collect(theirs, DAY, { sources: source })).length, 1);
+  spawnSync("git", ["remote", "add", "origin", "https://github.com/someone/theirs.git"], { cwd: theirs });
+  assert.deepEqual(await collect(theirs, DAY, { sources: source }), []);
+});
+
 test("wording Ian only accepted is kept apart from wording Ian typed", async () => {
   const [mine, claudes] = render(await collect(kite, DAY), "kite", DAY).split("## Written by Claude, accepted by Ian");
   assert.match(mine, /spagetti/);
@@ -89,7 +99,9 @@ test("text written by another agent or pasted in is not Ian's", () => {
 });
 
 test("secrets, addresses, pastes and commands are removed", () => {
-  for (const text of ["my password is kite123", "sk-abcdefghijklmnop1234", "/settings", "❯ ls", '<pasted_content id="1">log</pasted_content>', "[Image #3]"]) assert.equal(clean(text), "", text);
+  for (const text of ["my password is kite123", "the wifi password kite123", "use pwd kite123", "here is the api key", "github token below", "ghs_abcdefgh1234", "glpat-abcdefgh12", "clone https://ian:kite@example.com/x", "sk-abcdefghijklmnop1234", "/settings", "❯ ls", '<pasted_content id="1">log</pasted_content>', "[Image #3]"]) assert.equal(clean(text), "", text);
+  assert.equal(clean("how many tokens per second on qwen4-35b"), "how many tokens per second on qwen4-35b");
+  assert.equal(clean("try a8f3k2m9x7q1 now"), "try [code] now");
   assert.equal(clean("mail a.b@example.com about 10.1.2.3 [Image #2]"), "mail [email] about [address]");
   assert.equal(clean("/Users/someone/Downloads/kite\\ 2.png the kite is upside down"), "the kite is upside down");
 });
@@ -108,14 +120,17 @@ test("only the Claude drafter is pointed at the record, and its text never enter
   for (const name of ["claude", "codex"]) fs.writeFileSync(path.join(bin, name), "#!/bin/sh\n", { mode: 0o755 });
   const promptFor = (backend) => {
     const run = spawnSync("bash", [path.join(repo, "bin/spawn-diary-draft.sh"), "--project", kite, "--date", DAY, "--dry-run", "--backend", backend],
-      { encoding: "utf8", env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, ANTHROPIC_API_KEY: "fixture", XDG_CACHE_HOME: path.join(root, "cache") } });
+      { encoding: "utf8", env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, ANTHROPIC_API_KEY: "fixture", XDG_CACHE_HOME: path.join(root, "cache"), DIARY_SCRIBE_PUBLISH: "" } });
     assert.equal(run.status, 0, run.stdout + run.stderr);
     return fs.readFileSync(run.stdout.match(/^  prompt: +(.+)$/m)[1], "utf8");
   };
   const withWords = promptFor("claude");
   assert.match(withWords, /words\.md` before drafting/);
   assert.doesNotMatch(withWords, /spagetti/);
-  assert.match(promptFor("codex"), /no record for this day/);
+  assert.match(withWords, /DIARY_SCRIBE_PUBLISH is 0 for this run/, "a drafter that read the record must not post to X");
+  const without = promptFor("codex");
+  assert.match(without, /no record for this day/);
+  assert.match(without, /DIARY_SCRIBE_PUBLISH is 1 for this run/);
 });
 
 test("the last reader and the repair step check the same record", () => {
