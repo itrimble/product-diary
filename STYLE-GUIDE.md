@@ -22,7 +22,8 @@ decided it or owns it. A commit under his name is not evidence of who did the wo
   take blame, claim credit or be "embarrassed" to make a paragraph land.
 - **On Ian's Mac, his own words are the evidence.** `bin/ian-words.mjs` collects what he typed in the project's folder that day,
   from each coding tool. It's sorted by folder, not by subject, so use only the lines that are clearly about this project. Use what he asked for, noticed or complained about. Quote a few words at most, only about the product, and
-  never mention the record. Text he accepted from an AI's suggestion shows a decision, not his wording.
+  never mention the record. Text he accepted from an AI's suggestion shows a decision, not his wording. The
+  same goes for what he sent while an AI was busy: use what he asked for or noticed, but don't quote it.
 - **Don't invent a scene** ("I went back to the logs", "from my chair") to carry a fact.
 
 A post with little of Ian in it is a short, plain report of what changed. That's fine. A fake Ian is not.
