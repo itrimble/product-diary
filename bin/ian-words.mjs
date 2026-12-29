@@ -29,17 +29,24 @@ const plain = (content) => typeof content === "string" ? content
   : Array.isArray(content) ? content.filter((c) => c?.type === "text").map((c) => c.text).join("\n") : "";
 
 // Claude Code records how each prompt was entered. "suggestion_accepted" means Claude wrote it and Ian agreed.
+// What Ian sends while Claude is busy is kept as a "queued" prompt or as an attachment, and neither says whether he typed it
+// or accepted a suggestion.
 async function* claude(start) {
   const root = path.join(home(), ".claude/projects");
   for (const folder of list(root)) for (const name of list(path.join(root, folder)).filter((n) => n.endsWith(".jsonl"))) {
     const file = path.join(root, folder, name);
     if (!touchedSince(file, start)) continue;
     for await (const line of readline.createInterface({ input: fs.createReadStream(file), crlfDelay: Infinity })) {
-      if (!line.includes('"promptSource"')) continue;
-      const d = parse(line);
+      if (!line.includes('"promptSource"') && !line.includes('"queued_command"')) continue;
+      const d = parse(line), waiting = d?.type === "attachment" && d.attachment?.type === "queued_command" ? d.attachment : null;
+      if (waiting) {
+        if (d.isSidechain || waiting.isMeta || waiting.commandMode !== "prompt" || waiting.origin?.kind !== "human" || waiting.humanTurn !== true) continue;
+        yield { tool: "Claude Code", at: Date.parse(waiting.timestamp || d.timestamp), cwd: d.cwd, text: plain(waiting.prompt), queued: true };
+        continue;
+      }
       if (d?.type !== "user" || d.isSidechain || d.isMeta || d.isCompactSummary || d.origin?.kind !== "human") continue;
-      if (!["typed", "suggestion_accepted"].includes(d.promptSource)) continue;
-      yield { tool: "Claude Code", at: Date.parse(d.timestamp), cwd: d.cwd, text: plain(d.message?.content), accepted: d.promptSource !== "typed" };
+      if (!["typed", "queued", "suggestion_accepted"].includes(d.promptSource)) continue;
+      yield { tool: "Claude Code", at: Date.parse(d.timestamp), cwd: d.cwd, text: plain(d.message?.content), accepted: d.promptSource === "suggestion_accepted", queued: d.promptSource === "queued" };
     }
   }
 }
@@ -129,7 +136,8 @@ export async function collect(project, day, { sources = SOURCES, warn = () => {}
       for await (const row of source(start)) if (Number.isFinite(row.at) && localDay(row.at) === day && belongs(row.cwd)) found.push(row);
       for (const row of withoutBursts(found)) {
         const text = clean(row.text);
-        if (text) rows.set(`${row.tool}\0${text}`, { ...row, text });
+        const key = `${row.tool}\0${text}`;
+        if (text && !(row.queued && rows.has(key))) rows.set(key, { ...row, text });  // a copy with a known author wins
       }
     } catch (error) { warn(`${name}: ${error.message}`); }  // one tool changing its format must not stop the rest
   }
@@ -138,7 +146,7 @@ export async function collect(project, day, { sources = SOURCES, warn = () => {}
 
 export function render(rows, name, day) {
   const say = (r) => `- ${new Date(r.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}, to ${r.tool}: ${r.text}`;
-  const typed = rows.filter((r) => !r.accepted).map(say), accepted = rows.filter((r) => r.accepted).map(say);
+  const typed = rows.filter((r) => !r.accepted && !r.queued).map(say), accepted = rows.filter((r) => r.accepted).map(say), queued = rows.filter((r) => r.queued).map(say);
   let size = 0;
   const fit = (all) => all.filter((l) => (size += l.length) <= MAX_TOTAL);
   return `# What Ian typed in the ${name} folder on ${day}
@@ -153,6 +161,10 @@ PRIVATE. This is evidence for who did, said and felt what. It is material, never
 
 ## Typed by Ian
 ${fit(typed).join("\n") || "(nothing)"}
+
+## Sent by Ian while Claude was busy
+The log doesn't say whether Ian typed these or accepted Claude's wording. They show what he asked for or noticed, but do not quote them.
+${fit(queued).join("\n") || "(nothing)"}
 
 ## Written by Claude, accepted by Ian
 Ian agreed to these. The wording is not Ian's, so do not quote it.

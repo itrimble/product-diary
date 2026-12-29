@@ -24,9 +24,15 @@ for (const dir of [kite, other, secret]) { fs.mkdirSync(path.join(dir, "src"), {
 fs.writeFileSync(path.join(projects, "PROJECTS.md"), "## do not promote\nhush\n");
 
 const typed = (text, h, more = {}) => ({ type: "user", isSidechain: false, origin: { kind: "human" }, promptSource: "typed", timestamp: iso(h), cwd: path.join(kite, "src"), message: { content: text }, ...more });
+const waiting = (prompt, h, m, more = {}) => ({ type: "attachment", isSidechain: false, timestamp: iso(h, m), cwd: kite, attachment: { type: "queued_command", commandMode: "prompt", humanTurn: true, origin: { kind: "human" }, timestamp: iso(h, m), prompt, ...more } });
 put(".claude/projects/kite/a.jsonl", jsonl(
   typed("the kite string still looks like spagetti", 9),
   typed("yes, ship the red kite", 10, { promptSource: "suggestion_accepted" }),
+  typed("the blue one wont turn left", 10, { promptSource: "queued", timestamp: iso(10, 10) }), typed("a script waited", 10, { promptSource: "queued", origin: undefined }),
+  waiting("when i pull the string nothing happens", 10, 20), waiting("The user wants a longer tail. Keep the current reel running.", 10, 25),
+  waiting("a task finished", 10, 30, { commandMode: "task-notification" }), waiting("another session wrote", 10, 35, { origin: { kind: "peer" } }),
+  waiting("nobody typed this", 10, 40, { humanTurn: false }), waiting("a reminder", 10, 45, { isMeta: true }), { ...waiting("a helper waited", 10, 50), isSidechain: true },
+  waiting("the kite string still looks like spagetti", 11, 0),
   typed("scripted run", 10, { promptSource: "sdk" }), typed("a helper wrote this", 10, { isSidechain: true }),
   typed("summary of earlier work", 10, { isCompactSummary: true }), typed("reminder from a hook", 10, { isMeta: true }),
   typed("wrong project", 11, { cwd: other }), typed("private project", 11, { cwd: secret }),
@@ -46,7 +52,7 @@ put(".dsh/sessions/kite/2/session.v4.jsonl.zstd", session({ parentSession: "1", 
 test("collects only what Ian typed, about this project, on this day, from every tool", async () => {
   const rows = await collect(kite, DAY);
   assert.deepEqual(rows.map((r) => [r.tool, r.text]), [
-    ["Claude Code", "the kite string still looks like spagetti"], ["Claude Code", "yes, ship the red kite"], ["Codex", "make the tail longer"],
+    ["Claude Code", "the kite string still looks like spagetti"], ["Claude Code", "yes, ship the red kite"], ["Claude Code", "the blue one wont turn left"], ["Claude Code", "when i pull the string nothing happens"], ["Codex", "make the tail longer"],
     ["Grok", "it wont fly in the rain"], ["Gemini (Antigravity)", "is the reel fixed ?"], ["DeepSeek", "the wind is too strong"]]);
   assert.deepEqual(rows.filter((r) => r.accepted).map((r) => r.text), ["yes, ship the red kite"]);
 });
@@ -80,6 +86,15 @@ test("wording Ian only accepted is kept apart from wording Ian typed", async () 
   assert.match(mine, /spagetti/);
   assert.doesNotMatch(mine, /red kite/);
   assert.match(claudes, /red kite/);
+});
+
+test("what Ian sent while Claude was busy is kept, but never as his exact words", async () => {
+  const text = render(await collect(kite, DAY), "kite", DAY), [mine, rest] = text.split("## Sent by Ian while Claude was busy"), queued = rest.split("## Written by Claude")[0];
+  assert.match(queued, /do not quote them/);
+  for (const line of [/wont turn left/, /nothing happens/]) { assert.match(queued, line); assert.doesNotMatch(mine, line); }
+  assert.match(mine, /spagetti/);
+  assert.doesNotMatch(queued, /spagetti/, "a line known to be typed stays quotable when a waiting copy exists");
+  assert.match(fs.readFileSync(path.join(repo, "STYLE-GUIDE.md"), "utf8").replace(/\s+/g, " "), /sent while an AI was busy: use what he asked for or noticed, but don't quote it/);
 });
 
 test("the file is private and lands only in the state folder", async () => {
