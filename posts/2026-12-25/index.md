@@ -1,1 +1,1 @@
-Two local models each built a playable five-milestone browser game through Baton while Baton itself picked up multi-milestone runs, two-coder mode, and a lab-router fix.
+Friday is the weekly roundup, covering 18 December to 24 December: stuck installers on the Mac mini, Baton freezing on a two-file change, and five new product sites. The same day's nightly entries cover two local models building Remnant Shrugged through Baton, Baton picking up multi-milestone runs, two-coder mode and a lab-router fix, and a Christmas morning fleet check that found six MacBook-only folders.
