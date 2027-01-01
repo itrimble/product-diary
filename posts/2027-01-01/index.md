@@ -1,0 +1,1 @@
+Friday is the weekly roundup, covering 26 December 2026 to 1 January 2027: Remnant Shrugged went from an overnight coding run to a game with spoken dialogue, four endings and later chapters, and StatBar separated free disk space from the Mac's estimate.
