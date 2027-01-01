@@ -11,7 +11,7 @@ This roundup covers Saturday 26 December 2026 through Friday 1 January 2027. The
 
 ## StatBar and the space that's free now
 
-Saturday was mostly quiet, and the day's change was to StatBar, my Mac menu bar monitor. [On 26 December, I separated the disk space that's free right now from the larger estimate macOS gives](/statbar/2026-12-26/). That larger estimate includes files the system could delete under pressure. The new readout labels the first number "free now" and shows the estimate beside it. The same change stops StatBar's cleanup tool from clearing a download cache while the program that owns it is running.
+Saturday was mostly quiet, and the day's change was to StatBar, my Mac menu bar monitor. [On 26 December, StatBar began separating the disk space that's free right now from the larger estimate macOS gives](/statbar/2026-12-26/). That larger estimate includes files the system could delete under pressure. The new readout labels the first number "free now" and shows the estimate beside it. The same change stops StatBar's cleanup tool from clearing a download cache while the program that owns it is running.
 
 That change is still on a side branch. When the day's entry was written, the tests hadn't been rerun and the new readout hadn't been checked on a nearly full disk.
 
@@ -57,7 +57,13 @@ Since [30 December](/remnant-shrugged/2026-12-30/), finishing the first level ha
 
 Those chapters initially stood on their own. On [31 December](/remnant-shrugged/2026-12-31/), a set of changes tied them to one past event, Harrow Street. What you tell a woman in a lift comes back at the hearing and at the last desk, and a new notebook page gathers what you've learned without showing scenes you haven't reached. It also handles older saved notebooks, some of which recorded a lift movement without the conversation that now goes with it. That work was still uncommitted when the day's entry was written, and the new tests hadn't been reported as passing.
 
+On the afternoon of 31 December, ten commits on a separate branch added about 20,000 lines to a new version of Remnant Shrugged built with the Godot game engine. That version carries over the five areas of the first level, all nine weapons and the characters' voices from the WebGL browser game, and it covers all five chapters. Work on both versions continued on 1 January: the Godot version gained stealth moves, including taking down enemies and dragging them, while the WebGL version got visual changes to its first two chapters.
+
 The diary entries from Monday through Thursday were written from code changes and project notes, without a recorded play session or anyone listening to the new sound. Every daily overview this week also says that some checkouts couldn't be read, so other projects may have changed without appearing here.
+
+## Meridian gets spoken voices
+
+On 1 January, [Meridian](/craftanything/2026-12-13/), a turn-based strategy game, received development builds with spoken voices for the narrator, the council, rival leaders and units. These builds were installed on a Mac, an iPhone and an Apple TV, and existing saves were unchanged afterwards. The first attempt to install on Apple TV failed, and the second worked. When the installations were recorded, the iPhone and Apple TV versions hadn't been opened yet, so the voices hadn't been heard on either device.
 
 ## Benchmarks and sales from the week
 
@@ -110,4 +116,4 @@ Two website changes, one for Lectern and one for the apps page, are still waitin
 - [Keeping messages sent while a coding assistant is busy](https://github.com/itrimble/product-diary/pull/241).
 - Earlier context: [StatBar and overpromised disk space](/statbar/2026-11-08/) and [the last published weekly roundup](/weekly-roundup/2026-12-04/).
 
-Figures come from the daily entries linked above, the daily fleet audits for 28 December 2026 through 1 January 2027, the morning fleet notes, and Ledger's report of 28 December 2026. The screenshots were first published with this week's daily posts. No benchmark was rerun for this roundup.
+Figures come from the daily entries linked above, the daily fleet audits for 28 December 2026 through 1 January 2027, the morning fleet notes, and Ledger's report of 28 December 2026. The Godot port and the 1 January Meridian update are described from those projects' unpublished commit histories and development notes. The screenshots were first published with this week's daily posts. No benchmark was rerun for this roundup.
