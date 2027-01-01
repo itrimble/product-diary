@@ -156,7 +156,9 @@
         "Loose Ends",
         "Remnant Video Studio",
         "Conductor",
-        "MacbookPro"
+        "MacbookPro",
+        "Daily Story",
+        "Remnant Shrugged"
       ],
       "patterns": [
         "\\bswiftui\\b",
