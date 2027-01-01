@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" width="480" height="540" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Scheduled assistant routines">
+<title>Scheduled assistant routines</title>
+<rect width="480" height="540" rx="12" fill="#101215"/>
+<text x="24" y="42" font-size="23" font-weight="700" fill="#eceef2">Scheduled assistant routines</text>
+<text x="24" y="72" font-size="16" fill="#a3acba">Daily audits, 28 Dec 2026 to 1 Jan 2027</text>
+<rect x="24" y="94" width="14" height="14" fill="#8fd3ff"/><text x="45" y="107" font-size="16" fill="#eceef2">Enabled</text><rect x="170" y="94" width="14" height="14" fill="#f29a7e"/><text x="191" y="107" font-size="16" fill="#eceef2">Paused</text>
+<text x="24" y="150" font-size="18" fill="#eceef2">28 December: 56</text>
+<rect x="24" y="162" width="300.86" height="32" fill="#8fd3ff"/>
+<rect x="324.86" y="162" width="131.14" height="32" fill="#f29a7e"/>
+<text x="34" y="184" font-size="17" font-weight="700" fill="#101215">39 enabled</text>
+<text x="334.86" y="184" font-size="17" font-weight="700" fill="#101215">17 paused</text>
+<text x="24" y="228" font-size="18" fill="#eceef2">29 December: 55</text>
+<rect x="24" y="240" width="293.14" height="32" fill="#8fd3ff"/>
+<rect x="317.14" y="240" width="131.14" height="32" fill="#f29a7e"/>
+<text x="34" y="262" font-size="17" font-weight="700" fill="#101215">38 enabled</text>
+<text x="327.14" y="262" font-size="17" font-weight="700" fill="#101215">17 paused</text>
+<text x="24" y="306" font-size="18" fill="#eceef2">30 December: 56</text>
+<rect x="24" y="318" width="300.86" height="32" fill="#8fd3ff"/>
+<rect x="324.86" y="318" width="131.14" height="32" fill="#f29a7e"/>
+<text x="34" y="340" font-size="17" font-weight="700" fill="#101215">39 enabled</text>
+<text x="334.86" y="340" font-size="17" font-weight="700" fill="#101215">17 paused</text>
+<text x="24" y="384" font-size="18" fill="#eceef2">31 December: 56</text>
+<rect x="24" y="396" width="300.86" height="32" fill="#8fd3ff"/>
+<rect x="324.86" y="396" width="131.14" height="32" fill="#f29a7e"/>
+<text x="34" y="418" font-size="17" font-weight="700" fill="#101215">39 enabled</text>
+<text x="334.86" y="418" font-size="17" font-weight="700" fill="#101215">17 paused</text>
+<text x="24" y="462" font-size="18" fill="#eceef2">1 January: 56</text>
+<rect x="24" y="474" width="300.86" height="32" fill="#8fd3ff"/>
+<rect x="324.86" y="474" width="131.14" height="32" fill="#f29a7e"/>
+<text x="34" y="496" font-size="17" font-weight="700" fill="#101215">39 enabled</text>
+<text x="334.86" y="496" font-size="17" font-weight="700" fill="#101215">17 paused</text>
+</svg>
