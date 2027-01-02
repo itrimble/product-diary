@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d"><title id="t">How often the avatar read the address out</title><desc id="d">No rule 12 of 24, first wording 19 of 24, new wording 24 of 24</desc>
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#101215" stroke="#101215"/>
+<text x="48" y="66" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" text-anchor="start">How often the avatar read the address out</text>
+<text x="48" y="102" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" text-anchor="start">First replies that named the site without opening the page. “Example dot com” counts.</text>
+<rect x="48" y="140" width="1104" height="140" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<text x="72" y="178" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" text-anchor="start">No rule</text>
+<text x="250" y="178" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" text-anchor="start">Nothing about web addresses in the avatar’s instructions</text>
+<rect x="72" y="206" width="930" height="40" rx="8" fill="#2a2f37" stroke="#2a2f37"/>
+<rect x="72" y="206" width="465" height="40" rx="8" fill="#f29a7e" stroke="#f29a7e"/>
+<text x="1128" y="236" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" text-anchor="end">12 of 24</text>
+<rect x="48" y="298" width="1104" height="140" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<text x="72" y="336" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" text-anchor="start">First try</text>
+<text x="250" y="336" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" text-anchor="start">“…say it directly… without calling fetch_url.”</text>
+<rect x="72" y="364" width="930" height="40" rx="8" fill="#2a2f37" stroke="#2a2f37"/>
+<rect x="72" y="364" width="736" height="40" rx="8" fill="#8fd3ff" stroke="#8fd3ff"/>
+<text x="1128" y="394" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" text-anchor="end">19 of 24</text>
+<rect x="48" y="456" width="1104" height="140" rx="10" fill="#181b20" stroke="#2a2f37"/>
+<text x="72" y="494" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" text-anchor="start">New wording</text>
+<text x="250" y="494" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" text-anchor="start">“…your whole reply is that address, written exactly as given.”</text>
+<rect x="72" y="522" width="930" height="40" rx="8" fill="#2a2f37" stroke="#2a2f37"/>
+<rect x="72" y="522" width="930" height="40" rx="8" fill="#7ee2b8" stroke="#7ee2b8"/>
+<text x="1128" y="552" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" text-anchor="end">24 of 24</text>
+<text x="48" y="648" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" text-anchor="start">Quick test, December 23, 2026. Exact address and nothing else: 3, 7 and 24. Another wording also scored 24 of 24.</text>
+</svg>

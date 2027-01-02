@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="960" height="356" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Narrowing draft vocab lifted 8-chat throughput 78%</title>
+<desc id="chart-desc">32,768 of 201,024 tokens (99.74% coverage) · 16-chat hit 246.8 tok/s</desc>
+<rect width="960" height="356" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">LIBSTRIX · INKLING 2 MINI</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Narrowing draft vocab lifted 8-chat throughput 78%</text>
+<text x="28" y="82" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="14">32,768 of 201,024 tokens (99.74% coverage) · 16-chat hit 246.8 tok/s</text>
+<rect x="28" y="110" width="14" height="14" rx="3" fill="#8fd3ff"/>
+<text x="50" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Stock upstream</text>
+<rect x="213" y="110" width="14" height="14" rx="3" fill="#f29a7e"/>
+<text x="235" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Tuned libstrix</text>
+<line x1="28" y1="136" x2="932" y2="136" stroke="#2a2f37" stroke-width="1"/>
+<text x="28" y="170" fill="#eceef2" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Throughput comparison (Bosgame boxes)</text>
+<text x="932" y="170" text-anchor="end" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="12">tok/s</text>
+<rect x="28" y="184" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="207" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1 session</text>
+<text x="40" y="224" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">ceiling ~107 @ 242 GB/s</text>
+<rect x="223" y="194" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="194" width="133" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="204" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STK 71.2</text>
+<rect x="223" y="213" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="213" width="157" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="223" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">TUN 84.5</text>
+<rect x="866" y="198" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="213" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+19%</text>
+<rect x="28" y="242" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="265" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">8 parallel chats</text>
+<text x="40" y="282" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">19/20 tools, 10/10 code</text>
+<rect x="223" y="252" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="252" width="171" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="262" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STK 92.0</text>
+<rect x="223" y="271" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="271" width="305" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="281" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">TUN 164.0</text>
+<rect x="866" y="256" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="271" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+78%</text>
+<line x1="28" y1="318" x2="932" y2="318" stroke="#2a2f37"/>
+<text x="28" y="341" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Measured 29 Nov 2026 · 32k prompt cold read 13.2 s · pinball codegen 74.8 tok/s</text>
+</svg>

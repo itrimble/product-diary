@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 324" width="960" height="324" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Measurable gains across two weeks of Quiet Links builds</title>
+<desc id="chart-desc">Key geometry, asset-size, and throttled frame-rate shifts (16 Nov – 1 Dec 2026)</desc>
+<rect width="960" height="324" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">COMFY GOLF · ITERATION DELTAS</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Measurable gains across two weeks of Quiet Links builds</text>
+<text x="28" y="80" fill="#a3acba" font-family="system-ui, sans-serif" font-size="14">Key geometry, asset-size, and throttled frame-rate shifts (16 Nov – 1 Dec 2026)</text>
+<rect x="28" y="106" width="904" height="48" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="135" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">4x throttled mobile speed</text>
+<line x1="238" y1="130" x2="767" y2="130" stroke="#22262d" stroke-width="6" stroke-linecap="round"/>
+<line x1="239" y1="130" x2="299" y2="130" stroke="#8fd3ff" stroke-width="4"/>
+<circle cx="239" cy="130" r="6" fill="#f29a7e"/>
+<circle cx="299" cy="130" r="7" fill="#7ee2b8"/>
+<text x="920" y="134" text-anchor="end" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">1 -> 76 fps</text>
+<rect x="28" y="162" width="904" height="48" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="191" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Golf character art bundle</text>
+<line x1="238" y1="186" x2="767" y2="186" stroke="#22262d" stroke-width="6" stroke-linecap="round"/>
+<line x1="294" y1="186" x2="246" y2="186" stroke="#8fd3ff" stroke-width="4"/>
+<circle cx="294" cy="186" r="6" fill="#f29a7e"/>
+<circle cx="246" cy="186" r="7" fill="#7ee2b8"/>
+<text x="920" y="190" text-anchor="end" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">70.0 -> 9.6 MB</text>
+<rect x="28" y="218" width="904" height="48" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="247" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Scene triangle load (x1000)</text>
+<line x1="238" y1="242" x2="767" y2="242" stroke="#22262d" stroke-width="6" stroke-linecap="round"/>
+<line x1="767" y1="242" x2="365" y2="242" stroke="#8fd3ff" stroke-width="4"/>
+<circle cx="767" cy="242" r="6" fill="#f29a7e"/>
+<circle cx="365" cy="242" r="7" fill="#7ee2b8"/>
+<text x="920" y="246" text-anchor="end" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">656 -> 157 k tris</text>
+<line x1="28" y1="286" x2="932" y2="286" stroke="#2a2f37"/>
+<text x="28" y="309" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Reported across /golfprompt/2026-11-17/ and /golfprompt/2026-12-01/</text>
+</svg>

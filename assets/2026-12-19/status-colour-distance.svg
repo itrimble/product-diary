@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">How far apart do the status colours look?</title>
+<desc id="chart-desc">OKLab distance × 100 between solid swatches. Higher is easier to tell apart.</desc>
+<rect width="960" height="520" rx="14" fill="#101215" stroke="#2a2f37"/>
+<text x="28" y="30" fill="#8fd3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">SIMULATED PROTANOPIA · 19 DECEMBER 2026</text>
+<text x="28" y="58" fill="#eceef2" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">How far apart do the status colours look?</text>
+<text x="28" y="82" fill="#a3acba" font-family="system-ui, -apple-system, sans-serif" font-size="14">OKLab distance × 100 between solid swatches. Higher is easier to tell apart.</text>
+<rect x="28" y="110" width="14" height="14" rx="3" fill="#8fd3ff"/>
+<text x="50" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Hue Dunnit</text>
+<rect x="213" y="110" width="14" height="14" rx="3" fill="#f29a7e"/>
+<text x="235" y="122" fill="#eceef2" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Standard colours</text>
+<line x1="28" y1="136" x2="932" y2="136" stroke="#2a2f37" stroke-width="1"/>
+<text x="28" y="170" fill="#eceef2" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Green against yellow (passed, warning)</text>
+<text x="932" y="170" text-anchor="end" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="12"></text>
+<rect x="28" y="184" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="207" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Terminal</text>
+<text x="40" y="224" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Pro</text>
+<rect x="223" y="194" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="194" width="309" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="204" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Hue Dunnit 25.5</text>
+<rect x="223" y="213" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="213" width="11" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="223" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Standard 0.9</text>
+<rect x="866" y="198" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="213" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+24.6</text>
+<rect x="28" y="242" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="265" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">iTerm2</text>
+<text x="40" y="282" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Dark Background</text>
+<rect x="223" y="252" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="252" width="311" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="262" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Hue Dunnit 25.7</text>
+<rect x="223" y="271" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="271" width="50" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="281" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Standard 4.1</text>
+<rect x="866" y="256" width="56" height="22" rx="11" fill="#22262d" stroke="#7ee2b8"/>
+<text x="894" y="271" text-anchor="middle" fill="#7ee2b8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">+21.6</text>
+<text x="28" y="334" fill="#eceef2" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Red against green (failed, passed)</text>
+<text x="932" y="334" text-anchor="end" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="12"></text>
+<rect x="28" y="348" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="371" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Terminal</text>
+<text x="40" y="388" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Pro</text>
+<rect x="223" y="358" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="358" width="374" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="368" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Hue Dunnit 30.9</text>
+<rect x="223" y="377" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="377" width="419" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="387" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Standard 34.6</text>
+<rect x="866" y="362" width="56" height="22" rx="11" fill="#22262d" stroke="#f29a7e"/>
+<text x="894" y="377" text-anchor="middle" fill="#f29a7e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">-3.7</text>
+<rect x="28" y="406" width="904" height="50" rx="8" fill="#181b20" stroke="#2a2f37"/>
+<text x="40" y="429" fill="#eceef2" font-family="system-ui, sans-serif" font-size="14" font-weight="700">iTerm2</text>
+<text x="40" y="446" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Dark Background</text>
+<rect x="223" y="416" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="416" width="375" height="12" rx="6" fill="#8fd3ff"/>
+<text x="719" y="426" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Hue Dunnit 31.0</text>
+<rect x="223" y="435" width="484" height="12" rx="6" fill="#22262d"/>
+<rect x="223" y="435" width="405" height="12" rx="6" fill="#f29a7e"/>
+<text x="719" y="445" fill="#eceef2" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">Standard 33.5</text>
+<rect x="866" y="420" width="56" height="22" rx="11" fill="#22262d" stroke="#f29a7e"/>
+<text x="894" y="435" text-anchor="middle" fill="#f29a7e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">-2.5</text>
+<line x1="28" y1="482" x2="932" y2="482" stroke="#2a2f37"/>
+<text x="28" y="505" fill="#a3acba" font-family="ui-monospace, Menlo, monospace" font-size="11">Hue Dunnit theme: Red-Green High Contrast. Measured from this project's own screenshots.</text>
+</svg>
