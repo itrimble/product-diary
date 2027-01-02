@@ -136,7 +136,7 @@ entry is for them: what changed from the point of view of someone using the
 thing, and why it matters. No code, no filenames, no camelCase, no acronyms.
 
 Then go as deep as the work deserves. The rest of the entry is where the file
-names, causes and numbers belong, and it should not be watered down.
+names, causes and the few numbers that matter belong, and it should not be watered down.
 
 The test: if someone read only the first paragraph, would they have learned
 something true and complete? The validator enforces this on the first paragraph
@@ -245,11 +245,12 @@ day folder. Spend the time on the project entries and their pictures.
 Do not build, commit, push, or deploy — the runner script does all of that after
 you exit. Just leave the markdown and any images on disk, then stop.
 
-Write as Ian, in the first person, the way MacStories or Thurrott.com would
-cover a week of his own apps: candid and hands-on, with natural contractions
-(`didn't`, `won't`, `don't`), varied sentence rhythm, a plain opinion, and an
-occasional dry aside. Tell what changed for the person using it, what went
-wrong, and how it was found. Past tense. No marketing, no banned AI words, no
+Read "Who Is Talking" in `STYLE-GUIDE.md` before writing. Use "I" only for what
+the sources show Ian did, said, decided or owns. Name the AI that did the work, or
+state the fact without a person. Never invent his feelings, opinions, jokes or
+admissions of fault. Use natural contractions (`didn't`, `won't`, `don't`) and
+varied sentence rhythm. Tell what changed for the person using it. If little
+changed, write little. Past tense. No marketing, no banned AI words, no
 `## What I would tell you` aphorism closers, and no stamped `"Not verified:"`
 checklists at the end — weave what wasn't tested into the story where it belongs.
 Do not name private/do-not-promote project folders (`leaving_kentucky`,
@@ -258,7 +259,8 @@ ask yourself what still sounds AI-written in each entry and rewrite those lines 
 
 - Lead with the human consequence, not the commit. Do not quote commit hashes or
   list file paths; name a file only when it is the cause of something the reader
-  should know. Put the numbers in running text (a count, a time, a version).
+  should know. Keep a number only if it changes what the reader thinks, and
+  drop the rest ("Leave most of it out" in `STYLE-GUIDE.md`). Never hide one the story depends on.
 - Say what you did not verify and what failed naturally in context (a build you
   did not run, a screen you have not tested on real hardware). That honesty is
   the point of the diary.

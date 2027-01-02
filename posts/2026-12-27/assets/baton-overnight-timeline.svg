@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Timeline of one night: Qwen4 saved 28 pieces of work, DeepSeek saved one and then read for 3 hours 44 minutes without writing"><rect width="1600" height="900" fill="#101215"/>
+<text x="70" y="72" font-size="42" fill="#eceef2" font-weight="700" text-anchor="start">One night, two local models, the same kind of list</text>
+<text x="70" y="112" font-size="28" fill="#a3acba" font-weight="400" text-anchor="start">Each mark is a piece of work that was checked, reviewed and saved</text>
+<text x="70" y="211" font-size="34" fill="#eceef2" font-weight="700" text-anchor="start">Qwen4 35B: 28 saved</text>
+<rect x="137" y="235" width="1413" height="120" rx="10" fill="#22262d"/>
+<rect x="229.5" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="378.1" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="412.6" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="610.9" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="700.5" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="746.5" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="779.6" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="885.8" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="912.7" y="247" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<rect x="944.1" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="956.1" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="979.2" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="992.9" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1009.8" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1038.1" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1067.0" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1084.4" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1123.6" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1142.2" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1218.5" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1250.2" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1275.3" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1292.5" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1320.3" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1350.8" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1397.1" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1443.5" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<rect x="1479.7" y="247" width="8" height="96" rx="3" fill="#7ee2b8"/>
+<text x="137" y="393" font-size="28" fill="#8fd3ff" font-weight="400" text-anchor="start">9 pieces on the list, done at 4:35am</text>
+<text x="1550" y="393" font-size="28" fill="#7ee2b8" font-weight="400" text-anchor="end">19 extras it was free to choose</text>
+<text x="70" y="486" font-size="34" fill="#eceef2" font-weight="700" text-anchor="start">DeepSeek V4.1 Flash: 1 saved</text>
+<rect x="642" y="510" width="908" height="120" rx="10" fill="#22262d"/>
+<rect x="1091" y="510" width="299" height="120" fill="#5a3329"/>
+<circle cx="1095.4" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1110.5" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1155.6" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1191.5" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1224.7" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1265.4" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1304.6" cy="570" r="8" fill="#f29a7e"/>
+<circle cx="1366.2" cy="570" r="8" fill="#f29a7e"/>
+<rect x="1077.5" y="522" width="8" height="96" rx="3" fill="#8fd3ff"/>
+<text x="642" y="668" font-size="28" fill="#8fd3ff" font-weight="400" text-anchor="start">controller buttons, saved 6:38am</text>
+<text x="1550" y="668" font-size="28" fill="#f29a7e" font-weight="400" text-anchor="end">3h 44m of reading, no code written</text>
+<text x="1550" y="704" font-size="24" fill="#f29a7e" font-weight="400" text-anchor="end">dots: its memory filled up and was summarized (8 times)</text>
+<line x1="70" y1="760" x2="1550" y2="760" stroke="#a3acba" stroke-width="2"/>
+<line x1="70" y1="760" x2="70" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="70" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">6pm</text>
+<line x1="310" y1="760" x2="310" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="310" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">9pm</text>
+<line x1="550" y1="760" x2="550" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="550" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">midnight</text>
+<line x1="790" y1="760" x2="790" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="790" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">3am</text>
+<line x1="1030" y1="760" x2="1030" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="1030" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">6am</text>
+<line x1="1270" y1="760" x2="1270" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="1270" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">9am</text>
+<line x1="1510" y1="760" x2="1510" y2="772" stroke="#a3acba" stroke-width="2"/>
+<text x="1510" y="804" font-size="26" fill="#a3acba" font-weight="400" text-anchor="middle">noon</text>
+<text x="70" y="862" font-size="26" fill="#a3acba" font-weight="400" text-anchor="start">Not a race: DeepSeek started about six hours later, on its own version of the game. 26 to 27 December 2026.</text>
+</svg>

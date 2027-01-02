@@ -58,7 +58,8 @@ false". Say "the app forgot your progress when you quit", not "no persistence
 layer". If a technical thing has to be named, say what it does instead.
 
 Paragraphs after the first may be as technical as the work deserves. That is
-where files, commands, numbers and causes belong. A reader who stops after the
+where files, commands, causes and the few numbers that matter belong ("Leave most of it out" in
+`STYLE-GUIDE.md`). A reader who stops after the
 first paragraph should still have learned something true and complete.
 
 - **80-450 words.** Below 80 it is a changelog line, not an entry; above 450 it
@@ -267,8 +268,10 @@ reported as a note, not a failure.
 
 ## Voice
 
-First person as Ian, candid and hands-on, in the spirit of MacStories and
-Thurrott.com, with natural contractions (`didn't`, `won't`, `it's`, especially on
+"I" is Ian, and only for what Ian did, said, decided or owns. Name the AI that did
+the work, or write the fact without a person. Never invent his actions, feelings,
+jokes or admissions of fault (`STYLE-GUIDE.md`, "Who Is Talking"). Candid and
+plain, in the spirit of MacStories and Thurrott.com, with natural contractions (`didn't`, `won't`, `it's`, especially on
 longform pieces of 600+ words). Not marketing. Short sentences next to one precise
 detail. Name the thing. Past tense for what happened. Commit hashes and file paths
 do not belong in running text unless the file is the cause of something the reader
